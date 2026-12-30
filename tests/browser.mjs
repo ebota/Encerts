@@ -20,11 +20,15 @@ try{
  await page.reload();await ready();await count(1);await page.locator('.match-card').click();await page.locator('#match-screen:visible').waitFor();
  assert.equal(await page.locator('.quarter-buttons .selected').innerText(),'2');assert.equal(await page.locator('#clock-status').innerText(),'En pausa');
  await click('score-expand');await page.locator('#score-overlay:visible').waitFor();await click('score-graph');await page.locator('#chartbox:visible').waitFor();await click('chart-score');await click('score-overlay-close');await page.waitForTimeout(100);
+ await page.evaluate(()=>{Object.defineProperty(navigator,'share',{value:undefined,configurable:true})});
+ await click('share-menu');const viewerDownload=page.waitForEvent('download');await click('share-chart');const viewer=await viewerDownload;const viewerPath=await viewer.path();const html=await readFile(viewerPath,'utf8');
+ assert.ok(!html.includes('"shots":'));assert.ok(html.includes('"type":"shot"'));
+ const viewerPage=await context.newPage();viewerPage.on('pageerror',e=>errors.push(e.message));await viewerPage.setContent(html);assert.match(await viewerPage.locator('#name0').innerText(),/Vic/);assert.match(await viewerPage.locator('#total0').innerText(),/2/);assert.ok(await viewerPage.locator('#chart svg, #chart circle').count()>0);await viewerPage.locator('#next').click();await viewerPage.close();
  await click('matches-back');await ready();await count(1);
  await click('new-match');await page.locator('#teams .team').first().locator('[data-p="1"][data-hit="1"]').click();await click('matches-back');await ready();await count(2);
  await click('matches-menu');assert.equal(await page.locator('#export-matches').isDisabled(),true);assert.equal(await page.locator('#delete-matches').isDisabled(),true);
  await page.locator('#select-all-matches').check();assert.equal(await page.locator('#export-matches').isEnabled(),true);
- const downloadPromise=page.waitForEvent('download');await click('export-matches');const download=await downloadPromise;const path=await download.path();const data=JSON.parse(await readFile(path,'utf8'));assert.equal(data.matches.length,2);
+ const downloadPromise=page.waitForEvent('download');await click('export-matches');const download=await downloadPromise;const path=await download.path();const data=JSON.parse(await readFile(path,'utf8'));assert.equal(data.matches.length,2);assert.equal(data.format,'encerts-partits-2');for(const m of data.matches)for(const p of m.state.periods){assert.ok(!('shots' in p));assert.ok(Array.isArray(p.events))}
  await click('delete-matches');await count(0);await click('trash-view');await count(2);
  await page.locator('#select-all-matches').check();await click('restore-matches');await count(0);await click('trash-view');await count(2);
  await page.locator('.match-delete').first().click();await count(1);await click('trash-view');await count(1);await page.locator('.match-delete').first().click();await count(0);await click('trash-view');await count(1);

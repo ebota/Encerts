@@ -2,18 +2,18 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-for(const file of ['index.html','control_basquet_0.7.3.html']){
+for(const file of ['index.html','control_basquet_0.7.4.html']){
  const content=read(file),scripts=[...content.matchAll(/<script>([\s\S]*?)<\/script>/g)];
  assert.equal(scripts.length,1,file);new vm.Script(scripts[0][1],{filename:file});
  const ids=[...content.slice(0,content.indexOf('<script>')).matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length);
  for(const id of ['matches-home','match-screen','new-match','matches-menu','select-all-matches','export-matches','delete-matches','restore-matches','import-matches','matches-back','score-graph','score-share','chart-score'])assert.ok(ids.includes(id),id);
- assert.ok(!ids.includes('reset'));assert.ok(!ids.includes('backup-save'));assert.ok(content.includes('0.7.3'));assert.ok(content.includes('return i===0?hit+miss:miss+hit'));assert.ok(content.includes('Cronòmetre aturat en canviar de quart'));assert.ok(content.includes('translateY(-4vh)'));assert.ok(content.includes('translateY(4vh)'));
+ assert.ok(!ids.includes('reset'));assert.ok(!ids.includes('backup-save'));assert.ok(content.includes('0.7.4'));assert.ok(content.includes('return i===0?hit+miss:miss+hit'));assert.ok(content.includes('Cronòmetre aturat en canviar de quart'));assert.ok(content.includes('translateY(-4vh)'));assert.ok(content.includes('translateY(4vh)'));
  const button=id=>content.match(new RegExp('<button[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)<\\/button>'))?.[1];
  assert.equal(button('graph-toggle'),button('score-graph'));assert.equal(button('share-menu'),button('score-share'));
  const model=content.split('// BEGIN MATCH MODEL')[1].split('// END MATCH MODEL')[0];
- const ctx=vm.createContext({hasQuarterData:p=>p.clock.running||p.clock.elapsed>0||p.shots.some(a=>a.length)||p.events.length>0,localDate:d=>d.toISOString().slice(0,10),KEY:'k',QUARTER_KEY:'q'});
+ const ctx=vm.createContext({hasQuarterData:p=>p.clock.running||p.clock.elapsed>0||p.events.length>0,localDate:d=>d.toISOString().slice(0,10),KEY:'k',QUARTER_KEY:'q'});
  vm.runInContext(model,ctx);
- vm.runInContext("var s={names:['Local','Visitant'],nextId:1,periods:[{shots:[[],[]],events:[],clock:{elapsed:0,running:false,startedAt:null}}]};",ctx);
+ vm.runInContext("var s={names:['Local','Visitant'],nextId:1,periods:[{events:[],clock:{elapsed:0,running:false,startedAt:null}}]};",ctx);
  assert.equal(vm.runInContext('hasActivity(s)',ctx),false);
  vm.runInContext("s.names[0]='Vic'",ctx);assert.equal(vm.runInContext('hasActivity(s)',ctx),true);
  vm.runInContext("s.periods[0].clock={elapsed:1000,running:true,startedAt:2000};var r=makeRecord(s,1,'test',2000);var x=exportRecords([r],5000)",ctx);
@@ -21,10 +21,19 @@ for(const file of ['index.html','control_basquet_0.7.3.html']){
  assert.equal(vm.runInContext('x.matches[0].state.periods[0].clock.running',ctx),false);
  assert.equal(vm.runInContext('r.state.periods[0].clock.running',ctx),true);
  assert.equal(vm.runInContext('parseImport(x)[0].id',ctx),'test');
+ assert.equal(vm.runInContext('x.format',ctx),'encerts-partits-2');
+ assert.equal(vm.runInContext("'shots' in x.matches[0].state.periods[0]",ctx),false);
+ vm.runInContext("var legacy={names:['A','B'],nextId:5,periods:[{clock:{elapsed:1200,running:false,startedAt:null},shots:[[{id:2,p:2,hit:true,at:3000,gameMs:1000}],[]],events:[{id:1,type:'start',at:2000,gameMs:0},{id:2,type:'shot',team:0,p:2,hit:true,at:3000,gameMs:1000},{id:3,type:'pause',at:3200,gameMs:1200}]}]};var normalized=validateState(legacy)",ctx);
+ assert.equal(vm.runInContext("normalized.periods[0].events.filter(e=>e.type==='shot').length",ctx),1);
+ assert.equal(vm.runInContext("normalized.periods[0].events.length",ctx),3);
+ assert.equal(vm.runInContext("'shots' in normalized.periods[0]",ctx),false);
+ assert.equal(vm.runInContext("parseImport({format:'encerts-partits-1',exportedAt:4000,matches:[{id:'legacy',createdAt:2000,state:legacy,quarter:1}]} )[0].state.periods[0].events.length",ctx),3);
+ assert.equal(vm.runInContext("parseImport({format:'encerts-backup-1',data:{k:JSON.stringify(legacy),q:'1'}})[0].state.periods[0].events.length",ctx),3);
+ assert.equal(vm.runInContext("validateState(normalized).periods[0].events.length",ctx),3);
  assert.throws(()=>vm.runInContext("parseImport({format:'invalid'})",ctx));
  assert.equal(vm.runInContext('clampQuarter(s,99)',ctx),1);
 }
-const sw=read('sw.js');new vm.Script(sw);assert.ok(sw.includes("VERSION='0.7.3'"));assert.ok(sw.includes('ACTIVATE_IF_SINGLE'));assert.ok(!sw.includes('matchAll'));
+const sw=read('sw.js');new vm.Script(sw);assert.ok(sw.includes("VERSION='0.7.4'"));assert.ok(sw.includes('ACTIVATE_IF_SINGLE'));assert.ok(!sw.includes('matchAll'));
 const manifest=JSON.parse(read('manifest.webmanifest'));assert.equal(manifest.display,'standalone');for(const icon of manifest.icons)assert.ok(read(icon.src).length);
 let skipped=0;const handlers={};vm.runInNewContext(sw,{URL,self:{location:{href:'https://example.test/Encerts/sw.js'},addEventListener:(n,f)=>handlers[n]=f,skipWaiting:()=>{skipped++;return Promise.resolve()}}});
 for(const type of ['ACTIVATE_UPDATE','ACTIVATE_IF_SINGLE'])handlers.message({data:{type},waitUntil:()=>{}});assert.equal(skipped,2);

@@ -1,4 +1,4 @@
-# Control de bàsquet — 0.7.3
+# Control de bàsquet — 0.7.4
 PWA: https://ebota.github.io/Encerts/
 
 ## Partits
@@ -11,7 +11,10 @@ Obre ⋯ per veure els checkboxes, paperera individual, importació, cerca, ordr
 IndexedDB per partit amb revisió, transaccions i diari local síncron per als desaments pendents. L'HTML independent pot usar localStorage si IndexedDB no està disponible amb file://. Importar JSON afegeix partits nous i ignora duplicats o conflictes sense sobreescriure. Compatible amb encerts-backup-1; no restaura preferències d'una còpia antiga. El cronòmetre importat queda en pausa. La migració conserva una còpia del registre antic; no s'esborren les claus originals. No hi ha sincronització entre dispositius. Exporta periòdicament tots els partits seleccionant-los; no esborris les dades del navegador sense còpia.
 
 ## Instal·lació i publicació
-Obre l'URL i instal·la des d'Ajustos. L'aplicació funciona sense Internet quan la memòria cau està preparada. El fitxer control_basquet_0.7.3.html és independent. Actualitza index.html, HTML independent i sw.js conjuntament; executa node tests/check.mjs i node tests/browser.mjs (requereix Playwright i Chromium). GitHub Actions comprova i publica main. No reutilitzis una versió de cache.
+Obre l'URL i instal·la des d'Ajustos. L'aplicació funciona sense Internet quan la memòria cau està preparada. El fitxer control_basquet_0.7.4.html és independent. Actualitza index.html, HTML independent i sw.js conjuntament; executa node tests/check.mjs i node tests/browser.mjs (requereix Playwright i Chromium). GitHub Actions comprova i publica main. No reutilitzis una versió de cache.
 
 ## Fases integrades
 0.7.0: motor i migració; 0.7.1: intercanvi JSON; 0.7.2: CRUD i paperera; 0.7.3: consolidació. Es publiquen conjuntament com a 0.7.3.
+
+## Model 0.7.4
+Cada quart desa només events i clock. Els tirs són events de tipus shot amb team, p, hit, at i gameMs. El visor i el motor SVG consulten els esdeveniments directament; els JSON nous utilitzen encerts-partits-2. La migració converteix els tirs antics a events sense duplicar-los, mantenint el marcador anterior com a font de veritat. S'importen també encerts-partits-1 i encerts-backup-1. Els visors HTML antics són autònoms.

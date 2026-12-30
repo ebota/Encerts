@@ -1,3 +1,6 @@
+## 0.7.4 — 30 de desembre 2026
+- Unifica els tirs amb els esdeveniments, també al visor HTML i PDF. Migració d’IndexedDB i diaris pendents, exportació encerts-partits-2 i importació compatible.
+
 ## 0.7.3 — 30 de desembre 2026
 - Integra 0.7.0–0.7.3: històric, IndexedDB, migració, desament automàtic, importació i exportació massiva, selecció, paperera, cerca, ordenació i proves de navegador.
 
