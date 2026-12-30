@@ -1,5 +1,10 @@
-name: Comprovacions PWA
-on: [push, pull_request]
+name: Comprovacions i publicació PWA
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -9,3 +14,32 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/check.mjs
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepara els fitxers públics
+        run: |
+          mkdir -p _site
+          cp index.html manifest.webmanifest sw.js control_basquet_*.html _site/
+          cp -r icons _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publica a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
