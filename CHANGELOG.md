@@ -1,3 +1,6 @@
+## 0.7.5 — 30 de desembre 2026
+- Icones de l’historial idèntiques als marcadors del gràfic: cercle ple o buit amb 1, 2 o 3 punts i color d’equip. Text intacte. Fletxa de retorn SVG centrada.
+
 ## 0.7.4 — 30 de desembre 2026
 - Unifica els tirs amb els esdeveniments, també al visor HTML i PDF. Migració d’IndexedDB i diaris pendents, exportació encerts-partits-2 i importació compatible.
 

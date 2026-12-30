@@ -14,6 +14,8 @@ try{
  await click('new-match');await page.locator('#match-screen:visible').waitFor();await click('matches-back');await ready();await count(0);
  await click('new-match');await page.locator('#teams .name').first().fill('Vic');await page.locator('#teams .name').last().fill('Manlleu');
  await page.locator('#teams .team').first().locator('[data-p="2"][data-hit="1"]').click();
+ const marker=page.locator('#teams .team').first().locator('.entry .history-symbol').first();assert.equal(await marker.locator('circle').count(),3);assert.equal(await marker.locator('circle').first().getAttribute('fill'),'#1676d2');
+ const back=await page.locator('#matches-back').boundingBox(),arrow=await page.locator('#matches-back svg').boundingBox();assert.ok(Math.abs((back.y+back.height/2)-(arrow.y+arrow.height/2))<1);
  await page.locator('[data-quarter="2"]').click();await page.locator('#teams .team').last().locator('[data-p="3"][data-hit="0"]').click();
  await click('clock-toggle');await click('matches-back');await ready();await count(1);
  assert.match(await page.locator('.match-card').innerText(),/Vic/);assert.match(await page.locator('.match-card').innerText(),/100%/);
