@@ -2,16 +2,16 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-for(const p of ['index.html','control_basquet_0.6.10.html']){
+for(const p of ['index.html','control_basquet_0.6.11.html']){
  const html=read(p),scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
  assert.equal(scripts.length,1,p);new vm.Script(scripts[0][1],{filename:p});
- assert.ok(html.includes('0.6.10'));assert.ok(html.includes('id="backup-save"'));assert.ok(html.includes('id="pwa-install"'));assert.ok(html.includes('beforeinstallprompt'));assert.ok(html.includes('id="settings-close"'));assert.ok(html.includes('id="score-graph"'));assert.ok(html.includes('id="score-share"'));assert.ok(html.includes('id="chart-score"'));assert.equal([...html.matchAll(/id="close-chart"/g)].length,1);assert.ok(html.includes('aplicació web progressiva'));assert.ok(!html.includes('id="pwa-apply"'));assert.ok(html.includes('ACTIVATE_UPDATE'));assert.ok(!html.includes('id="pwa-update-dialog"'));assert.ok(html.includes('return i===0?hit+miss:miss+hit'));
+ assert.ok(html.includes('0.6.11'));assert.ok(html.includes('id="backup-save"'));assert.ok(html.includes('id="pwa-install"'));assert.ok(html.includes('beforeinstallprompt'));assert.ok(html.includes('id="settings-close"'));assert.ok(html.includes('id="score-graph"'));assert.ok(html.includes('id="score-share"'));assert.ok(html.includes('id="chart-score"'));assert.equal([...html.matchAll(/id="close-chart"/g)].length,1);assert.ok(html.includes('aplicació web progressiva'));assert.ok(!html.includes('id="pwa-apply"'));assert.ok(html.includes('ACTIVATE_UPDATE'));assert.ok(!html.includes('id="pwa-update-dialog"'));assert.ok(html.includes('return i===0?hit+miss:miss+hit'));
 }
 const sw=read('sw.js');new vm.Script(sw,{filename:'sw.js'});
 const manifest=JSON.parse(read('manifest.webmanifest'));
 assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'./');
-assert.ok(read('index.html').includes('name="encerts-version" content="0.6.10"'));
-assert.ok(sw.includes("VERSION='0.6.10'"));assert.ok(sw.includes('ACTIVATE_IF_SINGLE'));assert.ok(sw.includes('ACTIVATE_UPDATE'));assert.ok(!sw.includes('matchAll'));assert.ok(read('index.html').includes('persistBeforeUpdate'));
+assert.ok(read('index.html').includes('name="encerts-version" content="0.6.11"'));
+assert.ok(sw.includes("VERSION='0.6.11'"));assert.ok(sw.includes('ACTIVATE_IF_SINGLE'));assert.ok(sw.includes('ACTIVATE_UPDATE'));assert.ok(!sw.includes('matchAll'));assert.ok(read('index.html').includes('persistBeforeUpdate'));
 for(const icon of manifest.icons)assert.ok(read(icon.src).length);
 console.log('Comprovacions estàtiques correctes');
 
@@ -47,7 +47,7 @@ assert.equal(skipped,2);
 const recovery=read('actualitza.html');new vm.Script(recovery.match(/<script>([\s\S]*?)<\/script>/)[1]);assert.ok(!recovery.includes('localStorage'));
 console.log('Proves d’actualització correctes');
 
-for(const file of ['index.html','control_basquet_0.6.10.html']){
+for(const file of ['index.html','control_basquet_0.6.11.html']){
  const content=read(file);
  const button=id=>content.match(new RegExp('<button[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)<\\/button>'))?.[1];
  assert.ok(button('graph-toggle')?.includes('<svg'));assert.ok(button('share-menu')?.includes('<svg'));
@@ -56,7 +56,7 @@ for(const file of ['index.html','control_basquet_0.6.10.html']){
 }
 console.log('Grafisme dels accessos de consulta correcte');
 
-for(const file of ['index.html','control_basquet_0.6.10.html']){
+for(const file of ['index.html','control_basquet_0.6.11.html']){
  const content=read(file);
  const source=content.split('function setQuarter(n){')[1].split('\n')[0];
  let notices=[],pauses=0,refreshes=0,renders=0,running=true;
@@ -67,3 +67,5 @@ for(const file of ['index.html','control_basquet_0.6.10.html']){
  vm.runInContext('setQuarter(3)',qctx);assert.equal(qctx.quarter,3);assert.equal(notices.length,1);assert.equal(refreshes,2);assert.equal(renders,2);
 }
 console.log('Avís de canvi de quart correcte');
+
+for(const file of ['index.html','control_basquet_0.6.11.html']){const content=read(file);assert.ok(content.includes("#shot-feedback:not(.miss):not(.undo) .feedback-content{transform:translateY(-4vh)}\n#shot-feedback.miss .feedback-content{transform:translateY(4vh)}"));}
