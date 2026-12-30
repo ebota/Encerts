@@ -17,6 +17,9 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/check.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.mjs
   build:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: check

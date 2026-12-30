@@ -1,3 +1,6 @@
+## 0.7.3 — 30 de desembre 2026
+- Integra 0.7.0–0.7.3: històric, IndexedDB, migració, desament automàtic, importació i exportació massiva, selecció, paperera, cerca, ordenació i proves de navegador.
+
 # Historial
 ## 0.6.11 — 30 de desembre 2026
 - Confirmació visual dels encerts un 4% de l’alçada de pantalla més amunt i dels errors un 4% més avall; Desfer sense canvis.

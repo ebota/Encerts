@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+const server=createServer(async(req,res)=>{try{const p=new URL(req.url,'http://localhost').pathname;const f=p==='/'?'index.html':p.slice(1);const body=await readFile(new URL('../'+f,import.meta.url));res.setHeader('Content-Type',f.endsWith('.js')?'application/javascript':f.endsWith('.svg')?'image/svg+xml':f.endsWith('.webmanifest')?'application/manifest+json':'text/html');res.end(body)}catch{res.writeHead(404).end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const url='http://127.0.0.1:'+server.address().port+'/';
+const browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+const click=id=>page.locator('#'+id).click();const ready=()=>page.locator('#new-match:enabled').waitFor();
+const count=async n=>{await page.waitForFunction(n=>document.querySelectorAll('.match-row').length===n,n)};
+try{
+ await page.goto(url);await ready();await count(0);
+ await click('new-match');await page.locator('#match-screen:visible').waitFor();await click('matches-back');await ready();await count(0);
+ await click('new-match');await page.locator('#teams .name').first().fill('Vic');await page.locator('#teams .name').last().fill('Manlleu');
+ await page.locator('#teams .team').first().locator('[data-p="2"][data-hit="1"]').click();
+ await page.locator('[data-quarter="2"]').click();await page.locator('#teams .team').last().locator('[data-p="3"][data-hit="0"]').click();
+ await click('clock-toggle');await click('matches-back');await ready();await count(1);
+ assert.match(await page.locator('.match-card').innerText(),/Vic/);assert.match(await page.locator('.match-card').innerText(),/100%/);
+ await page.reload();await ready();await count(1);await page.locator('.match-card').click();await page.locator('#match-screen:visible').waitFor();
+ assert.equal(await page.locator('.quarter-buttons .selected').innerText(),'2');assert.equal(await page.locator('#clock-status').innerText(),'En pausa');
+ await click('score-expand');await page.locator('#score-overlay:visible').waitFor();await click('score-graph');await page.locator('#chartbox:visible').waitFor();await click('chart-score');await click('score-overlay-close');await page.waitForTimeout(100);
+ await click('matches-back');await ready();await count(1);
+ await click('new-match');await page.locator('#teams .team').first().locator('[data-p="1"][data-hit="1"]').click();await click('matches-back');await ready();await count(2);
+ await click('matches-menu');assert.equal(await page.locator('#export-matches').isDisabled(),true);assert.equal(await page.locator('#delete-matches').isDisabled(),true);
+ await page.locator('#select-all-matches').check();assert.equal(await page.locator('#export-matches').isEnabled(),true);
+ const downloadPromise=page.waitForEvent('download');await click('export-matches');const download=await downloadPromise;const path=await download.path();const data=JSON.parse(await readFile(path,'utf8'));assert.equal(data.matches.length,2);
+ await click('delete-matches');await count(0);await click('trash-view');await count(2);
+ await page.locator('#select-all-matches').check();await click('restore-matches');await count(0);await click('trash-view');await count(2);
+ await page.locator('.match-delete').first().click();await count(1);await click('trash-view');await count(1);await page.locator('.match-delete').first().click();await count(0);await click('trash-view');await count(1);
+ await page.locator('#import-file').setInputFiles({name:'partits.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});await count(2);
+ await page.locator('#import-file').setInputFiles({name:'partits.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});await page.waitForTimeout(300);await count(2);
+ await page.reload();await ready();await count(2);
+ await page.evaluate(()=>navigator.serviceWorker.ready);await context.setOffline(true);await page.reload();await ready();await count(2);
+ await page.locator('.match-card').first().click();await page.locator('#match-screen:visible').waitFor();await page.locator('#teams .team').first().locator('[data-p="1"][data-hit="1"]').click();await page.reload();await ready();await count(2);
+ assert.deepEqual(errors,[]);
+ console.log('Proves reals Chromium: CRUD, importació, exportació, paperera, recuperació i offline correctes');
+}finally{await browser.close();server.close()}
