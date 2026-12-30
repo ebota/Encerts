@@ -1,4 +1,7 @@
 # Historial
+## 0.6.2 — 30 de desembre 2026
+- Encerts als extrems i errors al centre; només s’inverteix l’ordre dels botons i etiquetes de l’equip local, sense canvis de mides ni separacions.
+
 ## 0.6.1 — 30 de desembre 2026
 - Botó d’instal·lació a Ajustos, diàleg natiu quan el navegador ho permet i instruccions alternatives.
 
