@@ -1,4 +1,7 @@
 # Historial
+## 0.6.9 — 30 de desembre 2026
+- Grafisme compartit dels botons Gràfic i Compartir al registre i al marcador ampliat, amb icones SVG i etiquetes idèntiques.
+
 ## 0.6.8 — 30 de desembre 2026
 - Actualització voluntària directa sense reset ni bloqueig per altres finestres; verificació de dades i descàrrega íntegra, compatibilitat amb peticions antigues i pàgina de recuperació.
 
