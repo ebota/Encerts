@@ -1,4 +1,7 @@
 # Historial
+## 0.6.5 — 30 de desembre 2026
+- Informació sobre la PWA i instal·lació des d’Ajustos; creu de tancament superior a Ajustos.
+
 ## 0.6.4 — 30 de desembre 2026
 - Comprovació a l’inici, recàrrega segura quan canvia el controlador i diagnòstic de finestres obertes; es manté la protecció del partit.
 
