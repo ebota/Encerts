@@ -1,4 +1,10 @@
 # Historial
+## 0.6.7 — 30 de desembre 2026
+- Navegació directa entre marcador i gràfic, tancament al registre, historial del navegador i controls tàctils més grans.
+
+## 0.6.6 — 30 de desembre 2026
+- Accessos a Gràfic i Compartir al marcador ampliat, fora de la llista de parcials; es conserva la pantalla principal.
+
 ## 0.6.5 — 30 de desembre 2026
 - Informació sobre la PWA i instal·lació des d’Ajustos; creu de tancament superior a Ajustos.
 
