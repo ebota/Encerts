@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Control de bàsquet",
+  "short_name": "Bàsquet",
+  "lang": "ca",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#182334",
+  "icons": [
+    {
+      "src": "icons/ball.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
