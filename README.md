@@ -1,1 +1,19 @@
-marcador d'encerts
+# Control de bàsquet
+PWA candidata 0.6.0. Producció prevista: https://ebota.github.io/Encerts/
+ 
+## Instal·lació
+Quan es publiqui a GitHub Pages, obre l'URL amb Chrome o Edge i selecciona Instal·lar aplicació o Afegeix a la pantalla d'inici. Espera que Ajustos indiqui disponibilitat sense Internet. La compatibilitat depèn del navegador. L'HTML independent control_basquet_0.6.0.html no requereix servidor.
+
+## Publicació
+Treballa en branca i PR. Actualitza index.html, HTML independent, versió del service worker i data de l'app i visor conjuntament. Executa node tests/check.mjs. Després de validar, fusiona a main i comprova GitHub Pages. No reutilitzis una versió de cache per contingut diferent.
+ 
+## Proves manuals abans de publicar
+1. Serveix la branca per HTTP local (localhost) o HTTPS; no obris index.html amb file:// per provar PWA.
+2. Instal·la, espera disponibilitat offline, activa mode avió, tanca i reobre. Registra tirs i recarrega amb cronòmetre en marxa.
+3. Prova reset, quarts, desfer, marcador, gràfics, PDF i visor.
+4. Exporta una còpia JSON, modifica dades i restaura-la. Prova un fitxer incorrecte.
+5. Publica una versió de prova amb número de cache diferent. Comprova que no hi ha avís durant partit ni recàrrega forçada. Després de reset, accepta actualització; comprova preferències i versió.
+6. Prova dues finestres, connexió interrompuda i instal·lació Android/iOS. No fusionis fins a validar.
+ 
+## Dades
+LocalStorage, sense sincronització. Les versions web del mateix origen poden compartir dades; un HTML local o un altre navegador no les comparteix necessàriament. Exporta una còpia abans de migrar. Elimina dades del navegador només si tens còpia.
