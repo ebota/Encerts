@@ -1,4 +1,7 @@
 # Historial
+## 0.6.4 — 30 de desembre 2026
+- Comprovació a l’inici, recàrrega segura quan canvia el controlador i diagnòstic de finestres obertes; es manté la protecció del partit.
+
 ## 0.6.3 — 30 de desembre 2026
 - Un únic botó dinàmic per comprovar i aplicar actualitzacions, amb protecció del partit.
 
