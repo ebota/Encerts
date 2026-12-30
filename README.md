@@ -1,8 +1,8 @@
 # Control de bàsquet
-PWA candidata 0.6.9. Producció prevista: https://ebota.github.io/Encerts/
+PWA candidata 0.6.10. Producció prevista: https://ebota.github.io/Encerts/
  
 ## Instal·lació
-Quan es publiqui a GitHub Pages, obre l'URL amb Chrome o Edge i selecciona Instal·lar aplicació o Afegeix a la pantalla d'inici. Espera que Ajustos indiqui disponibilitat sense Internet. La compatibilitat depèn del navegador. L'HTML independent control_basquet_0.6.9.html no requereix servidor.
+Quan es publiqui a GitHub Pages, obre l'URL amb Chrome o Edge i selecciona Instal·lar aplicació o Afegeix a la pantalla d'inici. Espera que Ajustos indiqui disponibilitat sense Internet. La compatibilitat depèn del navegador. L'HTML independent control_basquet_0.6.10.html no requereix servidor.
 
 ## Publicació
 Treballa en branca i PR. Actualitza index.html, HTML independent, versió del service worker i data de l'app i visor conjuntament. Executa node tests/check.mjs. Després de validar, fusiona a main i comprova GitHub Pages. No reutilitzis una versió de cache per contingut diferent.

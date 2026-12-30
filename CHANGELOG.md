@@ -1,4 +1,7 @@
 # Historial
+## 0.6.10 — 30 de desembre 2026
+- Avís breu en canviar de quart amb el cronòmetre en marxa, quan s’atura automàticament.
+
 ## 0.6.9 — 30 de desembre 2026
 - Grafisme compartit dels botons Gràfic i Compartir al registre i al marcador ampliat, amb icones SVG i etiquetes idèntiques.
 
