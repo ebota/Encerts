@@ -1,4 +1,7 @@
 # Historial
+## 0.6.3 — 30 de desembre 2026
+- Un únic botó dinàmic per comprovar i aplicar actualitzacions, amb protecció del partit.
+
 ## 0.6.2 — 30 de desembre 2026
 - Encerts als extrems i errors al centre; només s’inverteix l’ordre dels botons i etiquetes de l’equip local, sense canvis de mides ni separacions.
 
