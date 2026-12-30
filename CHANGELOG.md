@@ -1,4 +1,7 @@
 # Historial
+## 0.6.8 — 30 de desembre 2026
+- Actualització voluntària directa sense reset ni bloqueig per altres finestres; verificació de dades i descàrrega íntegra, compatibilitat amb peticions antigues i pàgina de recuperació.
+
 ## 0.6.7 — 30 de desembre 2026
 - Navegació directa entre marcador i gràfic, tancament al registre, historial del navegador i controls tàctils més grans.
 

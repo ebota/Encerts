@@ -1,0 +1,21 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Actualitza Control de bàsquet</title><style>body{font:16px system-ui,sans-serif;max-width:480px;margin:40px auto;padding:16px;color:#182334;background:#f3f5f9}button,a{font:inherit}button{background:#283951;color:white;border:0;border-radius:9px;padding:14px 20px;min-height:44px;cursor:pointer}button:disabled{opacity:.6}a{color:#283951}</style></head><body><h1>Actualitza Control de bàsquet</h1><p>Utilitza aquesta pàgina si una versió antiga no et permet actualitzar. No esborra ni modifica les dades del partit.</p><button id="go">Actualitza i obre l’aplicació</button><p id="status" role="status"></p><p><a href="./">Torna a l’aplicació</a></p><script>
+const go=document.getElementById('go'),status=document.getElementById('status');
+go.onclick=async()=>{
+ go.disabled=true;status.textContent='Comprovant la nova versió…';
+ try{
+  if(!('serviceWorker' in navigator))throw Error('Navegador no compatible');
+  const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+  await reg.update();
+  const worker=reg.waiting||reg.installing;
+  if(worker&&worker.state!=='installed'&&worker.state!=='activated'){
+   await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{worker.removeEventListener('statechange',check);reject(Error('Descàrrega incompleta'))},30000);function check(){if(worker.state==='installed'||worker.state==='activated'||worker.state==='redundant'){clearTimeout(timeout);worker.removeEventListener('statechange',check);worker.state==='redundant'?reject(Error('Descàrrega incompleta')):resolve()}}worker.addEventListener('statechange',check);check()});
+  }
+  if(reg.waiting){
+   status.textContent='Aplicant la nova versió…';
+   const waiting=reg.waiting;
+   await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{waiting.removeEventListener('statechange',check);reject(Error('Activació incompleta'))},20000);function check(){if(waiting.state==='activated'||waiting.state==='redundant'){clearTimeout(timeout);waiting.removeEventListener('statechange',check);waiting.state==='activated'?resolve():reject(Error('Activació incompleta'))}}waiting.addEventListener('statechange',check);waiting.postMessage({type:'ACTIVATE_UPDATE'});waiting.postMessage({type:'ACTIVATE_IF_SINGLE'});check()});
+  }
+  location.replace('./');
+ }catch(e){status.textContent='No s’ha pogut actualitzar. Revisa la connexió i torna-ho a provar.';go.disabled=false}
+};
+</script></body></html>

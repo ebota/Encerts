@@ -2,16 +2,16 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-for(const p of ['index.html','control_basquet_0.6.7.html']){
+for(const p of ['index.html','control_basquet_0.6.8.html']){
  const html=read(p),scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
  assert.equal(scripts.length,1,p);new vm.Script(scripts[0][1],{filename:p});
- assert.ok(html.includes('0.6.7'));assert.ok(html.includes('id="backup-save"'));assert.ok(html.includes('id="pwa-install"'));assert.ok(html.includes('beforeinstallprompt'));assert.ok(html.includes('id="settings-close"'));assert.ok(html.includes('id="score-graph"'));assert.ok(html.includes('id="score-share"'));assert.ok(html.includes('id="chart-score"'));assert.equal([...html.matchAll(/id="close-chart"/g)].length,1);assert.ok(html.includes('aplicació web progressiva'));assert.ok(!html.includes('id="pwa-apply"'));assert.ok(html.includes('Actualització pendent'));assert.ok(html.includes('return i===0?hit+miss:miss+hit'));
+ assert.ok(html.includes('0.6.8'));assert.ok(html.includes('id="backup-save"'));assert.ok(html.includes('id="pwa-install"'));assert.ok(html.includes('beforeinstallprompt'));assert.ok(html.includes('id="settings-close"'));assert.ok(html.includes('id="score-graph"'));assert.ok(html.includes('id="score-share"'));assert.ok(html.includes('id="chart-score"'));assert.equal([...html.matchAll(/id="close-chart"/g)].length,1);assert.ok(html.includes('aplicació web progressiva'));assert.ok(!html.includes('id="pwa-apply"'));assert.ok(html.includes('ACTIVATE_UPDATE'));assert.ok(!html.includes('id="pwa-update-dialog"'));assert.ok(html.includes('return i===0?hit+miss:miss+hit'));
 }
 const sw=read('sw.js');new vm.Script(sw,{filename:'sw.js'});
 const manifest=JSON.parse(read('manifest.webmanifest'));
 assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'./');
-assert.ok(read('index.html').includes('name="encerts-version" content="0.6.7"'));
-assert.ok(sw.includes("VERSION='0.6.7'"));assert.ok(sw.includes('UPDATE_BLOCKED'));assert.ok(read('index.html').includes('controllerChanged'));
+assert.ok(read('index.html').includes('name="encerts-version" content="0.6.8"'));
+assert.ok(sw.includes("VERSION='0.6.8'"));assert.ok(sw.includes('ACTIVATE_IF_SINGLE'));assert.ok(sw.includes('ACTIVATE_UPDATE'));assert.ok(!sw.includes('matchAll'));assert.ok(read('index.html').includes('persistBeforeUpdate'));
 for(const icon of manifest.icons)assert.ok(read(icon.src).length);
 console.log('Comprovacions estàtiques correctes');
 
@@ -28,3 +28,21 @@ go('score');assert.equal(elements.chartbox.hidden,true);assert.equal(scores,2);
 go('main');assert.equal(elements['score-overlay'].hidden,true);assert.equal(elements.chartbox.hidden,true);assert.equal(elements.teams.inert,false);
 go('chart');listeners.popstate({state:null});assert.equal(elements.chartbox.hidden,true);assert.equal(elements.teams.inert,false);assert.ok(wakes>=4);
 console.log('Proves de navegació correctes');
+
+const update=html.split('// BEGIN PWA UPDATE')[1].split('// END PWA UPDATE')[0];
+let raw='{"nextId":2}',writes=0,reloads=0,messages=[],saved='{"nextId":2}';
+const btn={},stat={},w={postMessage:m=>messages.push(m)};
+const updateCtx=vm.createContext({$:id=>id==='pwa-check'?btn:stat,document:{querySelector:()=>null},navigator:{},location:{protocol:'file:',reload:()=>reloads++},state:{nextId:2},KEY:'k',lastSavedState:saved,localStorage:{getItem:()=>raw},save:()=>{writes++;raw=JSON.stringify(updateCtx.state);updateCtx.lastSavedState=raw;return true},clearTimeout:()=>{},setTimeout:()=>1});
+vm.runInContext(update,updateCtx);
+vm.runInContext('registration={waiting:null,installing:null};reloadPending=true',updateCtx);
+raw='{"nextId":3}';vm.runInContext('applyUpdate()',updateCtx);assert.equal(reloads,1);assert.equal(writes,0);assert.equal(raw,'{"nextId":3}');
+vm.runInContext('applying=false;reloadPending=false;state.nextId=4',updateCtx);
+assert.equal(vm.runInContext('persistBeforeUpdate()',updateCtx),false);assert.equal(writes,0);
+raw=saved;assert.equal(vm.runInContext('persistBeforeUpdate()',updateCtx),true);assert.equal(raw,'{"nextId":4}');
+updateCtx.worker=w;vm.runInContext('registration={waiting:worker};applyUpdate()',updateCtx);assert.equal(messages[0].type,'ACTIVATE_UPDATE');
+let skipped=0;const handlers={};const workerContext=vm.createContext({URL,self:{location:{href:'https://example.test/Encerts/sw.js'},addEventListener:(n,f)=>handlers[n]=f,skipWaiting:()=>{skipped++;return Promise.resolve()}}});
+vm.runInContext(sw,workerContext);
+for(const type of ['ACTIVATE_UPDATE','ACTIVATE_IF_SINGLE'])handlers.message({data:{type},waitUntil:()=>{}});
+assert.equal(skipped,2);
+const recovery=read('actualitza.html');new vm.Script(recovery.match(/<script>([\s\S]*?)<\/script>/)[1]);assert.ok(!recovery.includes('localStorage'));
+console.log('Proves d’actualització correctes');
