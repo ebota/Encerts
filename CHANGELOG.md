@@ -1,3 +1,6 @@
+## 0.8.3 — 31 de desembre 2026
+- Integra fases 0.8.0–0.8.3: català, castellà, anglès, detecció del navegador, preferència d’idioma, visor multilingüe, PDF en idioma de l’app, diccionari integrat i proves.
+
 ## 0.7.7 — 31 de desembre 2026
 - Elimina la paperera de la interfície i aplica eliminació definitiva individual i massiva amb confirmació i transacció atòmica. Bloqueja la gestió durant l’operació, actualitza el llistat després de confirmar el desament i tracta els registres ja absents sense anul·lar tota la selecció. Els antics registres de paperera es mantenen ocults, sense purga automàtica.
 

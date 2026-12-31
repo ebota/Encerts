@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 const server=createServer(async(req,res)=>{try{const p=new URL(req.url,'http://localhost').pathname;const f=p==='/'?'index.html':p.slice(1);const body=await readFile(new URL('../'+f,import.meta.url));res.setHeader('Content-Type',f.endsWith('.js')?'application/javascript':f.endsWith('.svg')?'image/svg+xml':f.endsWith('.webmanifest')?'application/manifest+json':'text/html');res.end(body)}catch{res.writeHead(404).end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/';
-const browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+const browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true,locale:'ca-ES'});
 const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
 const click=id=>page.locator('#'+id).click();const ready=()=>page.locator('#new-match:enabled').waitFor();
 const count=async n=>{await page.waitForFunction(n=>document.querySelectorAll('.match-row').length===n,n)};
@@ -25,7 +25,7 @@ try{
  await page.evaluate(()=>{Object.defineProperty(navigator,'share',{value:undefined,configurable:true})});
  await click('share-menu');const viewerDownload=page.waitForEvent('download');await click('share-chart');const viewer=await viewerDownload;const viewerPath=await viewer.path();const html=await readFile(viewerPath,'utf8');
  assert.ok(!html.includes('"shots":'));assert.ok(html.includes('"type":"shot"'));
- const viewerPage=await context.newPage();viewerPage.on('pageerror',e=>errors.push(e.message));await viewerPage.setContent(html);assert.match(await viewerPage.locator('#name0').innerText(),/Vic/);assert.match(await viewerPage.locator('#total0').innerText(),/2/);assert.ok(await viewerPage.locator('#chart svg, #chart circle').count()>0);await viewerPage.locator('#next').click();await viewerPage.close();
+ const viewerPage=await context.newPage();viewerPage.on('pageerror',e=>errors.push(e.message));await viewerPage.setContent(html);assert.match(await viewerPage.locator('#name0').innerText(),/Vic/);assert.match(await viewerPage.locator('#total0').innerText(),/2/);assert.ok(await viewerPage.locator('#chart svg, #chart circle').count()>0);await viewerPage.locator('#next').click();await viewerPage.locator('#language-select').selectOption('en');assert.equal(await viewerPage.locator('html').getAttribute('lang'),'en');assert.match(await viewerPage.locator('#subtitle').innerText(),/Quarter/);assert.match(await viewerPage.locator('#name0').innerText(),/Vic/);await viewerPage.close();
  await click('matches-back');await ready();await count(1);
  await click('new-match');await page.locator('#teams .team').first().locator('[data-p="1"][data-hit="1"]').click();await click('matches-back');await ready();await count(2);
  await click('matches-menu');await page.locator('#matches-controls:visible').waitFor();assert.equal(await page.locator('#export-matches').isDisabled(),true);assert.equal(await page.locator('#delete-matches').isDisabled(),true);
@@ -47,8 +47,13 @@ try{
  await page.evaluate(()=>navigator.serviceWorker.ready);await context.setOffline(true);await page.reload();await ready();await count(2);
  await page.locator('.match-card').first().click();await page.locator('#match-screen:visible').waitFor();await page.locator('#teams .team').first().locator('[data-p="1"][data-hit="1"]').click();await page.reload();await ready();await count(2);
  assert.deepEqual(errors,[]);
+ await context.setOffline(false);
+ await click('home-settings');await page.locator('#language-select').selectOption('en');assert.equal(await page.locator('html').getAttribute('lang'),'en');await click('settings-close');assert.match(await page.locator('#new-match').innerText(),/New game/);
+ await page.reload();await ready();assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ await click('new-match');await page.locator('#match-screen:visible').waitFor();assert.equal(await page.locator('#teams .name').first().getAttribute('placeholder'),'Home');await click('settings-open');await page.locator('#language-select').selectOption('es');await click('settings-close');assert.equal(await page.locator('#teams .name').last().getAttribute('placeholder'),'Visitante');await click('matches-back');await ready();await count(2);
+ await click('home-settings');await page.locator('#language-select').selectOption('auto');await click('settings-close');assert.equal(await page.locator('html').getAttribute('lang'),'ca');
  // Seed a genuine version-1 database. Upgrade must preserve every record and only read 10 at launch.
- const large=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+ const large=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true,locale:'ca-ES'});
  const lp=await large.newPage();lp.on('pageerror',e=>errors.push(e.message));
  await lp.goto(url+'seed');
  await lp.evaluate(async()=>{
