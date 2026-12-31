@@ -1,3 +1,6 @@
+## 0.7.6 — 31 de desembre 2026
+- Càrrega inicial limitada als 10 partits més recents; botó per carregar-los tots i càrrega completa en obrir ⋯. Índexs IndexedDB i accés directe per identificador, sense duplicar dades esportives.
+
 ## 0.7.5 — 30 de desembre 2026
 - Icones de l’historial idèntiques als marcadors del gràfic: cercle ple o buit amb 1, 2 o 3 punts i color d’equip. Text intacte. Fletxa de retorn SVG centrada.
 

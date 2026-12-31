@@ -28,7 +28,7 @@ try{
  const viewerPage=await context.newPage();viewerPage.on('pageerror',e=>errors.push(e.message));await viewerPage.setContent(html);assert.match(await viewerPage.locator('#name0').innerText(),/Vic/);assert.match(await viewerPage.locator('#total0').innerText(),/2/);assert.ok(await viewerPage.locator('#chart svg, #chart circle').count()>0);await viewerPage.locator('#next').click();await viewerPage.close();
  await click('matches-back');await ready();await count(1);
  await click('new-match');await page.locator('#teams .team').first().locator('[data-p="1"][data-hit="1"]').click();await click('matches-back');await ready();await count(2);
- await click('matches-menu');assert.equal(await page.locator('#export-matches').isDisabled(),true);assert.equal(await page.locator('#delete-matches').isDisabled(),true);
+ await click('matches-menu');await page.locator('#matches-controls:visible').waitFor();assert.equal(await page.locator('#export-matches').isDisabled(),true);assert.equal(await page.locator('#delete-matches').isDisabled(),true);
  await page.locator('#select-all-matches').check();assert.equal(await page.locator('#export-matches').isEnabled(),true);
  const downloadPromise=page.waitForEvent('download');await click('export-matches');const download=await downloadPromise;const path=await download.path();const data=JSON.parse(await readFile(path,'utf8'));assert.equal(data.matches.length,2);assert.equal(data.format,'encerts-partits-2');for(const m of data.matches)for(const p of m.state.periods){assert.ok(!('shots' in p));assert.ok(Array.isArray(p.events))}
  await click('delete-matches');await count(0);await click('trash-view');await count(2);
@@ -40,5 +40,29 @@ try{
  await page.evaluate(()=>navigator.serviceWorker.ready);await context.setOffline(true);await page.reload();await ready();await count(2);
  await page.locator('.match-card').first().click();await page.locator('#match-screen:visible').waitFor();await page.locator('#teams .team').first().locator('[data-p="1"][data-hit="1"]').click();await page.reload();await ready();await count(2);
  assert.deepEqual(errors,[]);
+ // Seed a genuine version-1 database. Upgrade must preserve every record and only read 10 at launch.
+ const large=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+ const lp=await large.newPage();lp.on('pageerror',e=>errors.push(e.message));
+ await lp.goto(url+'seed');
+ await lp.evaluate(async()=>{
+  const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('encerts-partits',1);r.onupgradeneeded=()=>r.result.createObjectStore('matches',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+  await new Promise((resolve,reject)=>{const tx=db.transaction('matches','readwrite'),store=tx.objectStore('matches');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+   for(let i=1;i<=13;i++){const at=1700000000000+i*86400000;store.put({id:'test-'+i,createdAt:at,startedAt:at,quarter:1,rev:'r'+i,modifiedAt:at,deletedAt:null,state:{names:['Equip '+i,'Visitant'],nextId:2,dynamicQuarters:true,periods:[{clock:{elapsed:0,running:false,startedAt:null},events:[{id:1,type:'shot',team:0,p:2,hit:true,at,gameMs:0}]}]}})}
+   const at=1800000000000;store.put({id:'trash',createdAt:at,startedAt:at,quarter:1,rev:'trash',modifiedAt:at,deletedAt:at,state:{names:['Paperera','Visitant'],nextId:1,dynamicQuarters:true,periods:[{clock:{elapsed:0,running:false,startedAt:null},events:[]}]}})
+  });db.close();localStorage.setItem('encerts-migrated-v1','1');
+ });
+ await lp.addInitScript(()=>{window.fullReads=0;const getAll=IDBObjectStore.prototype.getAll;IDBObjectStore.prototype.getAll=function(...args){window.fullReads++;return getAll.apply(this,args)}});
+ await lp.goto(url);await lp.locator('#new-match:enabled').waitFor();
+ assert.equal(await lp.locator('.match-row').count(),10);assert.match(await lp.locator('#matches-count').innerText(),/10 de 13/);
+ assert.equal(await lp.locator('.match-name').first().innerText(),'Equip 13');assert.equal(await lp.evaluate(()=>window.fullReads),0);
+ await lp.locator('#new-match').click();await lp.locator('#match-screen:visible').waitFor();assert.equal(await lp.evaluate(()=>window.fullReads),0);
+ await lp.locator('#matches-back').click();await lp.waitForFunction(()=>document.querySelectorAll('.match-row').length===10);
+ await lp.locator('#load-all-matches').click();await lp.waitForFunction(()=>document.querySelectorAll('.match-row').length===13);
+ assert.equal(await lp.locator('#load-all-matches').isVisible(),false);
+ await lp.reload();await lp.locator('#new-match:enabled').waitFor();assert.equal(await lp.locator('.match-row').count(),10);assert.equal(await lp.evaluate(()=>window.fullReads),0);
+ await lp.locator('#matches-menu').click();await lp.locator('#matches-controls:visible').waitFor();assert.equal(await lp.locator('.match-row').count(),13);
+ await lp.locator('#select-all-matches').check();assert.equal(await lp.locator('#selection-count').innerText(),'13 seleccionats');
+ const dlp=lp.waitForEvent('download');await lp.locator('#export-matches').click();const dl=await dlp;const exported=JSON.parse(await readFile(await dl.path(),'utf8'));assert.equal(exported.matches.length,13);assert.ok(exported.matches.every(r=>!('listKey' in r)&&!('runningKey' in r)));
+ await large.close();assert.deepEqual(errors,[]);console.log('Càrrega limitada i índexs de migració correctes');
  console.log('Proves reals Chromium: CRUD, importació, exportació, paperera, recuperació i offline correctes');
 }finally{await browser.close();server.close()}
