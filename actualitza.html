@@ -1,21 +1,49 @@
 <!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Actualitza Control de bàsquet</title><style>body{font:16px system-ui,sans-serif;max-width:480px;margin:40px auto;padding:16px;color:#182334;background:#f3f5f9}button,a{font:inherit}button{background:#283951;color:white;border:0;border-radius:9px;padding:14px 20px;min-height:44px;cursor:pointer}button:disabled{opacity:.6}a{color:#283951}</style></head><body><h1>Actualitza Control de bàsquet</h1><p>Utilitza aquesta pàgina si una versió antiga no et permet actualitzar. No esborra ni modifica les dades del partit.</p><button id="go">Actualitza i obre l’aplicació</button><p id="status" role="status"></p><p><a href="./">Torna a l’aplicació</a></p><script>
+/* BEGIN I18N MESSAGES */
+const I18N_MESSAGES={"Aplicant la nova versió…":{"es":"Aplicando la nueva versión…","en":"Applying the new version…"},"Actualitza Control de bàsquet":{"es":"Actualiza Control de baloncesto","en":"Update Basketball tracker"},"Utilitza aquesta pàgina si una versió antiga no et permet actualitzar. No esborra ni modifica les dades del partit.":{"es":"Usa esta página si una versión antigua no te permite actualizar. No borra ni modifica los datos del partido.","en":"Use this page if an old version prevents updating. It does not delete or change game data."},"Actualitza i obre l’aplicació":{"es":"Actualiza y abre la aplicación","en":"Update and open app"},"Torna a l’aplicació":{"es":"Vuelve a la aplicación","en":"Back to app"},"Comprovant la nova versió…":{"es":"Comprobando la nueva versión…","en":"Checking for the new version…"},"Navegador no compatible":{"es":"Navegador no compatible","en":"Unsupported browser"},"Descàrrega incompleta":{"es":"Descarga incompleta","en":"Incomplete download"},"Activació incompleta":{"es":"Activación incompleta","en":"Incomplete activation"},"No s’ha pogut actualitzar. Revisa la connexió i torna-ho a provar.":{"es":"No se ha podido actualizar. Revisa la conexión y vuelve a intentarlo.","en":"Could not update. Check your connection and try again."}};
+/* END I18N MESSAGES */
+function createTranslator(messages,preference='auto'){
+ const supported=['ca','es','en'];const valid=v=>v==='auto'||supported.includes(v);
+ let choice=valid(preference)?preference:'auto';
+ const detect=()=>{for(const tag of navigator.languages?.length?navigator.languages:[navigator.language]){const code=String(tag||'').toLowerCase().split('-')[0];if(supported.includes(code))return code}return 'ca'};
+ let lang=choice==='auto'?detect():choice;
+ const tr=(key,args={})=>{const template=lang==='ca'?key:messages[key]?.[lang]??key;return String(template).replace(/\{([a-zA-Z]+)\}/g,(m,k)=>Object.hasOwn(args,k)?String(args[k]):m)};
+ const plural=(one,many,n,args={})=>tr(new Intl.PluralRules(lang).select(n)==='one'?one:many,{...args,n});
+ const date=iso=>{const d=new Date(iso+'T12:00:00');if(!Number.isFinite(d.getTime()))return iso;return new Intl.DateTimeFormat(lang==='en'?'en-GB':lang,{day:'numeric',month:'long',year:'numeric'}).format(d)};
+ return {tr,plural,date,language:()=>lang,choice:()=>choice,set:v=>{choice=valid(v)?v:'auto';lang=choice==='auto'?detect():choice}};
+}
+function bindStaticTranslations(root,messages){
+ const bindings=[],known=key=>Object.hasOwn(messages,key);
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ for(let node=walker.nextNode();node;node=walker.nextNode()){
+  if(node.parentElement?.closest('script,style,textarea'))continue;
+  const raw=node.nodeValue,key=raw.trim();if(known(key))bindings.push({node,key,before:raw.slice(0,raw.indexOf(key)),after:raw.slice(raw.indexOf(key)+key.length)});
+ }
+ for(const node of root.querySelectorAll('[aria-label],[title],[placeholder]'))for(const attr of ['aria-label','title','placeholder']){
+  const key=node.getAttribute(attr);if(known(key))bindings.push({node,key,attr});
+ }
+ return tr=>{for(const b of bindings){if(!b.node.isConnected)continue;if(b.attr)b.node.setAttribute(b.attr,tr(b.key));else b.node.nodeValue=b.before+tr(b.key)+b.after}};
+}
+
+let preference='auto';try{preference=localStorage.getItem('encerts-language')||'auto'}catch(e){}const i18n=createTranslator(I18N_MESSAGES,preference),tr=i18n.tr;document.documentElement.lang=i18n.language();bindStaticTranslations(document.documentElement,I18N_MESSAGES)(tr);
+
 const go=document.getElementById('go'),status=document.getElementById('status');
 go.onclick=async()=>{
- go.disabled=true;status.textContent='Comprovant la nova versió…';
+ go.disabled=true;status.textContent=tr("Comprovant la nova versió…");
  try{
-  if(!('serviceWorker' in navigator))throw Error('Navegador no compatible');
+  if(!('serviceWorker' in navigator))throw Error(tr("Navegador no compatible"));
   const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
   await reg.update();
   const worker=reg.waiting||reg.installing;
   if(worker&&worker.state!=='installed'&&worker.state!=='activated'){
-   await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{worker.removeEventListener('statechange',check);reject(Error('Descàrrega incompleta'))},30000);function check(){if(worker.state==='installed'||worker.state==='activated'||worker.state==='redundant'){clearTimeout(timeout);worker.removeEventListener('statechange',check);worker.state==='redundant'?reject(Error('Descàrrega incompleta')):resolve()}}worker.addEventListener('statechange',check);check()});
+   await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{worker.removeEventListener('statechange',check);reject(Error(tr("Descàrrega incompleta")))},30000);function check(){if(worker.state==='installed'||worker.state==='activated'||worker.state==='redundant'){clearTimeout(timeout);worker.removeEventListener('statechange',check);worker.state==='redundant'?reject(Error(tr("Descàrrega incompleta"))):resolve()}}worker.addEventListener('statechange',check);check()});
   }
   if(reg.waiting){
-   status.textContent='Aplicant la nova versió…';
+   status.textContent=tr("Aplicant la nova versió…");
    const waiting=reg.waiting;
-   await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{waiting.removeEventListener('statechange',check);reject(Error('Activació incompleta'))},20000);function check(){if(waiting.state==='activated'||waiting.state==='redundant'){clearTimeout(timeout);waiting.removeEventListener('statechange',check);waiting.state==='activated'?resolve():reject(Error('Activació incompleta'))}}waiting.addEventListener('statechange',check);waiting.postMessage({type:'ACTIVATE_UPDATE'});waiting.postMessage({type:'ACTIVATE_IF_SINGLE'});check()});
+   await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{waiting.removeEventListener('statechange',check);reject(Error(tr("Activació incompleta")))},20000);function check(){if(waiting.state==='activated'||waiting.state==='redundant'){clearTimeout(timeout);waiting.removeEventListener('statechange',check);waiting.state==='activated'?resolve():reject(Error(tr("Activació incompleta")))}}waiting.addEventListener('statechange',check);waiting.postMessage({type:'ACTIVATE_UPDATE'});waiting.postMessage({type:'ACTIVATE_IF_SINGLE'});check()});
   }
   location.replace('./');
- }catch(e){status.textContent='No s’ha pogut actualitzar. Revisa la connexió i torna-ho a provar.';go.disabled=false}
+ }catch(e){status.textContent=tr("No s’ha pogut actualitzar. Revisa la connexió i torna-ho a provar.");go.disabled=false}
 };
 </script></body></html>
