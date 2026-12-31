@@ -1,17 +1,17 @@
-# Control de bàsquet — 0.7.6
+# Control de bàsquet — 0.7.7
 PWA: https://ebota.github.io/Encerts/
 
 ## Partits
 La pantalla inicial mostra Nou partit i tots els partits desats, amb data d'inici, noms, puntuacions i percentatges. Toca una targeta per reprendre-la, sense estats de partit. El registre conserva el disseny anterior. La primera activitat (nom d'equip, tir o cronòmetre) crea el registre; obrir i sortir d'un partit buit no el desa. El quart seleccionat, tirs, temps i esdeveniments es desen automàticament. Tornar al llistat atura el cronòmetre; un tancament directe conserva el temps en marxa, com abans.
 
 ## Gestió
-Obre ⋯ per veure els checkboxes, paperera individual, importació, cerca, ordre i accions massives. Marca un, diversos o tots els visibles i prem Exportar o Eliminar. Les accions estan desactivades sense selecció. L'eliminació envia a la paperera, amb confirmació; des d'allà es pot recuperar o eliminar definitivament. PDF i visor HTML continuen al partit.
+Obre ⋯ per veure els checkboxes, icona d’eliminació individual, importació, cerca, ordre i accions massives. Marca un, diversos o tots els visibles i prem Exportar o Eliminar. Les accions estan desactivades sense selecció. L’eliminació individual o múltiple és definitiva i requereix confirmació. La selecció s’elimina en una única transacció. No hi ha paperera. Els registres que ja havien estat enviats a la paperera en versions anteriors continuen ocults, sense esborrar-los automàticament; es poden reimportar des d’una còpia JSON. PDF i visor HTML continuen al partit.
 
 ## Dades i còpies
 IndexedDB per partit amb revisió, transaccions i diari local síncron per als desaments pendents. L'HTML independent pot usar localStorage si IndexedDB no està disponible amb file://. Importar JSON afegeix partits nous i ignora duplicats o conflictes sense sobreescriure. Compatible amb encerts-backup-1; no restaura preferències d'una còpia antiga. El cronòmetre importat queda en pausa. La migració conserva una còpia del registre antic; no s'esborren les claus originals. No hi ha sincronització entre dispositius. Exporta periòdicament tots els partits seleccionant-los; no esborris les dades del navegador sense còpia.
 
 ## Instal·lació i publicació
-Obre l'URL i instal·la des d'Ajustos. L'aplicació funciona sense Internet quan la memòria cau està preparada. El fitxer control_basquet_0.7.6.html és independent. Actualitza index.html, HTML independent i sw.js conjuntament; executa node tests/check.mjs i node tests/browser.mjs (requereix Playwright i Chromium). GitHub Actions comprova i publica main. No reutilitzis una versió de cache.
+Obre l'URL i instal·la des d'Ajustos. L'aplicació funciona sense Internet quan la memòria cau està preparada. El fitxer control_basquet_0.7.7.html és independent. Actualitza index.html, HTML independent i sw.js conjuntament; executa node tests/check.mjs i node tests/browser.mjs (requereix Playwright i Chromium). GitHub Actions comprova i publica main. No reutilitzis una versió de cache.
 
 ## Fases integrades
 0.7.0: motor i migració; 0.7.1: intercanvi JSON; 0.7.2: CRUD i paperera; 0.7.3: consolidació. Es publiquen conjuntament com a 0.7.3.

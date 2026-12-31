@@ -1,3 +1,6 @@
+## 0.7.7 — 31 de desembre 2026
+- Elimina la paperera de la interfície i aplica eliminació definitiva individual i massiva amb confirmació i transacció atòmica. Bloqueja la gestió durant l’operació, actualitza el llistat després de confirmar el desament i tracta els registres ja absents sense anul·lar tota la selecció. Els antics registres de paperera es mantenen ocults, sense purga automàtica.
+
 ## 0.7.6 — 31 de desembre 2026
 - Càrrega inicial limitada als 10 partits més recents; botó per carregar-los tots i càrrega completa en obrir ⋯. Índexs IndexedDB i accés directe per identificador, sense duplicar dades esportives.
 

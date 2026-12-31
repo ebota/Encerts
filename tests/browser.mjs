@@ -31,9 +31,16 @@ try{
  await click('matches-menu');await page.locator('#matches-controls:visible').waitFor();assert.equal(await page.locator('#export-matches').isDisabled(),true);assert.equal(await page.locator('#delete-matches').isDisabled(),true);
  await page.locator('#select-all-matches').check();assert.equal(await page.locator('#export-matches').isEnabled(),true);
  const downloadPromise=page.waitForEvent('download');await click('export-matches');const download=await downloadPromise;const path=await download.path();const data=JSON.parse(await readFile(path,'utf8'));assert.equal(data.matches.length,2);assert.equal(data.format,'encerts-partits-2');for(const m of data.matches)for(const p of m.state.periods){assert.ok(!('shots' in p));assert.ok(Array.isArray(p.events))}
- await click('delete-matches');await count(0);await click('trash-view');await count(2);
- await page.locator('#select-all-matches').check();await click('restore-matches');await count(0);await click('trash-view');await count(2);
- await page.locator('.match-delete').first().click();await count(1);await click('trash-view');await count(1);await page.locator('.match-delete').first().click();await count(0);await click('trash-view');await count(1);
+ // Cancel a bulk confirmation, then delete a single match and reimport it.
+ await page.evaluate(()=>{window.originalConfirm=window.confirm;window.confirm=()=>false});
+ await click('delete-matches');await ready();await count(2);
+ await page.evaluate(()=>{window.confirm=window.originalConfirm});
+ await page.locator('.match-delete').first().click();await ready();await count(1);
+ await page.locator('#import-file').setInputFiles({name:'partits.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});await count(2);await ready();
+ await page.locator('#select-all-matches').check();await click('delete-matches');await count(0);await ready();
+ // Permanent deletion: IndexedDB must no longer contain the records.
+ const remaining=await page.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open('encerts-partits',2);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,q=db.transaction('matches').objectStore('matches').count();q.onsuccess=()=>{db.close();resolve(q.result)};q.onerror=()=>reject(q.error)}}));
+ assert.equal(remaining,0);assert.equal(await page.locator('#delete-matches').isDisabled(),true);
  await page.locator('#import-file').setInputFiles({name:'partits.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});await count(2);
  await page.locator('#import-file').setInputFiles({name:'partits.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});await page.waitForTimeout(300);await count(2);
  await page.reload();await ready();await count(2);
@@ -63,6 +70,7 @@ try{
  await lp.locator('#matches-menu').click();await lp.locator('#matches-controls:visible').waitFor();assert.equal(await lp.locator('.match-row').count(),13);
  await lp.locator('#select-all-matches').check();assert.equal(await lp.locator('#selection-count').innerText(),'13 seleccionats');
  const dlp=lp.waitForEvent('download');await lp.locator('#export-matches').click();const dl=await dlp;const exported=JSON.parse(await readFile(await dl.path(),'utf8'));assert.equal(exported.matches.length,13);assert.ok(exported.matches.every(r=>!('listKey' in r)&&!('runningKey' in r)));
+ await lp.evaluate(()=>{window.confirm=()=>true});await lp.locator('#delete-matches').click();await lp.waitForFunction(()=>document.querySelectorAll('.match-row').length===0);await lp.locator('#new-match:enabled').waitFor();await lp.reload();await lp.locator('#new-match:enabled').waitFor();assert.equal(await lp.locator('.match-row').count(),0);
  await large.close();assert.deepEqual(errors,[]);console.log('Càrrega limitada i índexs de migració correctes');
- console.log('Proves reals Chromium: CRUD, importació, exportació, paperera, recuperació i offline correctes');
+ console.log('Proves reals Chromium: CRUD, importació, exportació, eliminació definitiva, recuperació i offline correctes');
 }finally{await browser.close();server.close()}
