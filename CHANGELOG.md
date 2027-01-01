@@ -1,3 +1,6 @@
+## 0.8.5 — 1 de gener 2027
+- Afegeix la creu de tancament a Info, amb el mateix disseny que Ajustos.
+
 ## 0.8.4 — 1 de gener 2027
 - Oculta el placeholder del nom d’equip quan rep el focus.
 - Manté només el requadre de l’últim tir del quart.
