@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-for(const file of ['index.html','control_basquet_0.8.3.html']){
+for(const file of ['index.html','control_basquet_0.8.4.html']){
  const content=read(file),scripts=[...content.matchAll(/<script>([\s\S]*?)<\/script>/g)];
  assert.equal(scripts.length,1,file);new vm.Script(scripts[0][1],{filename:file});
  const ids=[...content.slice(0,content.indexOf('<script>')).matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length);
  for(const id of ['matches-home','match-screen','new-match','matches-menu','select-all-matches','export-matches','delete-matches','import-matches','matches-back','score-graph','score-share','chart-score'])assert.ok(ids.includes(id),id);
- assert.ok(!ids.includes('reset'));assert.ok(!ids.includes('backup-save'));assert.ok(content.includes('0.8.3'));assert.ok(content.includes('return i===0?hit+miss:miss+hit'));assert.ok(content.includes('Cronòmetre aturat en canviar de quart'));assert.ok(content.includes('translateY(-4vh)'));assert.ok(content.includes('translateY(4vh)'));
+ assert.ok(!ids.includes('reset'));assert.ok(!ids.includes('backup-save'));assert.ok(content.includes('0.8.4'));assert.ok(content.includes('return i===0?hit+miss:miss+hit'));assert.ok(content.includes('Cronòmetre aturat en canviar de quart'));assert.ok(content.includes('translateY(-4vh)'));assert.ok(content.includes('translateY(4vh)'));
  const button=id=>content.match(new RegExp('<button[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)<\\/button>'))?.[1];
  assert.equal(button('graph-toggle'),button('score-graph'));assert.equal(button('share-menu'),button('score-share'));
  const model=content.split('// BEGIN MATCH MODEL')[1].split('// END MATCH MODEL')[0];
@@ -33,14 +33,14 @@ for(const file of ['index.html','control_basquet_0.8.3.html']){
  assert.throws(()=>vm.runInContext("parseImport({format:'invalid'})",ctx));
  assert.equal(vm.runInContext('clampQuarter(s,99)',ctx),1);
 }
-const sw=read('sw.js');new vm.Script(sw);assert.ok(sw.includes("VERSION='0.8.3'"));assert.ok(sw.includes('ACTIVATE_IF_SINGLE'));assert.ok(!sw.includes('matchAll'));
+const sw=read('sw.js');new vm.Script(sw);assert.ok(sw.includes("VERSION='0.8.4'"));assert.ok(sw.includes('ACTIVATE_IF_SINGLE'));assert.ok(!sw.includes('matchAll'));
 const manifest=JSON.parse(read('manifest.webmanifest'));assert.equal(manifest.display,'standalone');for(const icon of manifest.icons)assert.ok(read(icon.src).length);
 let skipped=0;const handlers={};vm.runInNewContext(sw,{URL,self:{location:{href:'https://example.test/Encerts/sw.js'},addEventListener:(n,f)=>handlers[n]=f,skipWaiting:()=>{skipped++;return Promise.resolve()}}});
 for(const type of ['ACTIVATE_UPDATE','ACTIVATE_IF_SINGLE'])handlers.message({data:{type},waitUntil:()=>{}});assert.equal(skipped,2);
 new vm.Script(read('actualitza.html').match(/<script>([\s\S]*?)<\/script>/)[1]);
 console.log('Comprovacions de model, HTML i PWA correctes');
 
-for(const file of ['index.html','control_basquet_0.8.3.html']){
+for(const file of ['index.html','control_basquet_0.8.4.html']){
  const content=read(file),source=content.split('function historyShotIcon(s,team){')[1].split('\nfunction render()')[0];
  const ctx=vm.createContext({});vm.runInContext('function historyShotIcon(s,team){'+source,ctx);
  for(const team of [0,1])for(const hit of [false,true])for(const p of [1,2,3]){
@@ -52,7 +52,7 @@ for(const file of ['index.html','control_basquet_0.8.3.html']){
  assert.ok(content.includes('id="matches-back" type="button" aria-label="Tornar als partits"><svg'));
 }
 
-for(const file of ['index.html','control_basquet_0.8.3.html']){
+for(const file of ['index.html','control_basquet_0.8.4.html']){
  const content=read(file);
  assert.ok(content.includes('RECENT_LIMIT=10'));assert.ok(content.includes("index.openCursor(range,'prev')"));
  assert.ok(content.includes("id=\"load-all-matches\""));assert.ok(content.includes("loadFullHistory(true)"));
@@ -63,14 +63,14 @@ for(const file of ['index.html','control_basquet_0.8.3.html']){
  assert.equal(vm.runInContext("indexedRecord({createdAt:100,deletedAt:300,state:{periods:[{clock:{running:true}}]}}).runningKey",ctx),undefined);
 }
 
-for(const file of ['index.html','control_basquet_0.8.3.html']){
+for(const file of ['index.html','control_basquet_0.8.4.html']){
  const content=read(file);
  assert.ok(!content.includes('id="trash-view"'));assert.ok(!content.includes('id="restore-matches"'));assert.ok(!content.includes('trashMode'));
  assert.ok(content.includes("await changeRecords(rows.map(r=>({id:r.id,allowed:[r.rev],record:null})))"));
  assert.ok(content.includes('Vols eliminar definitivament'));
 }
 
-for(const file of ['index.html','control_basquet_0.8.3.html']){
+for(const file of ['index.html','control_basquet_0.8.4.html']){
  const content=read(file),source=content.split('function createTranslator(messages')[1].split('function bindStaticTranslations')[0],ctx=vm.createContext({navigator:{languages:['fr-FR','es-MX']}});
  vm.runInContext('function createTranslator(messages'+source,ctx);
  assert.equal(vm.runInContext("createTranslator({'Nou partit':{es:'Nuevo partido',en:'New game'}}).tr('Nou partit')",ctx),'Nuevo partido');

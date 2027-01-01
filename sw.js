@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='0.8.3', PREFIX='encerts-app-', CACHE=PREFIX+VERSION;
+const VERSION='0.8.4', PREFIX='encerts-app-', CACHE=PREFIX+VERSION;
 const root=new URL('./',self.location.href),index=new URL('index.html',root).href;
 const assets=['index.html','manifest.webmanifest','icons/ball.svg'].map(p=>new URL(p,root).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);try{const responses=await Promise.all(assets.map(u=>fetch(u,{cache:'no-store'})));if(responses.some(r=>!r.ok))throw Error('Asset unavailable');if(!(await responses[0].clone().text()).includes('name="encerts-version" content="'+VERSION+'"'))throw Error('Version mismatch');await Promise.all(assets.map((u,i)=>cache.put(u,responses[i])))}catch(err){await caches.delete(CACHE);throw err}})()));

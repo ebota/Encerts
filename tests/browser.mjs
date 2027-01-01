@@ -11,9 +11,11 @@ const click=id=>page.locator('#'+id).click();const ready=()=>page.locator('#new-
 const count=async n=>{await page.waitForFunction(n=>document.querySelectorAll('.match-row').length===n,n)};
 try{
  await page.goto(url);await ready();await count(0);
- await click('new-match');await page.locator('#match-screen:visible').waitFor();await click('matches-back');await ready();await count(0);
+ await click('home-info');await page.locator('#info-dialog:visible').waitFor();assert.ok(await page.locator('#info-install').isVisible());assert.match(await page.locator('#info-dialog').innerText(),/Els partits es desen només/);await page.locator('#info-dialog form button').click();
+ await click('new-match');await page.locator('#match-screen:visible').waitFor();const emptyName=page.locator('#teams .name').first();await emptyName.focus();assert.equal(await emptyName.inputValue(),'');assert.equal(await emptyName.evaluate(e=>getComputedStyle(e,'::placeholder').color),'rgba(0, 0, 0, 0)');await click('matches-back');await ready();await count(0);
  await click('new-match');await page.locator('#teams .name').first().fill('Vic');await page.locator('#teams .name').last().fill('Manlleu');
  await page.locator('#teams .team').first().locator('[data-p="2"][data-hit="1"]').click();
+ assert.equal(await page.locator('.entry.last-game').count(),1);assert.equal(await page.locator('.last-label').count(),0);
  const marker=page.locator('#teams .team').first().locator('.entry .history-symbol').first();assert.equal(await marker.locator('circle').count(),3);assert.equal(await marker.locator('circle').first().getAttribute('fill'),'#1676d2');
  const back=await page.locator('#matches-back').boundingBox(),arrow=await page.locator('#matches-back svg').boundingBox();assert.ok(Math.abs((back.y+back.height/2)-(arrow.y+arrow.height/2))<1);
  await page.locator('[data-quarter="2"]').click();await page.locator('#teams .team').last().locator('[data-p="3"][data-hit="0"]').click();

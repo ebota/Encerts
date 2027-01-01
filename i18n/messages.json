@@ -291,30 +291,6 @@
     "es": "Autor:",
     "en": "Author:"
   },
-  "PWA (aplicació web progressiva):": {
-    "es": "PWA (aplicación web progresiva):",
-    "en": "PWA (progressive web app):"
-  },
-  "La versió web es pot instal·lar al mòbil o a l’ordinador i obrir des d’una icona, com una aplicació. Per instal·lar-la, obre la": {
-    "es": "La versión web se puede instalar en el móvil o el ordenador y abrir desde un icono, como una aplicación. Para instalarla, abre la",
-    "en": "The web version can be installed on a phone or computer and opened from an icon, like an app. To install it, open the"
-  },
-  "versió web": {
-    "es": "versión web",
-    "en": "web version"
-  },
-  "i ves a Ajustos → Aplicació → Instal·la l’aplicació. Si el navegador no permet la instal·lació directa, s’hi mostraran les instruccions alternatives.": {
-    "es": "y ve a Ajustes → Aplicación → Instala la aplicación. Si el navegador no permite la instalación directa, se mostrarán instrucciones alternativas.",
-    "en": "and go to Settings → Application → Install app. If direct installation is unavailable, alternative instructions will appear."
-  },
-  "Sense Internet:": {
-    "es": "Sin Internet:",
-    "en": "Offline:"
-  },
-  "La PWA funciona sense connexió un cop preparada la memòria cau. També pots obrir el fitxer HTML desat sense Internet. Els partits es desen automàticament al dispositiu. Pots crear-ne de nous o obrir els anteriors, i importar o exportar els seleccionats des del menú ⋯. Si esborres les dades del navegador pots perdre l’històric; exporta còpies JSON periòdicament.": {
-    "es": "La PWA funciona sin conexión una vez preparada la caché. También puedes abrir el archivo HTML guardado sin Internet. Los partidos se guardan automáticamente en el dispositivo. Puedes crear partidos, abrir los anteriores e importar o exportar los seleccionados desde ⋯. Si borras los datos del navegador puedes perder el historial; exporta copias JSON periódicamente.",
-    "en": "The PWA works offline once cached. You can also open the saved HTML file without internet. Games are automatically saved on your device. Create or reopen games and import or export selections from ⋯. Clearing browser data can remove your history; export JSON backups regularly."
-  },
   "Marcador de tot el partit": {
     "es": "Marcador de todo el partido",
     "en": "Full-game scoreboard"
@@ -554,10 +530,6 @@
   "Cap tir": {
     "es": "Ningún tiro",
     "en": "No shots"
-  },
-  "ÚLTIMA ACCIÓ DEL QUART": {
-    "es": "ÚLTIMA ACCIÓN DEL CUARTO",
-    "en": "LAST SHOT OF QUARTER"
   },
   "Encert {n}P": {
     "es": "Acierto {n}P",
@@ -887,17 +859,17 @@
     "es": "Autor: Ermengol Bota Arqué",
     "en": "Author: Ermengol Bota Arqué"
   },
-  "Versió: 0.8.3": {
-    "es": "Versión: 0.8.3",
-    "en": "Version: 0.8.3"
+  "Versió: 0.8.4": {
+    "es": "Versión: 0.8.4",
+    "en": "Version: 0.8.4"
   },
-  "Data de la versió: 31 de desembre 2026": {
-    "es": "Fecha de la versión: 31 de diciembre de 2026",
-    "en": "Release date: 31 December 2026"
+  "Data de la versió: 1 de gener 2027": {
+    "es": "Fecha de la versión: 1 de enero de 2027",
+    "en": "Release date: 1 January 2027"
   },
-  "31 de desembre 2026": {
-    "es": "31 de diciembre de 2026",
-    "en": "31 December 2026"
+  "1 de gener 2027": {
+    "es": "1 de enero de 2027",
+    "en": "1 January 2027"
   },
   "Visor de només lectura del partit. Consulta el marcador, els gràfics i els percentatges d’encert globals o per quart. Utilitza les pestanyes, les fletxes o llisca el gràfic per navegar. El fitxer HTML compartit conté les dades del partit i es pot consultar sense Internet.": {
     "es": "Visor de solo lectura del partido. Consulta el marcador, los gráficos y los porcentajes de acierto globales o por cuarto. Usa las pestañas, las flechas o desliza el gráfico para navegar. El archivo HTML compartido contiene los datos del partido y se puede consultar sin Internet.",
@@ -950,5 +922,13 @@
   "No s’ha pogut desar la preferència d’idioma.": {
     "es": "No se ha podido guardar la preferencia de idioma.",
     "en": "Could not save the language preference."
+  },
+  "Per utilitzar l’aplicació sense connexió, és recomanable instal·lar-la.": {
+    "es": "Para utilizar la aplicación sin conexión, es recomendable instalarla.",
+    "en": "To use the app offline, we recommend installing it."
+  },
+  "Els partits es desen només al teu dispositiu, però es poden exportar i importar.": {
+    "es": "Los partidos se guardan únicamente en tu dispositivo, pero se pueden exportar e importar.",
+    "en": "Games are stored only on your device, but can be exported and imported."
   }
 }

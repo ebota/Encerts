@@ -1,3 +1,8 @@
+## 0.8.4 — 1 de gener 2027
+- Oculta el placeholder del nom d’equip quan rep el focus.
+- Manté només el requadre de l’últim tir del quart.
+- Simplifica Info i incorpora el botó d’instal·lació compartit amb Ajustos. Actualitza les traduccions.
+
 ## 0.8.3 — 31 de desembre 2026
 - Integra fases 0.8.0–0.8.3: català, castellà, anglès, detecció del navegador, preferència d’idioma, visor multilingüe, PDF en idioma de l’app, diccionari integrat i proves.
 
