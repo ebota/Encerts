@@ -859,18 +859,6 @@
     "es": "Autor: Ermengol Bota Arqué",
     "en": "Author: Ermengol Bota Arqué"
   },
-  "Versió: 0.8.5": {
-    "es": "Versión: 0.8.5",
-    "en": "Version: 0.8.5"
-  },
-  "Data de la versió: 1 de gener 2027": {
-    "es": "Fecha de la versión: 1 de enero de 2027",
-    "en": "Release date: 1 January 2027"
-  },
-  "1 de gener 2027": {
-    "es": "1 de enero de 2027",
-    "en": "1 January 2027"
-  },
   "Visor de només lectura del partit. Consulta el marcador, els gràfics i els percentatges d’encert globals o per quart. Utilitza les pestanyes, les fletxes o llisca el gràfic per navegar. El fitxer HTML compartit conté les dades del partit i es pot consultar sense Internet.": {
     "es": "Visor de solo lectura del partido. Consulta el marcador, los gráficos y los porcentajes de acierto globales o por cuarto. Usa las pestañas, las flechas o desliza el gráfico para navegar. El archivo HTML compartido contiene los datos del partido y se puede consultar sin Internet.",
     "en": "Read-only game viewer. View the scoreboard, charts and shooting percentages for the whole game or by quarter. Use the tabs, arrows or swipe the chart to navigate. The shared HTML file contains the game data and works offline."
@@ -930,5 +918,129 @@
   "Els partits es desen només al teu dispositiu, però es poden exportar i importar.": {
     "es": "Los partidos se guardan únicamente en tu dispositivo, pero se pueden exportar e importar.",
     "en": "Games are stored only on your device, but can be exported and imported."
+  },
+  "Anàlisi": {
+    "es": "Análisis",
+    "en": "Analysis"
+  },
+  "Anàlisi · Domini i ratxes": {
+    "es": "Análisis · Dominio y rachas",
+    "en": "Analysis · Dominance and streaks"
+  },
+  "Domini dels tirs": {
+    "es": "Dominio de los tiros",
+    "en": "Share of field goal attempts"
+  },
+  "Tirs de camp": {
+    "es": "Tiros de campo",
+    "en": "Field goal attempts"
+  },
+  "Diferencial de tirs": {
+    "es": "Diferencia de tiros",
+    "en": "Attempt differential"
+  },
+  "Tirs lliures (separats)": {
+    "es": "Tiros libres (por separado)",
+    "en": "Free throw attempts (separate)"
+  },
+  "Alternança entre equips": {
+    "es": "Alternancia entre equipos",
+    "en": "Alternation between teams"
+  },
+  "Canvis d’equip entre tirs de camp": {
+    "es": "Cambios de equipo entre tiros de campo",
+    "en": "Team changes between field goal attempts"
+  },
+  "Ratxes de tirs de camp": {
+    "es": "Rachas de tiros de campo",
+    "en": "Field goal attempt streaks"
+  },
+  "Màxim de tirs seguits": {
+    "es": "Máximo de tiros seguidos",
+    "en": "Longest attempt streak"
+  },
+  "Mitjana de tirs seguits": {
+    "es": "Media de tiros seguidos",
+    "en": "Average streak length"
+  },
+  "Nombre de ratxes": {
+    "es": "Número de rachas",
+    "en": "Number of streaks"
+  },
+  "Ratxes de 3 o més tirs": {
+    "es": "Rachas de 3 o más tiros",
+    "en": "Streaks of 3 or more attempts"
+  },
+  "Màxima durada observada d’una ratxa": {
+    "es": "Máxima duración observada de una racha",
+    "en": "Longest observed streak duration"
+  },
+  "Distribució de les ratxes": {
+    "es": "Distribución de las rachas",
+    "en": "Streak length distribution"
+  },
+  "Què passa després d’un tir?": {
+    "es": "¿Qué ocurre después de un tiro?",
+    "en": "What happens after an attempt?"
+  },
+  "Després d’encert, torna a tirar el mateix equip": {
+    "es": "Tras acertar, vuelve a tirar el mismo equipo",
+    "en": "After a made shot, same team shoots again"
+  },
+  "Després d’encert, tira el rival": {
+    "es": "Tras acertar, tira el rival",
+    "en": "After a made shot, opponent shoots"
+  },
+  "Continuïtat després d’encert": {
+    "es": "Continuidad tras acierto",
+    "en": "Continuation after a made shot"
+  },
+  "Després d’error, torna a tirar el mateix equip": {
+    "es": "Tras fallar, vuelve a tirar el mismo equipo",
+    "en": "After a miss, same team shoots again"
+  },
+  "Després d’error, tira el rival": {
+    "es": "Tras fallar, tira el rival",
+    "en": "After a miss, opponent shoots"
+  },
+  "Cap tir de camp registrat.": {
+    "es": "No hay tiros de campo registrados.",
+    "en": "No field goal attempts recorded."
+  },
+  "Les ratxes compten tirs de camp consecutius del mateix equip, encertats o fallats; els tirs lliures es compten a part. No s’uneixen ratxes de quarts diferents.": {
+    "es": "Las rachas cuentan tiros de campo consecutivos del mismo equipo, acertados o fallados; los tiros libres se cuentan aparte. No se unen rachas de cuartos distintos.",
+    "en": "Streaks count consecutive field goal attempts by the same team, made or missed; free throws are counted separately. Streaks do not cross quarter boundaries."
+  },
+  "Les transicions només comparen dos tirs de camp seguits dins del mateix quart, sense tirs lliures intermedis. No identifiquen possessions, rebots ni recuperacions.": {
+    "es": "Las transiciones solo comparan dos tiros de campo seguidos dentro del mismo cuarto, sin tiros libres intermedios. No identifican posesiones, rebotes ni recuperaciones.",
+    "en": "Transitions compare consecutive field goal attempts within the same quarter, with no free throws in between. They do not identify possessions, rebounds or steals."
+  },
+  "Durada entre el primer i l’últim tir de la ratxa segons el cronòmetre registrat.": {
+    "es": "Duración entre el primer y el último tiro de la racha según el cronómetro registrado.",
+    "en": "Elapsed recorded clock time between the first and last attempt of the streak."
+  },
+  "Resum de domini i ratxes": {
+    "es": "Resumen de dominio y rachas",
+    "en": "Dominance and streaks summary"
+  },
+  "Marcador": {
+    "es": "Marcador",
+    "en": "Scoreboard"
+  },
+  "Tot": {
+    "es": "Todo",
+    "en": "All"
+  },
+  "Versió: 0.9.0": {
+    "es": "Versión: 0.9.0",
+    "en": "Version: 0.9.0"
+  },
+  "Data de la versió: 2 de gener 2027": {
+    "es": "Fecha de la versión: 2 de enero de 2027",
+    "en": "Release date: 2 January 2027"
+  },
+  "2 de gener 2027": {
+    "es": "2 de enero de 2027",
+    "en": "2 January 2027"
   }
 }

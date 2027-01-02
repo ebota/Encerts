@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Control de bàsquet</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#182334;background:#f3f5f9}*{box-sizing:border-box}body{margin:0;padding:16px}main{max-width:940px;margin:auto}.quarter-picker{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}.quarter-picker strong{font-size:13px}.quarter-buttons{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.quarter-buttons button{width:34px;height:34px;border:1px solid #cbd3df;border-radius:8px;background:white;color:#283951;font-weight:750;cursor:pointer}.quarter-buttons button.selected{background:#283951;color:white;border-color:#283951}.clock{background:#17243a;color:white;border-radius:12px;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.clock-readout{display:flex;align-items:center;gap:10px}.clock-controls{display:flex;gap:7px}.clock-controls button{white-space:nowrap}.time{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}.clock button,.actions button{padding:8px 13px;border:0;border-radius:9px;cursor:pointer;font-weight:700}.start{background:#22a16b;color:white}.pause{background:#f0b74a;color:#1b2636}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.team{background:white;border-radius:15px;padding:15px;min-width:0;box-shadow:0 2px 12px #0000000c}.name{width:100%;padding:10px;border:1px solid #d7dce5;border-radius:9px;font-size:17px;text-align:center;font-weight:700}
+.name:focus::placeholder{color:transparent}.total-line{text-align:center;font-size:12px;color:#526070;font-weight:650;margin-top:-8px;margin-bottom:8px}.total-line b{font-size:16px}.scoreline{display:flex;align-items:center;justify-content:center;gap:25px;margin:14px 0}.points{font-size:49px;font-weight:800}.attempts{font-size:25px;font-weight:700;color:#88919f}.caption{font-size:11px;color:#88919f;text-align:center}.pct{text-align:center;margin-bottom:12px;font-size:13px}.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 12px}.buttons button{border:0;border-radius:9px;color:white;padding:14px 3px;font-size:16px;font-weight:750;cursor:pointer;background:#16875a}.buttons .miss{background:#ca4848}.breakdown{font-size:12px;color:#526070}.history{margin-top:13px}.history h2{font-size:14px;margin:0 0 7px}.entries{height:205px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#c8ced8 transparent;padding-right:4px}.entries::-webkit-scrollbar{width:3px}.entries::-webkit-scrollbar-track{background:transparent}.entries::-webkit-scrollbar-thumb{background:#c8ced8;border-radius:8px}.entry{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 0;border-bottom:1px solid #edf0f4;font-size:12px}.entry small{display:block;color:#89919d;margin-top:3px}.entry button{border:1px solid #e5e7ec;background:white;border-radius:6px;padding:5px 8px;color:#c52f40;cursor:pointer}.actions{text-align:center;margin:18px}.actions button{background:#283951;color:white;margin:3px}.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#1b3049;color:white;padding:12px 20px;border-radius:10px;box-shadow:0 8px 25px #0004;z-index:5;display:none;text-align:center;max-width:90vw}.toast.visible{display:block}.chartbox{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:center;justify-content:center;padding:5px;overflow:auto}.chartinner{background:white;width:min(1200px,100%);max-height:98vh;overflow:auto;border-radius:10px;padding:9px;box-shadow:0 12px 45px #0004}.chartclose{background:transparent;color:#59677a;border:0;border-radius:6px;width:27px;height:27px;padding:0;font-size:17px;line-height:1;cursor:pointer;flex-shrink:0}.charthead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:5px}.charthead h2{margin:0;font-size:20px}.chart-scores{display:flex;align-items:center;gap:12px;flex:1;flex-wrap:wrap}.chart-score{display:flex;align-items:baseline;gap:5px;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}.chart-shots{font-size:14px;color:#89919f;font-weight:600}.chartbox[hidden]{display:none!important}.unusedchart{background:white;border-radius:15px;padding:15px;margin:14px 0;box-shadow:0 2px 12px #0000000c}.chartbox[hidden]{display:none}.chartbox svg{width:100%;height:auto;display:block;min-height:220px;border:1px solid #edf0f4;border-radius:8px}.chartlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;margin:8px 0}.latest{color:#116d4b;font-weight:700}@media(max-width:480px){body{padding:9px}.team{padding:9px}.scoreline{gap:12px}.points{font-size:40px}.attempts{font-size:21px}.buttons button{padding:13px 2px}.time{font-size:24px}.clock{gap:8px;padding:8px}.clock button{padding:7px 10px;font-size:12px}}
+.chart-summary{margin-top:14px}.chart-summary h3{font-size:17px;margin:0 0 9px}.chart-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary-team{border:1px solid #e0e6ef;border-radius:10px;padding:10px;min-width:0}.summary-team h4{margin:0 0 8px;font-size:16px}.summary-table{width:100%;border-collapse:collapse;font-size:14px}.summary-table th,.summary-table td{padding:6px 3px;border-bottom:1px solid #e9edf2;text-align:right}.summary-table th:first-child,.summary-table td:first-child{text-align:left}@media(max-width:450px){.chart-summary-grid{grid-template-columns:1fr}}
+
+/* Modal segur en mòbils: capçalera sempre dins de l’àrea visible. */
+.chartbox{align-items:flex-start;justify-content:center;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top, 0px) + 8px) 5px calc(env(safe-area-inset-bottom, 0px) + 8px);height:100%;height:100dvh;}
+.chartinner{flex:0 0 auto;max-height:none;overflow:visible;margin:0 auto;}
+@media(max-width:480px){.chartbox{padding-left:3px;padding-right:3px}.chartinner{padding:7px}}
+
+/* Colors suaus permanents i ressaltat temporal de l'últim tir. */
+.entry{border-radius:7px;padding:8px 7px;margin-bottom:2px}
+.entry.entry-hit{background:rgba(31,190,91,.15)}
+.entry.entry-miss{background:rgba(230,48,57,.15)}
+.entry.entry-new-hit{animation:entry-hit-fade 2s ease-out forwards}
+.entry.entry-new-miss{animation:entry-miss-fade 2s ease-out forwards}
+@keyframes entry-hit-fade{0%{background:rgba(31,190,91,.48)}100%{background:rgba(31,190,91,.15)}}
+@keyframes entry-miss-fade{0%{background:rgba(230,48,57,.42)}100%{background:rgba(230,48,57,.15)}}
+.clock{position:relative;justify-content:center;min-height:54px}.clock-readout{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.clock-controls{margin-left:auto}@media(max-width:650px){.clock-readout{position:static;transform:none}}
+.top-totals{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums}
+.top-total{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-size:27px;font-weight:800}
+.top-total.local{color:#69b8ff}.top-total.visitor{color:#ffae6c}
+.top-percent{font-size:10px;font-weight:650;color:#c1cad8}
+@media(max-width:650px){.clock{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:5px}.top-totals{position:static;transform:none;gap:7px;justify-self:start;min-width:0}.top-total{font-size:24px}.top-percent{font-size:9px}.clock-readout{grid-column:2;justify-self:center;gap:5px}.clock-controls{grid-column:3;justify-self:end;margin-left:0}}
+@media(max-width:360px){.top-totals{gap:5px}.top-total{font-size:21px}.top-percent{font-size:8px}.time{font-size:21px}.clock{padding:7px 5px}}
+#chart-back{display:none;background:#eef2f8;border:0;border-radius:6px;padding:6px 9px;font-size:12px;font-weight:700;color:#35465a;cursor:pointer}#chart-back.visible{display:inline-block}#shot-chart{touch-action:manipulation}#shot-chart.selectable{cursor:pointer}
+
+/* Marcador de pantalla completa, contrast alt i llegible de lluny */
+.clock{cursor:pointer}.clock button{cursor:pointer}
+.score-overlay{position:fixed;inset:0;z-index:60;background:#08111f;color:white;display:flex;flex-direction:column;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 18px)}
+.score-overlay[hidden]{display:none!important}
+.score-overlay-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.score-overlay-head strong{font-size:clamp(17px,3vw,28px)}
+.score-overlay-close{background:#273b58;color:white;border:2px solid #8fa3be;border-radius:10px;font-size:28px;width:48px;height:48px;cursor:pointer}
+.score-overlay-names,.score-overlay-total,.score-overlay-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;text-align:center}
+.score-overlay-names{margin-top:12px;font-size:clamp(18px,3.5vw,38px);font-weight:800;overflow-wrap:anywhere}
+.score-overlay-local{color:#65baff}.score-overlay-visitor{color:#ffae69}
+.score-overlay-total{align-items:center;flex:1;min-height:120px}
+.score-overlay-total div{font-size:clamp(80px,19vw,280px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.score-overlay-periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.score-overlay-period{border:1px solid #516783;background:#15253a;border-radius:12px;padding:10px 4px;text-align:center}
+.score-overlay-period-label{font-size:clamp(14px,2vw,23px);font-weight:800;color:#d6e1f1}
+.score-overlay-row{gap:5px;margin-top:6px;font-size:clamp(24px,5vw,65px);font-weight:900;font-variant-numeric:tabular-nums}
+@media(max-width:650px){.score-overlay-periods{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.score-overlay-period{padding:6px 3px}.score-overlay-total{min-height:90px}.score-overlay-total div{font-size:clamp(70px,21vw,150px)}}
+
+/* Marcador gegant: llista de parcials i percentatges. */
+.score-overlay-total{flex:0 0 auto;min-height:0;margin:12px 0 22px;gap:8px}
+.score-overlay-total .big-score{display:flex;justify-content:center;align-items:baseline;gap:7px;min-width:0}
+.score-overlay-total .big-score .score-number{font-size:clamp(68px,18vw,220px);font-weight:900;line-height:1}
+.score-overlay-total .score-percent{font-size:clamp(13px,2.5vw,28px);color:#c7d2e1;font-weight:700}
+.score-overlay-periods{display:flex;flex-direction:column;gap:3px;max-width:900px;width:100%;margin:0 auto}
+.score-overlay-period{display:grid;grid-template-columns:minmax(55px,1fr) minmax(0,2fr) 20px minmax(0,2fr);align-items:baseline;gap:8px;background:transparent;border:0;border-bottom:1px solid #33435b;border-radius:0;padding:7px 4px}
+.score-overlay-period-label{font-size:clamp(18px,3.5vw,34px);text-align:right}
+.score-overlay-period .part-value{font-size:clamp(25px,5vw,54px);font-weight:900;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:7px}
+.score-overlay-period .part-value.local{justify-content:flex-end;color:#65baff}
+.score-overlay-period .part-value.visitor{justify-content:flex-start;color:#ffae69}
+.score-overlay-period .part-percent{font-size:clamp(11px,1.8vw,19px);color:#c7d2e1}
+.score-overlay-period .part-dash{text-align:center;font-size:clamp(22px,4vw,40px);color:white}
+#share-chart{background:#17243a;color:white;border:0;border-radius:7px;padding:8px 12px;font-weight:750;cursor:pointer}
+#share-chart:disabled,#pdf-chart:disabled{opacity:.5}#pdf-chart{background:#e9eef5;color:#17243a;border:1px solid #b7c6d8;border-radius:7px;padding:8px 12px;font-weight:750;cursor:pointer}
+@media(max-width:450px){.score-overlay-period{grid-template-columns:42px minmax(0,1fr) 14px minmax(0,1fr);gap:4px}.score-overlay-period .part-value{gap:4px}}
+
+/* Navegació discreta entre el gràfic general i els quarts */
+.chart-navigation{position:relative;width:100%}
+.chart-nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:108px;border:0;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;touch-action:manipulation}
+.chart-nav-arrow.left{left:0}.chart-nav-arrow.right{right:0}
+.chart-nav-arrow svg{width:26px;height:68px;min-height:0!important;border:0!important;overflow:visible;opacity:.32;transition:opacity .15s}
+.chart-nav-arrow:hover svg,.chart-nav-arrow:focus-visible svg{opacity:.8}
+.chart-nav-arrow[hidden]{display:none!important}
+@media(max-width:480px){.chart-nav-arrow{width:35px;height:90px}.chart-nav-arrow svg{width:21px;height:56px}}
+.quarter-buttons button:not(.played):not(.running){background:#e5e7eb;color:#64748b}.quarter-buttons button.played{background:#dbeafe;color:#1d4ed8}.quarter-buttons button.running{background:#15803d;color:white}.quarter-buttons button.selected{outline:2px solid #283951;outline-offset:2px}dialog{border:0;border-radius:14px;padding:20px;max-width:90vw;color:#182334;box-shadow:0 12px 45px #0004}dialog::backdrop{background:#0008}dialog button{padding:10px;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer}dialog form{margin-top:16px;text-align:right}
+#teams .team:first-child{background:#e5f1ff}#teams .team:last-child{background:#fff0e2}#teams .buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}#teams .buttons button{padding:0;font-size:23px;touch-action:manipulation;user-select:none}#teams .buttons button[data-p="2"]{height:80px;font-size:28px}#teams .buttons button[data-p="3"]{height:64px}#teams .buttons button[data-p="1"]{height:48px}#teams .buttons button:active,#teams .buttons button.pressed{filter:brightness(.72);transform:scale(.97)}#teams .entry.last-game{outline:2px solid #283951;outline-offset:-2px;font-weight:750;border-radius:6px}#teams .entry.last-game .quick-actions{display:flex;justify-content:center;gap:8px;margin:8px 0}.quick-actions button{background:#283951;color:white;border:0;border-radius:9px;padding:10px;font-weight:700;touch-action:manipulation}.quick-actions button:disabled{opacity:.45}.shot-labels{display:flex;justify-content:space-around;font-size:11px;font-weight:700}.test-vibes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}button{touch-action:manipulation;user-select:none}
+
+#shot-feedback{position:fixed;inset:0;z-index:2147483647;pointer-events:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:5vw;box-sizing:border-box;color:white;background:rgba(21,128,61,.8);opacity:0;visibility:hidden;overflow:hidden;text-shadow:0 2px 6px #0003}
+#shot-feedback{justify-content:flex-start;padding:0 5vw}#shot-feedback .feedback-content{height:50%;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}#shot-feedback.visitor .feedback-content{align-items:flex-end;text-align:right}#shot-feedback.miss{background:rgba(185,28,28,.8)}#shot-feedback.undo{background:rgba(71,85,105,.8)}#shot-feedback .feedback-number{font-size:min(43vw,42vh);font-weight:900;line-height:1;letter-spacing:-.05em}#shot-feedback .feedback-team{font-size:clamp(20px,6vw,48px);font-weight:800;max-width:90vw;overflow-wrap:anywhere}#shot-feedback .feedback-label{font-size:clamp(18px,5vw,36px);font-weight:700}#shot-feedback:not(.miss):not(.undo) .feedback-content{transform:translateY(-4vh)}
+#shot-feedback.miss .feedback-content{transform:translateY(4vh)}
+#shot-feedback.undo .feedback-number{font-size:min(22vw,22vh)}
+@media(prefers-reduced-motion:reduce){#shot-feedback{display:none}}
+.quarter-manage{display:flex;gap:5px}.quarter-manage button{width:34px;height:34px;border:1px solid #cbd3df;border-radius:8px;background:white;color:#283951;font-size:20px;font-weight:750;cursor:pointer}.quarter-manage button:disabled{opacity:.35;cursor:default}.quarter-buttons button{width:auto;min-width:34px;padding:0 6px}.quarter-picker{flex-wrap:nowrap;gap:6px}.quarter-picker strong{flex:none}.quarter-buttons{flex:1;min-width:0;flex-wrap:nowrap;justify-content:flex-start;gap:4px;overflow-x:auto;padding:3px;scrollbar-width:thin}.quarter-buttons button{flex:1 0 25px;min-width:25px;max-width:34px;padding:0 3px}.quarter-manage{flex:none;flex-direction:column;gap:2px}.quarter-manage button{width:24px;height:20px;padding:0;line-height:1;font-size:12px;border-radius:5px}@media(max-width:380px){.quarter-picker{gap:4px}.quarter-picker strong{font-size:11px}.quarter-buttons{gap:3px}.quarter-buttons button{min-width:23px;flex-basis:23px;padding:0 2px}}#settings-open{flex:none;width:30px;height:34px;padding:0;border:1px solid #cbd3df;border-radius:7px;background:white;color:#283951;font-size:20px}#settings-dialog details{margin:16px 0}#settings-dialog summary{cursor:pointer;font-weight:600}#settings-dialog button{margin:3px}#settings-dialog .settings-caption{font-size:11px;text-transform:uppercase;color:#64748b;border-top:1px solid #dce2ea;padding-top:12px;margin:12px 0 6px;font-weight:700;letter-spacing:.04em}#settings-dialog .settings-row{display:flex;align-items:center;justify-content:space-between;gap:8px}#settings-dialog .quarter-stepper{display:flex;align-items:center;gap:8px}#settings-dialog .quarter-stepper button{width:38px;height:38px;padding:0;margin:0;background:white;color:#283951;border:1px solid #cbd3df;border-radius:8px;font-size:23px}#settings-dialog .quarter-stepper button:disabled{opacity:.35}#quarter-count{min-width:28px;text-align:center;font-size:24px;font-weight:700}#settings-dialog .settings-note{font-size:12px;color:#64748b;margin:6px 0}#settings-dialog .setting-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0;padding:12px 0;border:0;background:transparent;color:inherit;text-align:left;font-size:15px;font-weight:500;box-shadow:none}#settings-dialog .switch-track{position:relative;flex:0 0 44px;height:26px;border-radius:20px;background:#9ca3af;transition:background .18s}#settings-dialog .switch-track:after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:white;transition:transform .18s}#settings-dialog .setting-switch[aria-checked=true] .switch-track{background:#16a34a}#settings-dialog .setting-switch[aria-checked=true] .switch-track:after{transform:translateX(18px)}.history-symbol{width:18px;height:18px;vertical-align:middle;margin-right:4px;flex:none} 
+.clock #score-expand{position:absolute;left:2px;top:50%;transform:translateY(-50%);width:24px;height:34px;padding:3px;background:transparent;color:#c1cad8;border:0;display:grid;place-items:center}.clock #score-expand svg{width:17px;height:17px}.clock .top-totals{left:30px}@media(max-width:650px){.clock{padding-left:29px}.clock .top-totals{left:auto}}
+.score-overlay{padding:calc(env(safe-area-inset-top,0px) + 6px) 8px calc(env(safe-area-inset-bottom,0px) + 8px)}.score-overlay-head strong{font-size:clamp(20px,5vw,36px)}.score-overlay-names{font-size:clamp(20px,5vw,42px);margin-top:5px}.score-overlay-total{margin:4px 0 12px;gap:4px}.score-overlay-total .big-score{flex-direction:column;align-items:center;gap:0;container-type:inline-size}.score-overlay-total .big-score .score-number{font-size:clamp(48px,72cqw,320px);letter-spacing:-.045em}.score-overlay-total .big-score.three-digits .score-number{font-size:clamp(36px,51cqw,250px)}.score-overlay-total .big-score.many-digits .score-number{font-size:clamp(24px,34cqw,180px)}.score-overlay-total .score-percent{font-size:clamp(30px,30cqw,100px);color:inherit;opacity:.65;font-weight:500;line-height:1.15}.score-overlay-period{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:4px;padding:4px;background:#111d2e;border:0;border-radius:8px}.score-overlay-period.current{background:#24354a}.score-overlay-period-label{grid-column:2;grid-row:1;text-align:center;font-size:clamp(18px,4vw,32px)}.score-overlay-period .part-value{flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:clamp(30px,8vw,64px);line-height:1.05}.score-overlay-period .part-value.local{grid-column:1;grid-row:1}.score-overlay-period .part-value.visitor{grid-column:3;grid-row:1}.score-overlay-period .part-percent{color:inherit;opacity:.65;font-size:clamp(18px,4.5vw,32px);font-weight:500}.score-overlay-period .part-dash{display:none}@media(orientation:landscape) and (max-height:600px){.score-overlay-total .big-score .score-number{font-size:min(72cqw,32vh)}.score-overlay-total .big-score.three-digits .score-number{font-size:min(51cqw,32vh)}.score-overlay-total .score-percent{font-size:min(30cqw,13vh)}.score-overlay-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.score-overlay-period .part-value{font-size:clamp(24px,6vh,42px)}.score-overlay-period .part-percent{font-size:clamp(16px,4vh,24px)}}
+.quarter-buttons button{max-width:none;flex-grow:1}
+#settings-dialog .settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px}#settings-dialog .settings-head h2{margin:0}#settings-dialog #settings-close{flex:0 0 44px;width:44px;height:44px;padding:0;margin:0;font-size:28px;line-height:1;background:transparent;color:inherit;border:0;border-radius:8px;cursor:pointer}#info-dialog .settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px}#info-dialog .settings-head h2{margin:0}#info-dialog #info-close{flex:0 0 44px;width:44px;height:44px;padding:0;margin:0;font-size:28px;line-height:1;background:transparent;color:inherit;border:0;border-radius:8px;cursor:pointer}
+/* Accessos de consulta: fora dels parcials, sense canviar les mides del marcador. */
+.score-overlay-toolbar{position:sticky;top:0;z-index:2;background:#08111f;flex:none;padding-bottom:7px}
+.score-overlay-close{flex:none}
+.score-overlay-actions{display:flex;gap:8px;margin-top:8px}
+.score-overlay-actions button{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border:1px solid #516783;border-radius:8px;background:#17283f;color:#fff;font-size:15px;font-weight:650;cursor:pointer;touch-action:manipulation}
+.score-overlay-actions svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(orientation:landscape) and (max-height:600px){.score-overlay-toolbar{display:flex;align-items:center;gap:12px}.score-overlay-head{display:contents}.score-overlay-head strong{flex:1;min-width:0}.score-overlay-close{order:3}.score-overlay-actions{margin-top:0;flex:0 1 auto}.score-overlay-actions button{white-space:nowrap}}
+
+/* La navegació entre pantalles és independent del selector de gràfics per quart. */
+.chart-consult-toolbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;padding:2px 0 5px}
+#chart-score,#chart-back{min-height:44px;padding:8px 12px;touch-action:manipulation}
+#chart-score{background:#eef2f8;border:1px solid #cbd5e1;border-radius:8px;color:#283951;font-size:14px;font-weight:700;cursor:pointer}
+.chart-consult-toolbar .chartclose{width:44px;height:44px;font-size:28px;border:1px solid #cbd5e1;background:#f4f6fa;color:#283951}
+#chart-prev,#chart-next{min-width:44px;touch-action:manipulation}
+.score-overlay{overscroll-behavior:contain}
+.score-overlay-actions button:focus-visible,#chart-score:focus-visible,#chart-back:focus-visible,.chartclose:focus-visible,.score-overlay-close:focus-visible{outline:3px solid #527fba;outline-offset:2px}
+
+/* Mateix grafisme per a Gràfic i Compartir al registre i al marcador. */
+.actions .consult-action,.score-overlay-actions .consult-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #516783;border-radius:8px;background:#17283f;color:#fff;font-family:inherit;font-size:15px;font-weight:650;line-height:1.2;vertical-align:middle;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.consult-action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.consult-action:focus-visible{outline:3px solid #527fba;outline-offset:2px}
+
+[hidden]{display:none!important}
+#matches-home{max-width:620px;margin:0 auto;padding-bottom:20px}
+.matches-header,.matches-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.matches-header h1{font-size:clamp(19px,5vw,27px);margin:8px 0 16px}.matches-title h2{font-size:17px;margin:12px 0}
+#matches-home button,#matches-back{font-family:inherit;cursor:pointer;touch-action:manipulation}
+.matches-icon,#matches-back{min-width:44px;min-height:44px;border:1px solid #cbd3df;background:white;color:#283951;border-radius:8px;display:grid;place-items:center;padding:5px;font-size:25px;flex:none}
+.matches-icon svg,.match-delete svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#matches-back{min-width:32px;width:32px;min-height:34px;height:34px;padding:0;display:grid;place-items:center;line-height:1}#matches-back svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.matches-primary{width:100%;min-height:56px;background:#283951;color:white;border:0;border-radius:12px;font-size:20px;font-weight:750;margin:4px 0 8px}
+.matches-primary span{margin-right:5px;font-size:24px}
+#matches-status,#matches-count{font-size:13px;color:#64748b;text-align:center;margin:8px 0}#matches-status:empty{display:none}
+#matches-controls{background:#fff;border:1px solid #d5deea;border-radius:12px;padding:10px;margin-bottom:12px;display:grid;gap:9px}
+.matches-controls-row{display:flex;gap:6px;flex-wrap:wrap}
+.matches-controls-row button{flex:1;min-height:44px;border:1px solid #cbd3df;border-radius:8px;background:#f4f7fb;color:#283951;font-size:14px;font-weight:650;padding:7px 8px}
+#export-matches:not(:disabled){background:#283951;color:white}#delete-matches:not(:disabled){color:#b91c1c}
+#matches-home button:disabled{opacity:.42;cursor:default}
+#search-matches{width:100%;min-height:44px;border:1px solid #cbd3df;border-radius:8px;padding:8px;font:inherit}
+.matches-selection{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#283951}
+.matches-selection label{display:flex;align-items:center;gap:7px;min-height:44px}
+#matches-home input[type=checkbox]{width:22px;height:22px;accent-color:#283951;margin:0;flex:none;cursor:pointer}
+#matches-list{display:grid;gap:9px}
+.match-row{display:flex;align-items:center;gap:8px;min-width:0}
+.match-card{flex:1;min-width:0;border:1px solid #cbd3df;border-radius:11px;padding:0;overflow:hidden;background:white;text-align:center;color:#182334}
+.match-date{display:block;color:#64748b;font-size:12px;padding:6px}
+.match-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.match-side{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:2px;padding:8px 4px;color:#1e40af;background:#dbeafe}
+.match-side+ .match-side{color:#9a3412;background:#ffedd5}
+.match-name{font-weight:750;overflow-wrap:anywhere;line-height:1.15;font-size:15px}
+.match-points{font-size:34px;line-height:1.05;font-weight:850;font-variant-numeric:tabular-nums}
+.match-pct{font-size:15px;font-weight:650}
+.match-delete{flex:0 0 44px;width:44px;min-height:44px;display:grid;place-items:center;background:white;border:1px solid #d6dbe4;border-radius:8px;color:#b91c1c}
+.match-row.selected .match-card{outline:2px solid #527fba;outline-offset:1px}
+#matches-home footer{text-align:center;margin-top:22px}#home-info{border:0;background:none;color:#89919f;text-decoration:underline;padding:10px}
+#matches-home button:focus-visible,#matches-back:focus-visible{outline:3px solid #527fba;outline-offset:2px}
+#storage-warning{position:sticky;top:0;z-index:4;background:#fff2ce;color:#78350f;border:1px solid #e8b44e;border-radius:8px;padding:9px;margin-bottom:8px;font-size:13px}
+
+#settings-dialog.home-settings .match-settings{display:none}
+#load-all-matches{width:100%;min-height:44px;background:white;color:#283951;border:1px solid #cbd3df;border-radius:8px;font-size:15px;font-weight:650;margin-top:8px;padding:8px 12px}
+.language-row{padding:8px 0}.language-row select{font:inherit;min-height:44px;max-width:68%;padding:6px;border:1px solid #cbd3df;border-radius:8px;background:white;color:#283951}
+
+.dom-content{font-variant-numeric:tabular-nums;--dom-blue:#1676d2;--dom-orange:#c45f20;--dom-rule:#dce4ed;--dom-muted:#536579;--dom-track:#e5eaf1}
+.dom-content h3{margin:18px 0 7px;font-size:17px}
+.dom-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 8px;font-size:14px}
+.dom-table th,.dom-table td{padding:9px 3px;border-bottom:1px solid var(--dom-rule);text-align:center;overflow-wrap:anywhere}
+.dom-table thead th:first-child,.dom-table thead th:last-child{width:24%;font-size:14px}
+.dom-table tbody th{font-size:13px;font-weight:550;line-height:1.25}
+.dom-table tbody td{font-size:20px;font-weight:800}
+.dom-local{color:var(--dom-blue)}.dom-visitor{color:var(--dom-orange)}
+.dom-local-fill{background:#438de0}.dom-visitor-fill{background:#df873b}
+.dom-share{height:13px;display:flex;border-radius:8px;overflow:hidden}
+.dom-share span{height:100%}.dom-alternation{text-align:center;margin:14px 0;font-size:14px}.dom-alternation strong{font-size:19px}.dom-alternation small{display:block;color:var(--dom-muted);margin-top:4px}
+.dom-hist{display:grid;gap:7px}.dom-hist-row{display:grid;grid-template-columns:65px minmax(0,1fr);align-items:center;gap:8px}.dom-hist-row>span{font-size:13px}
+.dom-hist-line{display:flex;align-items:center;gap:6px;margin:3px 0}.dom-track{height:9px;flex:1;background:var(--dom-track);border-radius:4px;overflow:hidden}.dom-track>span{display:block;height:100%}.dom-hist-line b{width:38px;text-align:right;font-size:13px}
+.dom-note{font-size:12px;color:var(--dom-muted);line-height:1.45;margin:12px 0}
+
+#analysis-overlay{position:fixed;inset:0;z-index:61;background:#08111f;color:white;overflow:auto;overscroll-behavior:contain;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 18px)}
+#analysis-overlay .dom-content{--dom-blue:#95c7ff;--dom-orange:#ffbe83;--dom-rule:#33445c;--dom-muted:#b8c7d9;--dom-track:#203047}
+.analysis-shell{max-width:680px;margin:auto}
+.analysis-head{position:sticky;top:0;background:#08111f;padding:calc(env(safe-area-inset-top,0px) + 8px) 0 8px;z-index:2}
+.analysis-title{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.analysis-title h2{font-size:19px;margin:0;flex:1}
+.analysis-head button{min-height:44px;background:#17283f;color:white;border:1px solid #516783;border-radius:8px;padding:8px 10px;font:inherit;font-weight:650;cursor:pointer}
+#analysis-close{width:44px;font-size:25px;padding:0}
+#analysis-scopes{display:flex;gap:5px;overflow-x:auto;margin-top:8px;padding:2px 0}
+#analysis-scopes button{white-space:nowrap;flex:0 0 auto;min-width:44px}
+#analysis-scopes button[aria-pressed=true]{background:#e5edf8;color:#182334;border-color:#e5edf8}
+#analysis-overlay button:focus-visible{outline:2px solid #95c7ff;outline-offset:2px}
+#analysis-body{padding-bottom:12px}
+.score-overlay-actions #score-analysis{flex:1;min-width:0}
+@media(max-width:420px){.score-overlay-actions{gap:4px}.score-overlay-actions button{padding:7px 5px!important;font-size:13px!important;gap:4px!important}.score-overlay-actions svg{width:17px;height:17px}}
+</style></head><body><div id="shot-feedback" aria-hidden="true"><div class="feedback-content"><div class="feedback-team"></div><div class="feedback-number"></div><div class="feedback-label"></div></div></div><section id="matches-home" aria-label="Partits desats">
+<header class="matches-header"><h1>Control de bàsquet</h1><button id="home-settings" class="matches-icon" type="button" aria-label="Ajustos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/></svg></button></header>
+<button id="new-match" class="matches-primary" disabled type="button"><span aria-hidden="true">＋</span> Nou partit</button>
+<p id="matches-status" role="status">Carregant els partits…</p>
+<div class="matches-title"><h2 id="matches-title">Partits desats</h2><button class="matches-icon" id="matches-menu" type="button" disabled aria-label="Gestionar partits" aria-expanded="false" aria-controls="matches-controls">⋯</button></div>
+<section id="matches-controls" hidden aria-label="Gestió de partits">
+<div class="matches-controls-row"><button id="import-matches" type="button">Importar</button><button id="sort-matches" type="button">Més recents primer</button></div>
+<input id="search-matches" type="search" placeholder="Cerca equip o data…" aria-label="Cerca equip o data">
+<div class="matches-selection"><label><input id="select-all-matches" type="checkbox"> Tots els visibles</label><span id="selection-count" aria-live="polite">0 seleccionats</span></div>
+<div class="matches-controls-row"><button id="export-matches" type="button" disabled>Exportar</button><button id="delete-matches" type="button" disabled>Eliminar</button></div>
+</section>
+<input id="import-file" type="file" accept=".json,application/json" hidden>
+<div id="matches-list"></div><p id="matches-count"></p><button id="load-all-matches" type="button" hidden>Carregar tots els partits</button>
+<footer><button id="home-info" type="button">info</button></footer>
+</section><main id="match-screen" hidden><div id="storage-warning" hidden role="alert"></div><div class="quarter-picker"><button id="matches-back" type="button" aria-label="Tornar als partits"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><strong>Quart</strong><div class="quarter-buttons" id="quarter-buttons" role="group" aria-label="Selecciona el quart"></div><button id="settings-open" type="button" aria-label="Ajustos" title="Ajustos">⚙</button></div><section class="clock"><button id="score-expand" type="button" title="Ampliar marcador" aria-label="Ampliar marcador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M3 16v5h5"/></svg></button><div class="top-totals" id="top-totals" aria-label="Puntuació i percentatge total dels equips"><div class="top-total local"><span>0</span><span class="top-percent">0%</span></div><div class="top-total visitor"><span>0</span><span class="top-percent">0%</span></div></div><div class="clock-readout"><div class="time" id="clock">00:00</div><div id="clock-status" style="font-size:11px;opacity:.75">En pausa</div></div><div class="clock-controls"><button class="start" id="clock-toggle">▶ Start</button></div></section><div class="quick-actions"><button id="undo">↶ Desfer últim tir</button></div><div class="grid" id="teams"></div><div class="actions"><button type="button" class="consult-action" id="graph-toggle"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M6 15l4-4 4 3 6-8"/></svg><span>Gràfic</span></button><button type="button" class="consult-action" id="share-menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span>Compartir</span></button></div><section id="chartbox" class="chartbox" hidden role="dialog" aria-modal="true" aria-label="Gràfic del partit"><div class="chartinner"><div class="chart-consult-toolbar"><button type="button" id="chart-score" aria-label="Veure marcador ampliat">← Marcador</button><button class="chartclose" id="close-chart" aria-label="Tornar al registre del partit" title="Tornar al partit">×</button></div><div class="charthead"><button id="chart-back" type="button">← Partit complet</button><h2 id="chart-quarter-title">Partit complet</h2><div class="chart-scores" id="chart-scores"></div></div><div class="chart-navigation" id="chart-navigation"><button type="button" class="chart-nav-arrow left" id="chart-prev" aria-label="Gràfic anterior" hidden><svg viewBox="0 0 28 72" aria-hidden="true"><path d="M24 5 L4 36 L24 67" fill="none" stroke="#26384e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="chart-nav-arrow right" id="chart-next" aria-label="Gràfic següent" hidden><svg viewBox="0 0 28 72" aria-hidden="true"><path d="M4 5 L24 36 L4 67" fill="none" stroke="#26384e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><svg id="shot-chart" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Punts acumulats segons el temps de partit"></svg></div><div class="chart-summary"><h3 id="chart-summary-title">Resum de tirs per equip</h3><div class="chart-summary-grid" id="chart-summary-grid"></div></div></div></section><footer style="text-align:center;margin:20px"><button id="info-open" style="border:0;background:none;color:#89919f;cursor:pointer;text-decoration:underline">info</button></footer></main><dialog id="share-dialog"><h2>Compartir partit</h2><button id="pdf-chart">PDF</button> <button id="share-chart">Visor HTML interactiu</button><form method="dialog"><button>Tancar</button></form></dialog><dialog id="settings-dialog"><div class="settings-head"><h2>Ajustos</h2><button type="button" id="settings-close" aria-label="Tancar ajustos" title="Tancar ajustos">×</button></div><div class="match-settings"><div class="settings-caption">Configuració del partit</div><div class="settings-row"><strong>Nombre de quarts</strong><div class="quarter-stepper"><button id="quarter-remove" type="button" aria-label="Eliminar l’últim quart">−</button><output id="quarter-count" aria-live="polite"></output><button id="quarter-add" type="button" aria-label="Afegir un quart">+</button></div></div><p id="quarter-min" class="settings-note"></p></div><div class="settings-caption">Preferències</div><div class="settings-row language-row"><label for="language-select">Idioma</label><select id="language-select" aria-label="Idioma"><option value="auto">Automàtic</option><option value="ca">Català</option><option value="es">Español</option><option value="en">English</option></select></div><button class="setting-switch" id="vibration-toggle" type="button" role="switch" aria-checked="false"><span>Vibració</span><span class="switch-track" aria-hidden="true"></span></button><button class="setting-switch" id="visual-toggle" type="button" role="switch" aria-checked="false"><span>Efecte visual</span><span class="switch-track" aria-hidden="true"></span></button><button class="setting-switch" id="wake-toggle" type="button" role="switch" aria-checked="false"><span>Mantenir pantalla encesa</span><span class="switch-track" aria-hidden="true"></span></button><p id="wake-status" role="status" style="font-size:12px"></p><div class="settings-caption">Aplicació</div><p>Versió instal·lada: <strong>0.9.0</strong></p><button type="button" id="pwa-install" hidden style="display:none;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 6v9m-3-3 3 3 3-3m-4 4h2"/></svg><span id="pwa-install-label">Instal·la l’aplicació</span></button><p id="pwa-install-help" role="status" hidden></p><p id="pwa-status" role="status">Comprovant disponibilitat sense Internet…</p><button type="button" id="pwa-check">Comprova les actualitzacions</button><div class="settings-caption">Còpies de seguretat</div><p>Al llistat de partits, obre ⋯, selecciona els partits i prem Exportar. Des del mateix menú pots importar còpies JSON.</p><details><summary>Avançat</summary><p><strong>Vibracions a Android:</strong> si el mòbil no vibra, activa Configuració → So i vibració → Respostes hàptiques interactives → Resposta tàctil. Aquesta opció també pot activar vibracions en altres interaccions del sistema. El navegador pot acceptar la petició sense que el mòbil vibri físicament.</p><p>Prova les vibracions (sense registrar tirs):</p><div class="test-vibes" id="test-vibes"></div><button type="button" id="vibration-long-test">Prova de vibració (1 segon)</button><p id="vibration-result" role="status" style="font-size:12px;overflow-wrap:anywhere"></p><p id="vibration-note" style="font-size:12px"></p></details><form method="dialog"><button>Tancar</button></form></dialog><dialog id="info-dialog"><div class="settings-head"><h2>Control de bàsquet</h2><button type="button" id="info-close" aria-label="Tancar" title="Tancar">×</button></div><p><strong>Data:</strong> 2 de gener 2027</p><p><strong>Versió:</strong> 0.9.0</p><p><strong>Descripció:</strong> Registra els tirs encertats i fallats de cada equip, controla el cronòmetre i consulta el marcador, els gràfics i les estadístiques del partit i de cada quart. Permet compartir un visor interactiu o imprimir un informe PDF.</p><p><strong>Autor:</strong> Ermengol Bota Arqué<br><a href="mailto:ermengol@gmail.com">ermengol@gmail.com</a></p><p><strong>URL:</strong> <a href="https://github.com/ebota/Encerts" target="_blank" rel="noopener">https://github.com/ebota/Encerts</a></p><p>Per utilitzar l’aplicació sense connexió, és recomanable instal·lar-la.</p><button type="button" id="info-install" hidden style="display:none;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 6v9m-3-3 3 3 3-3m-4 4h2"/></svg><span id="info-install-label">Instal·la l’aplicació</span></button><p id="info-install-help" role="status" hidden></p><p>Els partits es desen només al teu dispositiu, però es poden exportar i importar.</p><form method="dialog"><button>Tancar</button></form></dialog><section id="score-overlay" class="score-overlay" role="dialog" aria-modal="true" aria-label="Marcador de tot el partit" hidden><div class="score-overlay-toolbar"><div class="score-overlay-head"><strong id="overlay-clock">MARCADOR TOTAL</strong><button type="button" class="score-overlay-close" id="score-overlay-close" aria-label="Tancar marcador">×</button></div><nav class="score-overlay-actions" aria-label="Consultes del partit"><button type="button" class="consult-action" id="score-graph"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M6 15l4-4 4 3 6-8"/></svg><span>Gràfic</span></button><button type="button" class="consult-action" id="score-analysis"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 19h18M6 15V9m6 6V4m6 11V7"/></svg><span>Anàlisi</span></button><button type="button" class="consult-action" id="score-share"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span>Compartir</span></button></nav></div><div class="score-overlay-names"><span id="overlay-local-name" class="score-overlay-local">Local</span><span id="overlay-visitor-name" class="score-overlay-visitor">Visitant</span></div><div class="score-overlay-total"><div id="overlay-local-total" class="score-overlay-local">0</div><div id="overlay-visitor-total" class="score-overlay-visitor">0</div></div><div id="score-overlay-periods" class="score-overlay-periods"></div></section><section id="analysis-overlay" role="dialog" aria-modal="true" aria-label="Anàlisi · Domini i ratxes" hidden><div class="analysis-shell"><header class="analysis-head"><div class="analysis-title"><h2>Anàlisi · Domini i ratxes</h2><button id="analysis-score" type="button"><span aria-hidden="true">←</span> <span>Marcador</span></button><button id="analysis-close" type="button" aria-label="Tancar">×</button></div><div id="analysis-scopes" role="group" aria-label="Quart"></div></header><div id="analysis-body"></div></div></section><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{'use strict';
+/* BEGIN I18N MESSAGES */
+const I18N_MESSAGES={"Control de bàsquet":{"es":"Control de baloncesto","en":"Basketball tracker"},"Ajustos":{"es":"Ajustes","en":"Settings"},"Nou partit":{"es":"Nuevo partido","en":"New game"},"Carregant els partits…":{"es":"Cargando los partidos…","en":"Loading games…"},"Partits desats":{"es":"Partidos guardados","en":"Saved games"},"Gestionar partits":{"es":"Gestionar partidos","en":"Manage games"},"Gestió de partits":{"es":"Gestión de partidos","en":"Game management"},"Importar":{"es":"Importar","en":"Import"},"Més recents primer":{"es":"Más recientes primero","en":"Newest first"},"Més antics primer":{"es":"Más antiguos primero","en":"Oldest first"},"Cerca equip o data…":{"es":"Buscar equipo o fecha…","en":"Search team or date…"},"Cerca equip o data":{"es":"Buscar equipo o fecha","en":"Search team or date"},"Tots els visibles":{"es":"Todos los visibles","en":"All visible games"},"0 seleccionats":{"es":"0 seleccionados","en":"0 selected"},"Exportar":{"es":"Exportar","en":"Export"},"Eliminar":{"es":"Eliminar","en":"Delete"},"Carregar tots els partits":{"es":"Cargar todos los partidos","en":"Load all games"},"Tornar als partits":{"es":"Volver a los partidos","en":"Back to games"},"Quart":{"es":"Cuarto","en":"Quarter"},"Selecciona el quart":{"es":"Selecciona el cuarto","en":"Select quarter"},"Ampliar marcador":{"es":"Ampliar marcador","en":"Expand scoreboard"},"Puntuació i percentatge total dels equips":{"es":"Puntuación y porcentaje total de los equipos","en":"Teams’ total scores and percentages"},"En pausa":{"es":"En pausa","en":"Paused"},"En marxa":{"es":"En marcha","en":"Running"},"▶ Start":{"es":"▶ Iniciar","en":"▶ Start"},"⏸ Pausa":{"es":"⏸ Pausa","en":"⏸ Pause"},"Pausar cronòmetre":{"es":"Pausar cronómetro","en":"Pause clock"},"Iniciar cronòmetre":{"es":"Iniciar cronómetro","en":"Start clock"},"↶ Desfer últim tir":{"es":"↶ Deshacer último tiro","en":"↶ Undo last shot"},"Gràfic":{"es":"Gráfico","en":"Chart"},"Compartir":{"es":"Compartir","en":"Share"},"Gràfic del partit":{"es":"Gráfico del partido","en":"Game chart"},"Veure marcador ampliat":{"es":"Ver marcador ampliado","en":"View expanded scoreboard"},"← Marcador":{"es":"← Marcador","en":"← Scoreboard"},"Tornar al registre del partit":{"es":"Volver al registro del partido","en":"Back to game recording"},"Tornar al partit":{"es":"Volver al partido","en":"Back to game"},"← Partit complet":{"es":"← Partido completo","en":"← Full game"},"Partit complet":{"es":"Partido completo","en":"Full game"},"Gràfic anterior":{"es":"Gráfico anterior","en":"Previous chart"},"Gràfic següent":{"es":"Gráfico siguiente","en":"Next chart"},"Punts acumulats segons el temps de partit":{"es":"Puntos acumulados según el tiempo de partido","en":"Cumulative points over game time"},"Resum de tirs per equip":{"es":"Resumen de tiros por equipo","en":"Shot summary by team"},"Compartir partit":{"es":"Compartir partido","en":"Share game"},"Visor HTML interactiu":{"es":"Visor HTML interactivo","en":"Interactive HTML viewer"},"Tancar":{"es":"Cerrar","en":"Close"},"Tancar ajustos":{"es":"Cerrar ajustes","en":"Close settings"},"Configuració del partit":{"es":"Configuración del partido","en":"Game settings"},"Nombre de quarts":{"es":"Número de cuartos","en":"Number of quarters"},"Eliminar l’últim quart":{"es":"Eliminar el último cuarto","en":"Remove last quarter"},"Afegir un quart":{"es":"Añadir un cuarto","en":"Add quarter"},"Preferències":{"es":"Preferencias","en":"Preferences"},"Idioma":{"es":"Idioma","en":"Language"},"Automàtic":{"es":"Automático","en":"Automatic"},"Vibració":{"es":"Vibración","en":"Vibration"},"Efecte visual":{"es":"Efecto visual","en":"Visual feedback"},"Mantenir pantalla encesa":{"es":"Mantener pantalla encendida","en":"Keep screen awake"},"Aplicació":{"es":"Aplicación","en":"Application"},"Versió instal·lada:":{"es":"Versión instalada:","en":"Installed version:"},"Instal·la l’aplicació":{"es":"Instala la aplicación","en":"Install app"},"Comprovant disponibilitat sense Internet…":{"es":"Comprobando disponibilidad sin Internet…","en":"Checking offline availability…"},"Comprova les actualitzacions":{"es":"Comprueba las actualizaciones","en":"Check for updates"},"Còpies de seguretat":{"es":"Copias de seguridad","en":"Backups"},"Al llistat de partits, obre ⋯, selecciona els partits i prem Exportar. Des del mateix menú pots importar còpies JSON.":{"es":"En la lista de partidos, abre ⋯, selecciona los partidos y pulsa Exportar. Desde el mismo menú puedes importar copias JSON.","en":"In the game list, open ⋯, select the games and tap Export. Use the same menu to import JSON backups."},"Avançat":{"es":"Avanzado","en":"Advanced"},"Vibracions a Android:":{"es":"Vibraciones en Android:","en":"Vibration on Android:"},"si el mòbil no vibra, activa Configuració → So i vibració → Respostes hàptiques interactives → Resposta tàctil. Aquesta opció també pot activar vibracions en altres interaccions del sistema. El navegador pot acceptar la petició sense que el mòbil vibri físicament.":{"es":"si el móvil no vibra, activa Ajustes → Sonido y vibración → Respuesta háptica → Respuesta táctil. Esta opción también puede activar vibraciones en otras interacciones del sistema. El navegador puede aceptar la petición sin que el móvil vibre físicamente.","en":"if the phone does not vibrate, enable Settings → Sound and vibration → Haptics → Touch feedback. This may also enable vibration for other system interactions. The browser may accept a request without the phone actually vibrating."},"Prova les vibracions (sense registrar tirs):":{"es":"Prueba las vibraciones (sin registrar tiros):","en":"Test vibration (without recording shots):"},"Prova de vibració (1 segon)":{"es":"Prueba de vibración (1 segundo)","en":"Vibration test (1 second)"},"Data:":{"es":"Fecha:","en":"Date:"},"Versió:":{"es":"Versión:","en":"Version:"},"Descripció:":{"es":"Descripción:","en":"Description:"},"Registra els tirs encertats i fallats de cada equip, controla el cronòmetre i consulta el marcador, els gràfics i les estadístiques del partit i de cada quart. Permet compartir un visor interactiu o imprimir un informe PDF.":{"es":"Registra los tiros acertados y fallados de cada equipo, controla el cronómetro y consulta el marcador, los gráficos y las estadísticas del partido y de cada cuarto. Permite compartir un visor interactivo o imprimir un informe PDF.","en":"Record made and missed shots for each team, control the clock and view the scoreboard, charts and statistics for the game and each quarter. Share an interactive viewer or print a PDF report."},"Autor:":{"es":"Autor:","en":"Author:"},"Marcador de tot el partit":{"es":"Marcador de todo el partido","en":"Full-game scoreboard"},"MARCADOR TOTAL":{"es":"MARCADOR TOTAL","en":"TOTAL SCORE"},"Tancar marcador":{"es":"Cerrar marcador","en":"Close scoreboard"},"Consultes del partit":{"es":"Consultas del partido","en":"Game views"},"Local":{"es":"Local","en":"Home"},"Visitant":{"es":"Visitante","en":"Away"},"Dades de partit incorrectes":{"es":"Datos de partido incorrectos","en":"Invalid game data"},"Dades de quart incorrectes":{"es":"Datos de cuarto incorrectos","en":"Invalid quarter data"},"Tirs incorrectes":{"es":"Tiros incorrectos","en":"Invalid shots"},"Esdeveniments incorrectes":{"es":"Eventos incorrectos","en":"Invalid events"},"Identificador d’esdeveniment repetit":{"es":"Identificador de evento repetido","en":"Duplicate event ID"},"Format desconegut":{"es":"Formato desconocido","en":"Unknown format"},"Identificador o data incorrectes":{"es":"Identificador o fecha incorrectos","en":"Invalid ID or date"},"Base de dades ocupada":{"es":"Base de datos ocupada","en":"Database is busy"},"Les dades han canviat. Revisa la selecció i torna-ho a provar.":{"es":"Los datos han cambiado. Revisa la selección y vuelve a intentarlo.","en":"The data has changed. Check your selection and try again."},"Error de desament":{"es":"Error al guardar","en":"Save error"},"No s’ha pogut consolidar el desament. Les dades es conserven al diari; torna-ho a provar.":{"es":"No se ha podido consolidar el guardado. Los datos se conservan en el diario; vuelve a intentarlo.","en":"Could not complete the save. Data is retained in the journal; try again."},"No s’han pogut desar les dades. Comprova l’espai del dispositiu.":{"es":"No se han podido guardar los datos. Comprueba el espacio del dispositivo.","en":"Could not save data. Check available device storage."},"Torna a obrir l’aplicació per continuar desant.":{"es":"Vuelve a abrir la aplicación para seguir guardando.","en":"Reopen the app to continue saving."},"▶ Cronòmetre activat automàticament per un tir de 2 o 3 punts":{"es":"▶ Cronómetro activado automáticamente por un tiro de 2 o 3 puntos","en":"▶ Clock started automatically by a 2- or 3-point shot"},"Cronòmetre aturat en canviar de quart":{"es":"Cronómetro detenido al cambiar de cuarto","en":"Clock stopped when changing quarter"},"No es pot eliminar aquest quart":{"es":"No se puede eliminar este cuarto","en":"This quarter cannot be removed"},"Mínim d’un quart.":{"es":"Mínimo de un cuarto.","en":"At least one quarter."},"Mínim de {n} quarts: el Q{n} conté dades.":{"es":"Mínimo de {n} cuartos: el Q{n} contiene datos.","en":"At least {n} quarters: Q{n} contains data."},"Petició acceptada (no garanteix vibració física).":{"es":"Petición aceptada (no garantiza vibración física).","en":"Request accepted (physical vibration not guaranteed)."},"Petició rebutjada pel navegador.":{"es":"Petición rechazada por el navegador.","en":"Request rejected by the browser."},"API no disponible.":{"es":"API no disponible.","en":"API unavailable."},"Error: {error}":{"es":"Error: {error}","en":"Error: {error}"},"La intensitat depèn del dispositiu.":{"es":"La intensidad depende del dispositivo.","en":"Intensity depends on the device."},"Aquest navegador no admet l’API de vibració.":{"es":"Este navegador no admite la API de vibración.","en":"This browser does not support the Vibration API."},"DESFET · {shot}":{"es":"DESHECHO · {shot}","en":"UNDONE · {shot}"},"Fa {n} s":{"es":"Hace {n} s","en":"{n} s ago"},"Tipus":{"es":"Tipo","en":"Type"},"Encerts":{"es":"Aciertos","en":"Made"},"Fallats":{"es":"Fallados","en":"Missed"},"Tirs":{"es":"Tiros","en":"Shots"},"Total":{"es":"Total","en":"Total"},"{n} punt":{"es":"{n} punto","en":"{n} point"},"{n} punts":{"es":"{n} puntos","en":"{n} points"},"{n} tir":{"es":"{n} tiro","en":"{n} shot"},"{n} tirs":{"es":"{n} tiros","en":"{n} shots"},"Temps de joc · Quart {n}":{"es":"Tiempo de juego · Cuarto {n}","en":"Game time · Quarter {n}"},"Temps real de joc per quart":{"es":"Tiempo real de juego por cuarto","en":"Actual game time by quarter"},"Partit · {n} quart":{"es":"Partido · {n} cuarto","en":"Game · {n} quarter"},"Partit · {n} quarts":{"es":"Partido · {n} cuartos","en":"Game · {n} quarters"},"Quart {n}":{"es":"Cuarto {n}","en":"Quarter {n}"},"Resum de tirs · Partit complet":{"es":"Resumen de tiros · Partido completo","en":"Shot summary · Full game"},"Resum de tirs · Quart {n}":{"es":"Resumen de tiros · Cuarto {n}","en":"Shot summary · Quarter {n}"},"Veure gràfic del quart {n}":{"es":"Ver gráfico del cuarto {n}","en":"View quarter {n} chart"},"Nom equip":{"es":"Nombre del equipo","en":"Team name"},"PUNTS DEL QUART":{"es":"PUNTOS DEL CUARTO","en":"QUARTER POINTS"},"TIRS":{"es":"TIROS","en":"SHOTS"},"Encert:":{"es":"Acierto:","en":"Accuracy:"},"Encert":{"es":"Acierto","en":"Made"},"Error":{"es":"Error","en":"Miss"},"Fallat {n} punts":{"es":"Fallo de {n} puntos","en":"Missed {n}-point shot"},"Encert {n} punts":{"es":"Acierto de {n} puntos","en":"Made {n}-point shot"},"Historial":{"es":"Historial","en":"History"},"No es pot canviar el nom de l’equip mentre el cronòmetre està en marxa.":{"es":"No se puede cambiar el nombre del equipo mientras el cronómetro está en marcha.","en":"Team names cannot be changed while the clock is running."},"Cap tir":{"es":"Ningún tiro","en":"No shots"},"Encert {n}P":{"es":"Acierto {n}P","en":"Made {n}P"},"Fallat {n}P":{"es":"Fallo {n}P","en":"Missed {n}P"},"Eliminar tir":{"es":"Eliminar tiro","en":"Delete shot"},"Generant…":{"es":"Generando…","en":"Generating…"},"Canvas no disponible":{"es":"Canvas no disponible","en":"Canvas unavailable"},"RESULTAT DEL PARTIT":{"es":"RESULTADO DEL PARTIDO","en":"GAME RESULT"},"Encara no hi ha quarts amb dades enregistrades":{"es":"Todavía no hay cuartos con datos registrados","en":"No quarters have been recorded yet"},"QUART {n}":{"es":"CUARTO {n}","en":"QUARTER {n}"},"ESTADÍSTIQUES DE TIRS":{"es":"ESTADÍSTICAS DE TIROS","en":"SHOT STATISTICS"},"Enc.":{"es":"Ac.","en":"Made"},"Int.":{"es":"Int.","en":"Att."},"Tir":{"es":"Tiro","en":"Shot"},"No es pot crear la imatge":{"es":"No se puede crear la imagen","en":"Could not create image"},"Resultat del partit":{"es":"Resultado del partido","en":"Game result"},"Imatge PNG generada per compartir":{"es":"Imagen PNG generada para compartir","en":"PNG image ready to share"},"No s’ha pogut generar la imatge: {error}":{"es":"No se ha podido generar la imagen: {error}","en":"Could not generate the image: {error}"},"{pct} encerts":{"es":"{pct} aciertos","en":"{pct} made"},"Preparant…":{"es":"Preparando…","en":"Preparing…"},"Visor del partit de bàsquet":{"es":"Visor del partido de baloncesto","en":"Basketball game viewer"},"Visor HTML descarregat. Envia’l com a document per WhatsApp.":{"es":"Visor HTML descargado. Envíalo como documento por WhatsApp.","en":"HTML viewer downloaded. Send it as a document via WhatsApp."},"Error en preparar el visor: {error}":{"es":"Error al preparar el visor: {error}","en":"Could not prepare the viewer: {error}"},"Informe del partit per imprimir":{"es":"Informe del partido para imprimir","en":"Printable game report"},"No s’ha pogut obrir la impressió":{"es":"No se ha podido abrir la impresión","en":"Could not open printing"},"No s’ha pogut preparar el PDF":{"es":"No se ha podido preparar el PDF","en":"Could not prepare the PDF"},"Tria «Desa com a PDF» al diàleg d’impressió":{"es":"Elige «Guardar como PDF» en el diálogo de impresión","en":"Choose “Save as PDF” in the print dialog"},"No disponible en aquest navegador o context.":{"es":"No disponible en este navegador o contexto.","en":"Unavailable in this browser or context."},"Pantalla mantinguda encesa.":{"es":"Pantalla mantenida encendida.","en":"Screen kept awake."},"Pendent d’activació o no disponible.":{"es":"Pendiente de activación o no disponible.","en":"Pending activation or unavailable."},"{n} seleccionat":{"es":"{n} seleccionado","en":"{n} selected"},"{n} seleccionats":{"es":"{n} seleccionados","en":"{n} selected"},"Seleccionar {name}":{"es":"Seleccionar {name}","en":"Select {name}"},"Eliminar {name}":{"es":"Eliminar {name}","en":"Delete {name}"},"{n} de {total} partit":{"es":"{n} de {total} partido","en":"{n} of {total} game"},"{n} de {total} partits":{"es":"{n} de {total} partidos","en":"{n} of {total} games"},"Encara no tens cap partit desat.":{"es":"Todavía no tienes ningún partido guardado.","en":"No saved games yet."},"No s’ha pogut carregar tot l’històric.":{"es":"No se ha podido cargar todo el historial.","en":"Could not load the full history."},"Aquest partit ja no està disponible.":{"es":"Este partido ya no está disponible.","en":"This game is no longer available."},"Cronòmetre aturat en obrir un altre partit":{"es":"Cronómetro detenido al abrir otro partido","en":"Clock stopped when opening another game"},"No s’ha pogut obrir el partit.":{"es":"No se ha podido abrir el partido.","en":"Could not open the game."},"Cronòmetre aturat en sortir del partit":{"es":"Cronómetro detenido al salir del partido","en":"Clock stopped when leaving the game"},"No s’ha pogut tornar al llistat.":{"es":"No se ha podido volver a la lista.","en":"Could not return to the game list."},"No s’ha pogut completar l’operació: {error}":{"es":"No se ha podido completar la operación: {error}","en":"Could not complete the operation: {error}"},"error de desament":{"es":"error al guardar","en":"save error"},"No s’ha pogut actualitzar el llistat. Torna-ho a provar.":{"es":"No se ha podido actualizar la lista. Vuelve a intentarlo.","en":"Could not refresh the list. Try again."},"Vols eliminar definitivament aquest partit? No es podrà recuperar.":{"es":"¿Quieres eliminar definitivamente este partido? No se podrá recuperar.","en":"Permanently delete this game? It cannot be recovered."},"Vols eliminar definitivament aquests {n} partits? No es podran recuperar.":{"es":"¿Quieres eliminar definitivamente estos {n} partidos? No se podrán recuperar.","en":"Permanently delete these {n} games? They cannot be recovered."},"Partit eliminat":{"es":"Partido eliminado","en":"Game deleted"},"{n} partits eliminats":{"es":"{n} partidos eliminados","en":"{n} games deleted"},"Partit exportat":{"es":"Partido exportado","en":"Game exported"},"{n} partits exportats":{"es":"{n} partidos exportados","en":"{n} games exported"},"Fitxer massa gran (màxim 50 MB)":{"es":"Archivo demasiado grande (máximo 50 MB)","en":"File too large (maximum 50 MB)"},"Cap partit nou. Repetits: {duplicates}. Conflictes conservats: {conflicts}.":{"es":"Ningún partido nuevo. Repetidos: {duplicates}. Conflictos conservados: {conflicts}.","en":"No new games. Duplicates: {duplicates}. Conflicts kept: {conflicts}."},"Importar {n} partit nou? Repetits: {duplicates}. Conflictes: {conflicts}. No se substituirà cap partit existent.":{"es":"¿Importar {n} partido nuevo? Repetidos: {duplicates}. Conflictos: {conflicts}. No se sustituirá ningún partido existente.","en":"Import {n} new game? Duplicates: {duplicates}. Conflicts: {conflicts}. No existing game will be replaced."},"Importar {n} partits nous? Repetits: {duplicates}. Conflictes: {conflicts}. No se substituirà cap partit existent.":{"es":"¿Importar {n} partidos nuevos? Repetidos: {duplicates}. Conflictos: {conflicts}. No se sustituirá ningún partido existente.","en":"Import {n} new games? Duplicates: {duplicates}. Conflicts: {conflicts}. No existing game will be replaced."},"Partit importat":{"es":"Partido importado","en":"Game imported"},"{n} partits importats":{"es":"{n} partidos importados","en":"{n} games imported"},"Emmagatzematge local del fitxer. Exporta còpies periòdicament.":{"es":"Almacenamiento local del archivo. Exporta copias periódicamente.","en":"Local file storage. Export backups regularly."},"No s’ha pogut obrir l’emmagatzematge. Torna a obrir l’aplicació; no s’han esborrat dades.":{"es":"No se ha podido abrir el almacenamiento. Vuelve a abrir la aplicación; no se han borrado datos.","en":"Could not open storage. Reopen the app; no data was deleted."},"✓ Aplicació instal·lada":{"es":"✓ Aplicación instalada","en":"✓ App installed"},"A Safari, prem Compartir i després Afegeix a la pantalla d’inici.":{"es":"En Safari, pulsa Compartir y después Añadir a la pantalla de inicio.","en":"In Safari, tap Share and then Add to Home Screen."},"Si no apareix el diàleg, obre el menú del navegador i selecciona Instal·la l’aplicació o Afegeix a la pantalla d’inici. Si ja està instal·lada, obre-la des de la seva icona.":{"es":"Si no aparece el diálogo, abre el menú del navegador y selecciona Instalar la aplicación o Añadir a la pantalla de inicio. Si ya está instalada, ábrela desde su icono.","en":"If no dialog appears, open the browser menu and select Install app or Add to Home Screen. If already installed, open it from its icon."},"Actualitzant…":{"es":"Actualizando…","en":"Updating…"},"Comprovant…":{"es":"Comprobando…","en":"Checking…"},"Actualitza l’aplicació":{"es":"Actualiza la aplicación","en":"Update app"},"Descarregant…":{"es":"Descargando…","en":"Downloading…"},"Aplicant la nova versió…":{"es":"Aplicando la nueva versión…","en":"Applying the new version…"},"Nova versió disponible.":{"es":"Nueva versión disponible.","en":"New version available."},"Descarregant la nova versió…":{"es":"Descargando la nueva versión…","en":"Downloading the new version…"},"Disponible sense Internet.":{"es":"Disponible sin Internet.","en":"Available offline."},"No s’han pogut verificar les dades desades. L’aplicació no es recarregarà.":{"es":"No se han podido verificar los datos guardados. La aplicación no se recargará.","en":"Could not verify saved data. The app will not reload."},"No s’han pogut verificar les dades desades. Torna-ho a provar.":{"es":"No se han podido verificar los datos guardados. Vuelve a intentarlo.","en":"Could not verify saved data. Try again."},"No s’ha pogut activar la versió. Torna-ho a provar.":{"es":"No se ha podido activar la versión. Vuelve a intentarlo.","en":"Could not activate the version. Try again."},"No s’ha detectat cap versió nova.":{"es":"No se ha detectado ninguna versión nueva.","en":"No new version found."},"No s’ha pogut comprovar. Revisa la connexió.":{"es":"No se ha podido comprobar. Revisa la conexión.","en":"Could not check. Check your connection."},"No s’ha pogut preparar la nova versió.":{"es":"No se ha podido preparar la nueva versión.","en":"Could not prepare the new version."},"No s’ha pogut activar el mode PWA.":{"es":"No se ha podido activar el modo PWA.","en":"Could not activate PWA mode."},"Versió HTML independent. No necessita instal·lació.":{"es":"Versión HTML independiente. No necesita instalación.","en":"Standalone HTML version. No installation needed."},"Informe de bàsquet":{"es":"Informe de baloncesto","en":"Basketball report"},"Anterior":{"es":"Anterior","en":"Previous"},"Següent":{"es":"Siguiente","en":"Next"},"Desar o imprimir en PDF":{"es":"Guardar o imprimir en PDF","en":"Save or print PDF"},"Autor: Ermengol Bota Arqué":{"es":"Autor: Ermengol Bota Arqué","en":"Author: Ermengol Bota Arqué"},"Visor de només lectura del partit. Consulta el marcador, els gràfics i els percentatges d’encert globals o per quart. Utilitza les pestanyes, les fletxes o llisca el gràfic per navegar. El fitxer HTML compartit conté les dades del partit i es pot consultar sense Internet.":{"es":"Visor de solo lectura del partido. Consulta el marcador, los gráficos y los porcentajes de acierto globales o por cuarto. Usa las pestañas, las flechas o desliza el gráfico para navegar. El archivo HTML compartido contiene los datos del partido y se puede consultar sin Internet.","en":"Read-only game viewer. View the scoreboard, charts and shooting percentages for the whole game or by quarter. Use the tabs, arrows or swipe the chart to navigate. The shared HTML file contains the game data and works offline."},"Gràfic de punts":{"es":"Gráfico de puntos","en":"Score chart"},"Global":{"es":"Global","en":"Overall"},"Actualitza Control de bàsquet":{"es":"Actualiza Control de baloncesto","en":"Update Basketball tracker"},"Utilitza aquesta pàgina si una versió antiga no et permet actualitzar. No esborra ni modifica les dades del partit.":{"es":"Usa esta página si una versión antigua no te permite actualizar. No borra ni modifica los datos del partido.","en":"Use this page if an old version prevents updating. It does not delete or change game data."},"Actualitza i obre l’aplicació":{"es":"Actualiza y abre la aplicación","en":"Update and open app"},"Torna a l’aplicació":{"es":"Vuelve a la aplicación","en":"Back to app"},"Comprovant la nova versió…":{"es":"Comprobando la nueva versión…","en":"Checking for the new version…"},"Navegador no compatible":{"es":"Navegador no compatible","en":"Unsupported browser"},"Descàrrega incompleta":{"es":"Descarga incompleta","en":"Incomplete download"},"Activació incompleta":{"es":"Activación incompleta","en":"Incomplete activation"},"No s’ha pogut actualitzar. Revisa la connexió i torna-ho a provar.":{"es":"No se ha podido actualizar. Revisa la conexión y vuelve a intentarlo.","en":"Could not update. Check your connection and try again."},"No s’ha pogut desar la preferència d’idioma.":{"es":"No se ha podido guardar la preferencia de idioma.","en":"Could not save the language preference."},"Per utilitzar l’aplicació sense connexió, és recomanable instal·lar-la.":{"es":"Para utilizar la aplicación sin conexión, es recomendable instalarla.","en":"To use the app offline, we recommend installing it."},"Els partits es desen només al teu dispositiu, però es poden exportar i importar.":{"es":"Los partidos se guardan únicamente en tu dispositivo, pero se pueden exportar e importar.","en":"Games are stored only on your device, but can be exported and imported."},"Anàlisi":{"es":"Análisis","en":"Analysis"},"Anàlisi · Domini i ratxes":{"es":"Análisis · Dominio y rachas","en":"Analysis · Dominance and streaks"},"Domini dels tirs":{"es":"Dominio de los tiros","en":"Share of field goal attempts"},"Tirs de camp":{"es":"Tiros de campo","en":"Field goal attempts"},"Diferencial de tirs":{"es":"Diferencia de tiros","en":"Attempt differential"},"Tirs lliures (separats)":{"es":"Tiros libres (por separado)","en":"Free throw attempts (separate)"},"Alternança entre equips":{"es":"Alternancia entre equipos","en":"Alternation between teams"},"Canvis d’equip entre tirs de camp":{"es":"Cambios de equipo entre tiros de campo","en":"Team changes between field goal attempts"},"Ratxes de tirs de camp":{"es":"Rachas de tiros de campo","en":"Field goal attempt streaks"},"Màxim de tirs seguits":{"es":"Máximo de tiros seguidos","en":"Longest attempt streak"},"Mitjana de tirs seguits":{"es":"Media de tiros seguidos","en":"Average streak length"},"Nombre de ratxes":{"es":"Número de rachas","en":"Number of streaks"},"Ratxes de 3 o més tirs":{"es":"Rachas de 3 o más tiros","en":"Streaks of 3 or more attempts"},"Màxima durada observada d’una ratxa":{"es":"Máxima duración observada de una racha","en":"Longest observed streak duration"},"Distribució de les ratxes":{"es":"Distribución de las rachas","en":"Streak length distribution"},"Què passa després d’un tir?":{"es":"¿Qué ocurre después de un tiro?","en":"What happens after an attempt?"},"Després d’encert, torna a tirar el mateix equip":{"es":"Tras acertar, vuelve a tirar el mismo equipo","en":"After a made shot, same team shoots again"},"Després d’encert, tira el rival":{"es":"Tras acertar, tira el rival","en":"After a made shot, opponent shoots"},"Continuïtat després d’encert":{"es":"Continuidad tras acierto","en":"Continuation after a made shot"},"Després d’error, torna a tirar el mateix equip":{"es":"Tras fallar, vuelve a tirar el mismo equipo","en":"After a miss, same team shoots again"},"Després d’error, tira el rival":{"es":"Tras fallar, tira el rival","en":"After a miss, opponent shoots"},"Cap tir de camp registrat.":{"es":"No hay tiros de campo registrados.","en":"No field goal attempts recorded."},"Les ratxes compten tirs de camp consecutius del mateix equip, encertats o fallats; els tirs lliures es compten a part. No s’uneixen ratxes de quarts diferents.":{"es":"Las rachas cuentan tiros de campo consecutivos del mismo equipo, acertados o fallados; los tiros libres se cuentan aparte. No se unen rachas de cuartos distintos.","en":"Streaks count consecutive field goal attempts by the same team, made or missed; free throws are counted separately. Streaks do not cross quarter boundaries."},"Les transicions només comparen dos tirs de camp seguits dins del mateix quart, sense tirs lliures intermedis. No identifiquen possessions, rebots ni recuperacions.":{"es":"Las transiciones solo comparan dos tiros de campo seguidos dentro del mismo cuarto, sin tiros libres intermedios. No identifican posesiones, rebotes ni recuperaciones.","en":"Transitions compare consecutive field goal attempts within the same quarter, with no free throws in between. They do not identify possessions, rebounds or steals."},"Durada entre el primer i l’últim tir de la ratxa segons el cronòmetre registrat.":{"es":"Duración entre el primer y el último tiro de la racha según el cronómetro registrado.","en":"Elapsed recorded clock time between the first and last attempt of the streak."},"Resum de domini i ratxes":{"es":"Resumen de dominio y rachas","en":"Dominance and streaks summary"},"Marcador":{"es":"Marcador","en":"Scoreboard"},"Tot":{"es":"Todo","en":"All"},"Versió: 0.9.0":{"es":"Versión: 0.9.0","en":"Version: 0.9.0"},"Data de la versió: 2 de gener 2027":{"es":"Fecha de la versión: 2 de enero de 2027","en":"Release date: 2 January 2027"},"2 de gener 2027":{"es":"2 de enero de 2027","en":"2 January 2027"}};
+/* END I18N MESSAGES */
+function createTranslator(messages,preference='auto'){
+ const supported=['ca','es','en'];const valid=v=>v==='auto'||supported.includes(v);
+ let choice=valid(preference)?preference:'auto';
+ const detect=()=>{for(const tag of navigator.languages?.length?navigator.languages:[navigator.language]){const code=String(tag||'').toLowerCase().split('-')[0];if(supported.includes(code))return code}return 'ca'};
+ let lang=choice==='auto'?detect():choice;
+ const tr=(key,args={})=>{const template=lang==='ca'?key:messages[key]?.[lang]??key;return String(template).replace(/\{([a-zA-Z]+)\}/g,(m,k)=>Object.hasOwn(args,k)?String(args[k]):m)};
+ const plural=(one,many,n,args={})=>tr(new Intl.PluralRules(lang).select(n)==='one'?one:many,{...args,n});
+ const date=iso=>{const d=new Date(iso+'T12:00:00');if(!Number.isFinite(d.getTime()))return iso;return new Intl.DateTimeFormat(lang==='en'?'en-GB':lang,{day:'numeric',month:'long',year:'numeric'}).format(d)};
+ return {tr,plural,date,language:()=>lang,choice:()=>choice,set:v=>{choice=valid(v)?v:'auto';lang=choice==='auto'?detect():choice}};
+}
+function bindStaticTranslations(root,messages){
+ const bindings=[],known=key=>Object.hasOwn(messages,key);
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ for(let node=walker.nextNode();node;node=walker.nextNode()){
+  if(node.parentElement?.closest('script,style,textarea'))continue;
+  const raw=node.nodeValue,key=raw.trim();if(known(key))bindings.push({node,key,before:raw.slice(0,raw.indexOf(key)),after:raw.slice(raw.indexOf(key)+key.length)});
+ }
+ for(const node of root.querySelectorAll('[aria-label],[title],[placeholder]'))for(const attr of ['aria-label','title','placeholder']){
+  const key=node.getAttribute(attr);if(known(key))bindings.push({node,key,attr});
+ }
+ return tr=>{for(const b of bindings){if(!b.node.isConnected)continue;if(b.attr)b.node.setAttribute(b.attr,tr(b.key));else b.node.nodeValue=b.before+tr(b.key)+b.after}};
+}
+
+const VIEWER_I18N_KEYS=["Control de bàsquet","Partit complet","Tancar","Idioma","Automàtic","Local","Visitant","Total","{n} punt","{n} punts","Temps de joc · Quart {n}","Temps real de joc per quart","Quart {n}","QUART {n}","Enc.","Int.","Tir","Informe de bàsquet","Anterior","Següent","Desar o imprimir en PDF","Autor: Ermengol Bota Arqué","Versió: 0.9.0","Data de la versió: 2 de gener 2027","Visor de només lectura del partit. Consulta el marcador, els gràfics i els percentatges d’encert globals o per quart. Utilitza les pestanyes, les fletxes o llisca el gràfic per navegar. El fitxer HTML compartit conté les dades del partit i es pot consultar sense Internet.","Gràfic de punts","Global","Anàlisi","Anàlisi · Domini i ratxes","Domini dels tirs","Tirs de camp","Diferencial de tirs","Tirs lliures (separats)","Alternança entre equips","Canvis d’equip entre tirs de camp","Ratxes de tirs de camp","Màxim de tirs seguits","Mitjana de tirs seguits","Nombre de ratxes","Ratxes de 3 o més tirs","Màxima durada observada d’una ratxa","Distribució de les ratxes","{n} tir","{n} tirs","Què passa després d’un tir?","Després d’encert, torna a tirar el mateix equip","Després d’encert, tira el rival","Continuïtat després d’encert","Després d’error, torna a tirar el mateix equip","Després d’error, tira el rival","Cap tir de camp registrat.","Les ratxes compten tirs de camp consecutius del mateix equip, encertats o fallats; els tirs lliures es compten a part. No s’uneixen ratxes de quarts diferents.","Les transicions només comparen dos tirs de camp seguits dins del mateix quart, sense tirs lliures intermedis. No identifiquen possessions, rebots ni recuperacions.","Durada entre el primer i l’últim tir de la ratxa segons el cronòmetre registrat.","Resum de domini i ratxes","Marcador","Tot"];
+const LANGUAGE_KEY='encerts-language';let storedLanguage='auto';try{storedLanguage=localStorage.getItem(LANGUAGE_KEY)||'auto'}catch(e){}
+const i18n=createTranslator(I18N_MESSAGES,storedLanguage),tr=i18n.tr,plural=i18n.plural;
+const staticTranslate=bindStaticTranslations(document.documentElement,I18N_MESSAGES);
+function translateStatic(){document.documentElement.lang=i18n.language();staticTranslate(tr);document.getElementById('language-select').value=i18n.choice()}
+translateStatic();
+const displayName=(name,team)=>name||tr(team?'Visitant':'Local');
+
+const KEY='basquet_control_crono_v2',OLD_KEY='basquet_control_crono_v1',QUARTER_KEY='basquet_quart_seleccionat_v1';
+const emptyPeriod=()=>({clock:{elapsed:0,running:false,startedAt:null},events:[]});
+const initial=()=>({names:['',''],periods:Array.from({length:4},emptyPeriod),nextId:1,dynamicQuarters:true});
+let state=initial();
+try{
+ const s=JSON.parse(localStorage.getItem(KEY));
+ if(s&&Array.isArray(s.periods)&&s.periods.length>=1&&Array.isArray(s.names))state=s;
+ else{
+  const old=JSON.parse(localStorage.getItem(OLD_KEY));
+  if(old&&old.teams?.length===2){state.names=old.teams.map(t=>t.name);state.periods[0].shots=old.teams.map(t=>t.shots||[]);state.periods[0].clock={elapsed:old.clock?.elapsed||0,running:false,startedAt:null};state.nextId=old.nextId||1;}
+ }
+}catch(e){}
+const hasQuarterData=p=>p.clock.running||p.clock.elapsed>0||p.events.length>0||(p.shots?.some(a=>a.length)??false);
+const shotsOf=(p,team)=>p.events.filter(e=>e.type==='shot'&&(team===undefined||e.team===team));
+// Migrate old fixed eight-quarter saves without discarding any recorded data.
+if(!state.dynamicQuarters){while(state.periods.length>4&&!hasQuarterData(state.periods.at(-1)))state.periods.pop();state.dynamicQuarters=true;}
+state.periods.forEach(p=>{if(!p.clock.running||!Number.isFinite(p.clock.startedAt)||p.clock.startedAt<=0){p.clock.running=false;p.clock.startedAt=null;}});
+let quarter=Math.min(state.periods.length,Math.max(1,Math.floor(Number(localStorage.getItem(QUARTER_KEY)))||1));
+const $=id=>document.getElementById(id),now=()=>Date.now(),period=()=>state.periods[quarter-1];
+const elapsed=(p=period())=>p.clock.elapsed+(p.clock.running?Math.max(0,now()-p.clock.startedAt):0);
+const fmt=ms=>{const sec=Math.floor(ms/1000);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
+const score=(shots)=>shots.reduce((sum,s)=>sum+(s.hit?s.p:0),0);
+const allShots=i=>state.periods.flatMap(p=>shotsOf(p,i));
+// BEGIN MATCH MODEL
+const DB_NAME='encerts-partits',JOURNAL_PREFIX='encerts-pendent-v1:',FILE_PREFIX='encerts-partit-v1:',MIGRATED='encerts-migrated-v1';
+const clone=v=>JSON.parse(JSON.stringify(v));
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
+const hasActivity=s=>s.periods.some(hasQuarterData)||s.names.some(n=>n.trim()!=='');
+const firstTime=s=>s.periods.flatMap(p=>p.events).reduce((min,e)=>Number.isFinite(e.at)&&e.at>0?Math.min(min,e.at):min,Infinity);
+const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d));
+function validateState(s){
+ const num=n=>Number.isFinite(n)&&n>=0,ident=n=>Number.isSafeInteger(n)&&n>0;
+ const validShot=t=>t&&ident(t.id)&&[1,2,3].includes(t.p)&&typeof t.hit==='boolean'&&num(t.at)&&num(t.gameMs);
+ const validEvent=e=>e&&ident(e.id)&&typeof e.type==='string'&&num(e.at)&&num(e.gameMs)&&(e.type!=='shot'||([0,1].includes(e.team)&&validShot(e)));
+ if(!s||!Array.isArray(s.names)||s.names.length!==2||!s.names.every(n=>typeof n==='string'&&n.length<=1000)||!ident(s.nextId)||!Array.isArray(s.periods)||!s.periods.length||s.periods.length>10000)throw Error(tr("Dades de partit incorrectes"));
+ const out=clone(s),ids=new Set();let max=0;
+ for(const p of out.periods){
+  if(!p||!p.clock||!num(p.clock.elapsed)||typeof p.clock.running!=='boolean'||(p.clock.running&&(!num(p.clock.startedAt)||p.clock.startedAt<=0))||!Array.isArray(p.events))throw Error(tr("Dades de quart incorrectes"));
+  if(Object.hasOwn(p,'shots')){
+   // Els tirs antics eren la font del marcador. No comptem dues vegades els tirs.
+   if(!Array.isArray(p.shots)||p.shots.length!==2||!p.shots.every(a=>Array.isArray(a)&&a.every(validShot)))throw Error(tr("Tirs incorrectes"));
+   p.events=p.events.filter(e=>e?.type!=='shot').concat(p.shots.flatMap((a,team)=>a.map(t=>({id:t.id,type:'shot',team,p:t.p,hit:t.hit,at:t.at,gameMs:t.gameMs}))));
+   delete p.shots;
+  }
+  if(!p.events.every(validEvent))throw Error(tr("Esdeveniments incorrectes"));
+  p.events=p.events.map(e=>e.type==='shot'?{id:e.id,type:'shot',team:e.team,p:e.p,hit:e.hit,at:e.at,gameMs:e.gameMs}:e).sort((a,b)=>a.id-b.id);
+  for(const e of p.events){if(ids.has(e.id))throw Error(tr("Identificador d’esdeveniment repetit"));ids.add(e.id);max=Math.max(max,e.id)}
+ }
+ out.nextId=Math.max(out.nextId,max+1);out.dynamicQuarters=true;
+ if(!validDate(out.matchDate))delete out.matchDate;
+ return out;
+}
+const clampQuarter=(s,q)=>Math.min(s.periods.length,Math.max(1,Math.floor(Number(q))||1));
+function stopClocks(s,at,addEvent=true){
+ let changed=false;
+ for(const p of s.periods)if(p.clock.running){
+  p.clock.elapsed+=Math.max(0,at-p.clock.startedAt);p.clock.running=false;p.clock.startedAt=null;
+  if(addEvent)p.events.push({id:s.nextId++,type:'pause',at,gameMs:p.clock.elapsed});
+  changed=true;
+ }
+ return changed;
+}
+function makeRecord(s,q,id,createdAt=Date.now(),startedAt=null){
+ const first=firstTime(s);
+ return {id,createdAt,startedAt:startedAt??(Number.isFinite(first)?first:null),state:clone(s),quarter:clampQuarter(s,q),rev:uid(),modifiedAt:Date.now(),deletedAt:null};
+}
+const recordDate=r=>r.state.matchDate||localDate(new Date(r.startedAt??r.createdAt));
+const sameData=(a,b)=>JSON.stringify([a.state,a.quarter,a.createdAt,a.startedAt])===JSON.stringify([b.state,b.quarter,b.createdAt,b.startedAt]);
+function exportRecords(rows,at=Date.now()){
+ return {format:'encerts-partits-2',exportedAt:at,matches:rows.map(r=>{const out=clone(r);stopClocks(out.state,at,false);delete out.rev;delete out.deletedAt;return out})};
+}
+function parseImport(b){
+ if(!b||typeof b!=='object')throw Error(tr("Format desconegut"));
+ if(b.format==='encerts-backup-1'){
+  const legacy=JSON.parse(b.data?.[KEY]),s=validateState(legacy);
+  const first=firstTime(s),date=validDate(s.matchDate)?Date.parse(s.matchDate):0;
+  let latest=Number.isFinite(first)?first:date||Date.now();
+  for(const p of s.periods){for(const e of p.events)latest=Math.max(latest,e.at);if(p.clock.running)latest=Math.max(latest,p.clock.startedAt)}
+  // Identificador estable per a les còpies antigues que no en tenien.
+  const legacyIdentity=clone(legacy);legacyIdentity.nextId=s.nextId;legacyIdentity.dynamicQuarters=true;if(!validDate(legacyIdentity.matchDate))delete legacyIdentity.matchDate;
+  const signature=JSON.stringify(legacyIdentity);let hash=2166136261;for(let i=0;i<signature.length;i++)hash=Math.imul(hash^signature.charCodeAt(i),16777619);
+  stopClocks(s,latest,false);
+  return [makeRecord(s,b.data?.[QUARTER_KEY],'antic-'+(hash>>>0).toString(16),Number.isFinite(first)?first:date||latest)];
+ }
+ if(!['encerts-partits-1','encerts-partits-2'].includes(b.format)||!Array.isArray(b.matches)||b.matches.length>10000||!Number.isFinite(b.exportedAt)||b.exportedAt<=0)throw Error(tr("Format desconegut"));
+ return b.matches.map(r=>{
+  if(!r||typeof r.id!=='string'||!r.id||r.id.length>200||!Number.isFinite(r.createdAt)||r.createdAt<=0||r.createdAt>8640000000000000||!(r.startedAt==null||(Number.isFinite(r.startedAt)&&r.startedAt>0&&r.startedAt<=8640000000000000)))throw Error(tr("Identificador o data incorrectes"));
+  const s=validateState(r.state);stopClocks(s,b.exportedAt,false);
+  return makeRecord(s,r.quarter,r.id,r.createdAt,r.startedAt??null);
+ });
+}
+// END MATCH MODEL
+
+const TRASH_ICON="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7\"/></svg>";
+// BEGIN MATCH STORAGE
+let db=null,fileStorage=false,storageReady=false,loadedMatch=null,matchExists=false,writeChain=Promise.resolve(),writeFailed=false;
+let currentJournalKey=null;
+const storageKeys=prefix=>Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(k=>k?.startsWith(prefix));
+const reqResult=req=>new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+// Els índexs només contenen claus de consulta, mai resums ni còpies dels tirs.
+const DB_VERSION=2,RECENT_LIMIT=10;
+const dateOrder=r=>r.startedAt??r.createdAt;
+function indexedRecord(r){
+ const out={...r,listKey:[r.deletedAt?1:0,dateOrder(r)]};
+ if(!r.deletedAt&&r.state.periods.some(p=>p.clock.running))out.runningKey=1;else delete out.runningKey;
+ return out;
+}
+function openDatabase(){
+ return new Promise((resolve,reject)=>{
+  try{
+   const req=indexedDB.open(DB_NAME,DB_VERSION);
+   req.onupgradeneeded=()=>{
+    const store=req.result.objectStoreNames.contains('matches')?req.transaction.objectStore('matches'):req.result.createObjectStore('matches',{keyPath:'id'});
+    if(!store.indexNames.contains('byDate'))store.createIndex('byDate','listKey');
+    if(!store.indexNames.contains('running'))store.createIndex('running','runningKey');
+    // Actualització única i atòmica dels registres antics.
+    const cursor=store.openCursor();
+    cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;try{c.update(indexedRecord(normalizeRecord(c.value)));c.continue()}catch(e){console.error(e);req.transaction.abort()}};
+   };
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error(tr("Base de dades ocupada")));
+  }catch(e){reject(e)}
+ });
+}
+async function rawRecords(){
+ if(fileStorage)return storageKeys(FILE_PREFIX).map(k=>JSON.parse(localStorage.getItem(k)));
+ return reqResult(db.transaction('matches','readonly').objectStore('matches').getAll());
+}
+function normalizeRecord(r){const {listKey,runningKey,...rest}=r;return {...rest,state:validateState(r.state)}}
+async function getRecords(){return (await rawRecords()).map(normalizeRecord)}
+async function getRecord(id){
+ const raw=fileStorage?JSON.parse(localStorage.getItem(FILE_PREFIX+id)):await reqResult(db.transaction('matches','readonly').objectStore('matches').get(id));
+ return raw?normalizeRecord(raw):null;
+}
+async function recentRecords(){
+ if(fileStorage){
+  const rows=(await getRecords()).filter(r=>!r.deletedAt).sort((a,b)=>dateOrder(b)-dateOrder(a)||a.id.localeCompare(b.id));
+  return {rows:rows.slice(0,RECENT_LIMIT),total:rows.length};
+ }
+ const index=db.transaction('matches','readonly').objectStore('matches').index('byDate');
+ const range=IDBKeyRange.bound([0,-Number.MAX_VALUE],[0,Number.MAX_VALUE]);
+ const total=reqResult(index.count(range));
+ const rows=new Promise((resolve,reject)=>{
+  const items=[],req=index.openCursor(range,'prev');
+  req.onerror=()=>reject(req.error);req.onsuccess=()=>{const c=req.result;if(!c){resolve(items);return}try{items.push(normalizeRecord(c.value));if(items.length>=RECENT_LIMIT)resolve(items);else c.continue()}catch(e){reject(e)}};
+ });
+ const [records,count]=await Promise.all([rows,total]);return {rows:records,total:count};
+}
+async function getRunningRecords(){
+ if(fileStorage)return (await getRecords()).filter(r=>!r.deletedAt&&r.state.periods.some(p=>p.clock.running));
+ const index=db.transaction('matches','readonly').objectStore('matches').index('running');
+ return (await reqResult(index.getAll(1))).map(normalizeRecord);
+}
+async function migrateFileRecords(){
+ if(!fileStorage||localStorage.getItem('encerts-file-model-2')==='1')return;
+ const changes=(await rawRecords()).filter(r=>r.state.periods.some(p=>Object.hasOwn(p,'shots'))).map(r=>({id:r.id,allowed:[r.rev],record:normalizeRecord(r)}));
+ await changeRecords(changes);localStorage.setItem('encerts-file-model-2','1');
+}
+// Canvis atòmics, amb comprovació de revisions per evitar sobreescriptures antigues.
+async function changeRecords(changes){
+ if(!changes.length)return;
+ if(fileStorage){
+  const before=changes.map(c=>[FILE_PREFIX+c.id,localStorage.getItem(FILE_PREFIX+c.id)]);
+  for(let i=0;i<changes.length;i++){const existing=before[i][1]===null?null:JSON.parse(before[i][1]);if((changes[i].record||existing)&&!changes[i].allowed.includes(existing?.rev??null))throw Error(tr("Les dades han canviat. Revisa la selecció i torna-ho a provar."))}
+  try{for(const c of changes)c.record?localStorage.setItem(FILE_PREFIX+c.id,JSON.stringify(c.record)):localStorage.removeItem(FILE_PREFIX+c.id)}catch(e){for(const [k,v] of before)v===null?localStorage.removeItem(k):localStorage.setItem(k,v);throw e}
+  return;
+ }
+ await new Promise((resolve,reject)=>{
+  const tx=db.transaction('matches','readwrite'),store=tx.objectStore('matches');
+  let conflict=false;
+  tx.oncomplete=resolve;tx.onabort=()=>reject(conflict?Error(tr("Les dades han canviat. Revisa la selecció i torna-ho a provar.")):tx.error||Error(tr("Error de desament")));tx.onerror=()=>{};
+  for(const c of changes){const req=store.get(c.id);req.onsuccess=()=>{if(conflict)return;const current=req.result;if(!c.record&&!current)return;if(!c.allowed.includes(current?.rev??null)){conflict=true;tx.abort();return}if(c.record)store.put(indexedRecord(c.record));else store.delete(c.id)}}
+ });
+}
+let lastStorageWarning='';function storageWarning(message){lastStorageWarning=message;$('storage-warning').hidden=!message;$('storage-warning').textContent=tr(message);if(message)toast(tr(message));}
+function save(){
+ if(!loadedMatch||!storageReady)return true;
+ if(!matchExists&&!hasActivity(state))return true;
+ const previous=loadedMatch;
+ const rec=makeRecord(state,quarter,previous.id,previous.createdAt,previous.startedAt);
+ if(!rec.startedAt&&state.matchDate)rec.startedAt=Date.now();
+ const key=currentJournalKey;
+ let prior=null;
+ try{
+  prior=JSON.parse(localStorage.getItem(key));
+  const allowed=[...new Set([previous.rev??null,...(prior?.allowed||[])])];
+  const journal={record:rec,allowed};
+  // El diari síncron protegeix els últims tirs si es tanca l'app abans de completar IndexedDB.
+  localStorage.setItem(key,JSON.stringify(journal));
+  loadedMatch=rec;matchExists=true;writeFailed=false;storageWarning('');
+  writeChain=writeChain.catch(()=>{}).then(async()=>{
+   try{
+    await changeRecords([{id:rec.id,record:rec,allowed:[...allowed,rec.rev]}]);
+    if(JSON.parse(localStorage.getItem(key))?.record?.rev===rec.rev)localStorage.removeItem(key);
+   }catch(e){writeFailed=true;storageWarning('No s’ha pogut consolidar el desament. Les dades es conserven al diari; torna-ho a provar.')}
+  });
+  return true;
+ }catch(e){writeFailed=true;storageWarning('No s’han pogut desar les dades. Comprova l’espai del dispositiu.');return false}
+}
+async function flushMatch(){
+ if(!loadedMatch)return true;
+ if(!save())return false;
+ await writeChain;
+ return !writeFailed;
+}
+async function recoverJournals(){
+ for(const key of storageKeys(JOURNAL_PREFIX)){
+  const entry=JSON.parse(localStorage.getItem(key));if(!entry?.record||!Array.isArray(entry.allowed))continue;
+  const r=normalizeRecord(entry.record),existing=await getRecord(r.id);
+  if(existing?.rev===r.rev){localStorage.removeItem(key);continue}
+  if(entry.allowed.includes(existing?.rev??null))await changeRecords([{id:r.id,record:r,allowed:entry.allowed}]);
+  else{
+   // Una altra finestra pot haver modificat el mateix partit. Conservem la còpia pendent.
+   const copy={...r,id:'recuperat-'+r.rev,rev:uid(),deletedAt:null};
+   const found=await getRecord(copy.id);
+   if(!found)await changeRecords([{id:copy.id,record:copy,allowed:[null]}]);
+  }
+  localStorage.removeItem(key);
+ }
+}
+async function initializeStorage(){
+ try{db=await openDatabase();db.onversionchange=()=>{db.close();storageReady=false;storageWarning('Torna a obrir l’aplicació per continuar desant.')}}catch(e){if(location.protocol!=='file:')throw e;fileStorage=true}
+ await recoverJournals();
+ await migrateFileRecords();
+ if(localStorage.getItem(MIGRATED)!=='1'){
+  state=validateState(state);
+  if(hasActivity(state)&&!(state.names[0]==='Local'&&state.names[1]==='Visitant'&&!state.periods.some(hasQuarterData))){
+   const existing=await getRecord('legacy-local-v2');
+   if(!existing){const first=firstTime(state),r=makeRecord(state,quarter,'legacy-local-v2',Number.isFinite(first)?first:Date.now());await changeRecords([{id:r.id,record:r,allowed:[null]}])}
+  }
+  localStorage.setItem(MIGRATED,'1');
+ }
+ storageReady=true;
+}
+// END MATCH STORAGE
+
+let toastTimer;function toast(msg){$('toast').textContent=msg;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3000)}
+function event(type,detail={}){if(!state.matchDate)state.matchDate=localDate();period().events.push({id:state.nextId++,type,at:now(),gameMs:elapsed(),...detail})}
+function start(auto=false){const p=period();if(p.clock.running)return;p.clock.startedAt=now();p.clock.running=true;event('start',{auto});save();updateClock();if(auto)toast(tr("▶ Cronòmetre activat automàticament per un tir de 2 o 3 punts"))}
+function pause(){const p=period();if(!p.clock.running)return;p.clock.elapsed=elapsed(p);p.clock.running=false;p.clock.startedAt=null;event('pause');save();updateClock()}
+function setQuarter(n){if(n===quarter)return;const wasRunning=period().clock.running;pause();quarter=n;save();refreshQuarter();render();if(wasRunning)toast(tr("Cronòmetre aturat en canviar de quart"))}
+function refreshQuarter(){const host=$('quarter-buttons');if(host.children.length!==state.periods.length){host.replaceChildren();state.periods.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.dataset.quarter=i+1;b.textContent=i+1;b.onclick=()=>setQuarter(i+1);host.append(b)})}const remove=$('quarter-remove');remove.disabled=state.periods.length<=1||hasQuarterData(state.periods.at(-1));remove.title=remove.disabled?tr("No es pot eliminar aquest quart"):tr("Eliminar l’últim quart");$('quarter-count').textContent=state.periods.length;const min=Math.max(1,state.periods.findLastIndex(hasQuarterData)+1);$('quarter-min').textContent=min>1?tr("Mínim de {n} quarts: el Q{n} conté dades.",{n:min}):tr("Mínim d’un quart.");document.querySelectorAll('[data-quarter]').forEach(b=>{const selected=Number(b.dataset.quarter)===quarter;const p=state.periods[Number(b.dataset.quarter)-1];b.classList.toggle('running',p.clock.running);b.classList.toggle('played',p.clock.elapsed>0||p.events.some(e=>e.type==='shot')||p.events.some(e=>e.type==='start'));b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))})}
+$('quarter-add').onclick=()=>{state.periods.push(emptyPeriod());localStorage.setItem('encerts-default-quarters',String(state.periods.length));save();refreshQuarter()};
+$('quarter-remove').onclick=()=>{if(state.periods.length<=1||hasQuarterData(state.periods.at(-1)))return;state.periods.pop();if(quarter>state.periods.length)quarter=state.periods.length;localStorage.setItem('encerts-default-quarters',String(state.periods.length));save();render()};refreshQuarter();
+let newestShotId=null, pressedShot=null;
+let vibrationEnabled=true;try{vibrationEnabled=localStorage.getItem('basquet_vibration')!=='off'}catch(e){}
+function vibrate(pattern,force=false){if(!force&&!vibrationEnabled)return;let result;try{result=typeof navigator.vibrate==='function'?(navigator.vibrate(pattern)?tr("Petició acceptada (no garanteix vibració física)."):tr("Petició rebutjada pel navegador.")):tr("API no disponible.")}catch(e){result=tr("Error: {error}",{error:e.message})}if(force)$('vibration-result').textContent=result;}
+function shotPattern(p,hit){return Array.from({length:p*2-1},(_,i)=>i%2?35:hit?30:85)}
+function latestGameShot(){return state.periods.flatMap(p=>shotsOf(p)).reduce((latest,s)=>!latest||s.id>latest.id?s:latest,null)}
+function updateVibration(){const b=$('vibration-toggle');b.setAttribute('aria-checked',String(vibrationEnabled));$('vibration-note').textContent=typeof navigator.vibrate==='function'?tr("La intensitat depèn del dispositiu."):tr("Aquest navegador no admet l’API de vibració.")}
+$('vibration-toggle').onclick=()=>{vibrationEnabled=!vibrationEnabled;try{localStorage.setItem('basquet_vibration',vibrationEnabled?'on':'off')}catch(e){}updateVibration()};
+for(const p of [2,3,1])for(const hit of [false,true]){const b=document.createElement('button');b.type='button';b.textContent=(hit?'+':'×')+p;b.onclick=()=>vibrate(shotPattern(p,hit),true);$('test-vibes').append(b)}updateVibration();
+$('vibration-long-test').onclick=()=>vibrate(1000,true);
+
+let visualEnabled=true,feedbackAnimation=null;
+try{visualEnabled=localStorage.getItem('basquet_visual_feedback')!=='off'}catch(e){}
+function updateVisual(){const b=$('visual-toggle');b.setAttribute('aria-checked',String(visualEnabled))}
+$('visual-toggle').onclick=()=>{visualEnabled=!visualEnabled;try{localStorage.setItem('basquet_visual_feedback',visualEnabled?'on':'off')}catch(e){}if(!visualEnabled){feedbackAnimation?.cancel();$('shot-feedback').style.visibility='hidden'}updateVisual()};updateVisual();
+function showFeedback(team,p,hit,undo=false){if(!visualEnabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const el=$('shot-feedback');feedbackAnimation?.cancel();el.className=(team===1?'visitor ':'')+(undo?'undo':hit?'':'miss');const content=el.firstElementChild;content.children[0].textContent=displayName(state.names[team],team);content.children[1].textContent=undo?'↶':(hit?'+':'×')+p;content.children[2].textContent=undo?tr("DESFET · {shot}",{shot:(hit?"+":"×")+p}):"";content.children[2].hidden=!undo;el.style.visibility='visible';const a=el.animate([{opacity:1,offset:0},{opacity:1,offset:.12,easing:'cubic-bezier(.42,0,.58,1)'},{opacity:0,offset:1}],{duration:1300,easing:'linear'});feedbackAnimation=a;a.onfinish=()=>{if(feedbackAnimation===a)el.style.visibility='hidden'}}
+
+function updateTopTotals(){const host=$('top-totals');host.querySelectorAll('.top-total').forEach((el,i)=>{const shots=allShots(i),made=shots.filter(s=>s.hit).length;el.children[0].textContent=score(shots);el.children[1].textContent=(shots.length?Math.round(made*100/shots.length):0)+'%'})}
+function shot(team,p,hit){if(!state.matchDate)state.matchDate=localDate();if(p!==1&&!period().clock.running)start(true);const id=state.nextId++,at=now(),gameMs=elapsed();period().events.push({id,type:'shot',team,p,hit,at,gameMs});newestShotId=id;pressedShot={team,p,hit};vibrate(shotPattern(p,hit));save();render();showFeedback(team,p,hit)}
+function remove(id){for(const p of state.periods){p.events=p.events.filter(e=>!(e.type==='shot'&&e.id===id))}event('delete',{deletedId:id});save();render()}
+function latestQuarterShot(){return shotsOf(period()).reduce((latest,s)=>!latest||s.id>latest.id?s:latest,null)}
+function undo(){const last=latestQuarterShot();if(!last)return;const team=last.team;vibrate(180);remove(last.id);showFeedback(team,last.p,last.hit,true)}
+function updateClock(){if(!$('score-overlay').hidden)$('overlay-clock').textContent='Q'+quarter+' · '+fmt(elapsed());refreshQuarter();document.querySelectorAll("#teams .name").forEach(el=>el.readOnly=period().clock.running);$('clock').textContent=fmt(elapsed());$('clock-status').textContent=period().clock.running?tr("En marxa"):tr("En pausa");const btn=$('clock-toggle');btn.textContent=period().clock.running?tr("⏸ Pausa"):tr("▶ Start");btn.className=period().clock.running?'pause':'start';btn.setAttribute('aria-label',period().clock.running?tr("Pausar cronòmetre"):tr("Iniciar cronòmetre"));document.querySelectorAll('[data-age]').forEach(el=>{const age=now()-Number(el.dataset.age);el.textContent=tr("Fa {n} s",{n:Math.floor(Math.max(0,age)/1000)})})}
+let chartQuarter=null;
+const activeChartQuarters=()=>state.periods.map((p,i)=>i).filter(i=>{const p=state.periods[i];return elapsed(p)>0||p.events.some(e=>e.type==='shot')});
+function drawSummary(){const host=$('chart-summary-grid');host.replaceChildren();state.names.forEach((name,i)=>{const shots=chartQuarter===null?allShots(i):shotsOf(state.periods[chartQuarter],i),box=document.createElement('div');box.className='summary-team';const heading=document.createElement('h4');heading.textContent=displayName(name,i);heading.style.color=i?'#df7930':'#1676d2';box.append(heading);const table=document.createElement('table');table.className='summary-table';const header=document.createElement('tr');[tr("Tipus"),tr("Encerts"),tr("Fallats"),tr("Tirs"),'%'].forEach(label=>{const th=document.createElement('th');th.textContent=label;header.append(th)});table.append(header);[1,2,3,0].forEach(p=>{const arr=p?shots.filter(s=>s.p===p):shots,made=arr.filter(s=>s.hit).length;const cells=[p?plural("{n} punt","{n} punts",p):tr("Total"),made,arr.length-made,arr.length,arr.length?Math.round(made*100/arr.length)+'%':'—'];const row=document.createElement('tr');cells.forEach(v=>{const td=document.createElement('td');td.textContent=v;row.append(td)});if(!p)row.style.fontWeight='700';table.append(row)});box.append(table);host.append(box)})}
+function updateChartScores(){const host=$('chart-scores');host.replaceChildren();state.names.forEach((name,i)=>{const shots=chartQuarter===null?allShots(i):shotsOf(state.periods[chartQuarter],i),el=document.createElement('div');el.className='chart-score';el.style.color=i?'#df7930':'#1676d2';const pts=document.createElement('span');pts.textContent=score(shots);const attempts=document.createElement('span');attempts.className='chart-shots';attempts.textContent=plural("{n} tir","{n} tirs",shots.length);el.append(pts,attempts);host.append(el)})}
+// Motor SVG compartit per l’aplicació, el visor i el PDF.
+function buildChartSVG(periods,qSelected,layout={W:800,H:420,L:34,R:791,T:17,B:367},translate=(key,args={})=>key.replace(/\{([a-zA-Z]+)\}/g,(m,k)=>args[k]??m)){
+ const shotsOf=(p,team)=>p.events.filter(e=>e.type==='shot'&&(team===undefined||e.team===team));
+ const active=periods.map((p,i)=>i).filter(i=>periods[i].clock.elapsedMs>0||shotsOf(periods[i]).length>0);
+ const points=a=>a.reduce((n,s)=>n+(s.hit?s.p:0),0);
+ const format=ms=>{const sec=Math.floor(ms/1000);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
+ const nodes=[],zones=[];
+ const add=(tag,attrs={},label)=>nodes.push('<'+tag+Object.entries(attrs).map(([k,v])=>' '+k+'="'+String(v)+'"').join('')+'>'+(label===undefined?'':label)+'</'+tag+'>');
+ const {W,H,L,R,T,B}=layout;
+ add('rect',{x:0,y:0,width:W,height:H,fill:'#fff'});
+ const durations=periods.map(p=>Math.max(p.clock.elapsedMs,...shotsOf(p).map(s=>s.gameMs||0),1000));
+ const starts=[0];durations.forEach((d,i)=>starts.push(starts.at(-1)+(active.includes(i)?d:0)));
+ const partial=qSelected!==null;
+ const full=partial?durations[qSelected]:Math.max(1000,starts.at(-1));
+ const x=t=>L+(R-L)*Math.min(full,Math.max(0,t))/full;
+ const series=[[],[]],totals=[0,0];let maxP=0;
+ periods.forEach((p,q)=>{
+   if(partial&&q!==qSelected)return;
+   const shots=shotsOf(p).sort((a,b)=>a.gameMs-b.gameMs||a.id-b.id);
+   shots.forEach(s=>{if(s.hit)totals[s.team]+=s.p;maxP=Math.max(maxP,totals[s.team]);series[s.team].push({time:(partial?0:starts[q])+Math.max(0,s.gameMs||0),points:totals[s.team],hit:s.hit,p:s.p})});
+ });
+ const top=Math.max(5,Math.ceil(maxP/5)*5),y=p=>B-(B-T)*p/top;
+ for(let i=0;i<=5;i++){const p=top*i/5,yy=y(p);add('line',{x1:L,y1:yy,x2:R,y2:yy,stroke:'#e4e9f0'});add('text',{x:L-7,y:yy+4,'text-anchor':'end',fill:'#617084','font-size':13},String(p))}
+ if(partial){
+   for(let i=0;i<=5;i++){const t=full*i/5;add('text',{x:x(t),y:B+22,'text-anchor':'middle',fill:'#35465a','font-size':12},format(t))}
+ }else{
+   for(const q of active){const a=x(starts[q]),b=x(starts[q+1]);if(q!==active[0])add('line',{x1:a,y1:T,x2:a,y2:B,stroke:'#aeb9c9','stroke-width':1.5,'stroke-dasharray':'5 4'});const width=b-a;add('text',{x:(a+b)/2,y:B+22,'text-anchor':'middle',fill:'#35465a','font-size':width<22?9:12,'font-weight':650},'Q'+(q+1))}
+ }
+ add('text',{x:(L+R)/2,y:H-9,'text-anchor':'middle',fill:'#35465a','font-size':13},partial?translate("Temps de joc · Quart {n}",{n:qSelected+1}):translate("Temps real de joc per quart"));
+ series.forEach((arr,i)=>{const color=i?'#df7930':'#1676d2';let prev={time:0,points:0};arr.forEach(s=>{add('line',{x1:x(prev.time),y1:y(prev.points),x2:x(s.time),y2:y(s.points),stroke:color,'stroke-width':3});prev=s});add('line',{x1:x(prev.time),y1:y(prev.points),x2:R,y2:y(prev.points),stroke:color,'stroke-width':2,opacity:.45})});
+ // Resultats acumulats sempre a la part superior de cada separador:
+ // local a dalt (blau) i visitant a sota (taronja), sense tapar les línies.
+ if(!partial){
+   const cumulative=[0,0];
+   for(const q of active.slice(0,-1)){
+     for(let i=0;i<2;i++)cumulative[i]+=points(shotsOf(periods[q],i));
+     const xx=x(starts[q+1]);
+     const anchor=xx>R-35?'end':xx<L+35?'start':'middle';
+     const offset=anchor==='end'?-5:anchor==='start'?5:0;
+     add('text',{x:xx+offset,y:T+15,'text-anchor':anchor,fill:'#1676d2','font-size':14,'font-weight':850,stroke:'#fff','stroke-width':3,'paint-order':'stroke','pointer-events':'none'},String(cumulative[0]));
+     add('text',{x:xx+offset,y:T+31,'text-anchor':anchor,fill:'#df7930','font-size':14,'font-weight':850,stroke:'#fff','stroke-width':3,'paint-order':'stroke','pointer-events':'none'},String(cumulative[1]));
+   }
+ }
+ series.forEach((arr,i)=>{const color=i?'#df7930':'#1676d2';arr.forEach(s=>{const cx=x(s.time),cy=y(s.points),dots=s.p===1?[[0,0]]:s.p===2?[[-3.5,0],[3.5,0]]:[[0,-4],[-4,3.5],[4,3.5]];add('circle',{cx,cy,r:10,fill:s.hit?color:'#fff',stroke:color,'stroke-width':2.4});dots.forEach(([dx,dy])=>add('circle',{cx:cx+dx,cy:cy+dy,r:1.9,fill:s.hit?'#fff':color}))})});
+ if(!partial)for(const q of active){const a=x(starts[q]),b=x(starts[q+1]);zones.push({q,x:a,y:T,width:Math.max(.1,b-a),height:B-T});}
+ return {markup:nodes.join(''),zones,viewBox:'0 0 '+W+' '+H};
+}
+function drawChart(){
+ const active=activeChartQuarters();if(chartQuarter!==null&&!active.includes(chartQuarter))chartQuarter=null;
+ updateChartScores();drawSummary();
+ $('chart-quarter-title').textContent=chartQuarter===null?plural("Partit · {n} quart","Partit · {n} quarts",active.length):tr("Quart {n}",{n:chartQuarter+1});
+ $('chart-summary-title').textContent=chartQuarter===null?tr("Resum de tirs · Partit complet"):tr("Resum de tirs · Quart {n}",{n:chartQuarter+1});
+ $('chart-back').classList.toggle('visible',chartQuarter!==null);
+ $('chart-prev').hidden=chartQuarter===null;
+ $('chart-next').hidden=active.length===0||chartQuarter===active.at(-1);
+ const svg=$('shot-chart');svg.classList.toggle('selectable',chartQuarter===null);
+ const chart=buildChartSVG(state.periods.map(p=>({events:p.events,clock:{elapsedMs:elapsed(p)}})),chartQuarter,undefined,tr);
+ svg.setAttribute('viewBox',chart.viewBox);svg.innerHTML=chart.markup;
+ for(const {q,...attrs} of chart.zones){
+   const hit=document.createElementNS('http://www.w3.org/2000/svg','rect');
+   Object.entries({...attrs,fill:'transparent',style:'cursor:pointer',role:'button','aria-label':tr("Veure gràfic del quart {n}",{n:q+1})}).forEach(([k,v])=>hit.setAttribute(k,String(v)));
+   hit.addEventListener('click',()=>{chartQuarter=q;drawChart()});svg.append(hit);
+ }
+}
+
+function historyShotIcon(s,team){
+ const color=team===1?'#df7930':'#1676d2';
+ const dots=s.p===1?[[0,0]]:s.p===2?[[-3.5,0],[3.5,0]]:[[0,-4],[-4,3.5],[4,3.5]];
+ return '<svg class="history-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="'+(s.hit?color:'#fff')+'" stroke="'+color+'" stroke-width="2.4"/>'+dots.map(([dx,dy])=>'<circle cx="'+(12+dx)+'" cy="'+(12+dy)+'" r="1.9" fill="'+(s.hit?'#fff':color)+'" stroke="none"/>').join('')+'</svg>';
+}
+function render(){refreshQuarter();updateTopTotals();const host=$('teams');const lastId=latestQuarterShot()?.id;host.replaceChildren();state.names.forEach((name,i)=>{const t=shotsOf(period(),i),n=t.length,m=t.filter(s=>s.hit).length,points=score(t),total=score(allShots(i));const card=document.createElement('section');card.className='team';card.innerHTML=`<input class="name" aria-label="${tr("Nom equip")}"><div class="scoreline"><div><div class="points">${points}</div><div class="caption">${tr("PUNTS DEL QUART")}</div></div><div><div class="attempts">${n}</div><div class="caption">${tr("TIRS")}</div></div></div><div class="pct">${tr("Encert:")} <b>${n?Math.round(100*m/n):0}%</b></div><div class="shot-labels">${(i===0?['Encert','Error']:['Error','Encert']).map(key=>'<span>'+tr(key)+'</span>').join('')}</div><div class="buttons">${[2,3,1].map(p=>{const miss=`<button class="miss" data-p="${p}" data-hit="0" aria-label="${tr("Fallat {n} punts",{n:p})}">×${p}</button>`,hit=`<button data-p="${p}" data-hit="1" aria-label="${tr("Encert {n} punts",{n:p})}">+${p}</button>`;return i===0?hit+miss:miss+hit}).join('')}</div><div class="breakdown">${[1,2,3].map(p=>{const arr=t.filter(s=>s.p===p);return `${p}P: <b>${arr.filter(s=>s.hit).length}/${arr.length}</b>`}).join(' · ')}</div><div class="history"><h2>${tr("Historial")}</h2><div class="entries"></div></div>`;const input=card.querySelector('input');input.value=name;input.placeholder=displayName('',i);input.readOnly=state.periods.some(p=>p.clock.running);input.addEventListener('click',()=>{if(period().clock.running){input.blur();toast(tr("No es pot canviar el nom de l’equip mentre el cronòmetre està en marxa."))}});input.addEventListener('input',()=>{if(period().clock.running){input.value=state.names[i];return}state.names[i]=input.value;save()});card.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>shot(i,Number(b.dataset.p),b.dataset.hit==='1')));if(pressedShot?.team===i){const b=card.querySelector(`[data-p="${pressedShot.p}"][data-hit="${pressedShot.hit?1:0}"]`);if(b){b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),150)}}const entries=card.querySelector('.entries');const sorted=[...t].reverse();if(!sorted.length){const empty=document.createElement('div');empty.className='caption';empty.textContent=tr("Cap tir");entries.append(empty)}sorted.forEach((s,index)=>{const row=document.createElement('div');row.className='entry '+(s.hit?'entry-hit':'entry-miss')+(s.id===newestShotId?(s.hit?' entry-new-hit':' entry-new-miss'):'');if(s.id===lastId)row.classList.add('last-game');const label=document.createElement('div');const main=document.createElement('div');main.innerHTML=historyShotIcon(s,i);main.append(document.createTextNode(tr(s.hit?"Encert {n}P":"Fallat {n}P",{n:s.p})));const small=document.createElement('small');small.textContent=fmt(s.gameMs||0);label.append(main,small);const del=document.createElement('button');del.textContent='🗑';del.setAttribute('aria-label',tr("Eliminar tir"));del.addEventListener('click',()=>remove(s.id));row.append(label,del);entries.append(row)});host.append(card)});$('undo').disabled=!latestQuarterShot();pressedShot=null;if(!$('chartbox').hidden)drawChart();updateClock();newestShotId=null}
+function toggleChart(open){navigateConsult(open?'chart':'main')}
+const percent=shots=>shots.length?Math.round(shots.filter(s=>s.hit).length*100/shots.length)+'%':'0%';
+function renderScoreOverlay(){
+ $('overlay-local-name').textContent=displayName(state.names[0],0);$('overlay-visitor-name').textContent=displayName(state.names[1],1);
+ [0,1].forEach(i=>{const host=$(i?'overlay-visitor-total':'overlay-local-total');host.replaceChildren();host.className='big-score '+(i?'score-overlay-visitor':'score-overlay-local');const num=document.createElement('span');num.className='score-number';num.textContent=score(allShots(i));host.classList.toggle('three-digits',num.textContent.length===3);host.classList.toggle('many-digits',num.textContent.length>3);const pct=document.createElement('span');pct.className='score-percent';pct.textContent=percent(allShots(i));host.append(num,pct)});
+ const host=$('score-overlay-periods');host.replaceChildren();
+ state.periods.forEach((p,i)=>{if(!hasQuarterData(p))return;const row=document.createElement('div');row.className='score-overlay-period'+(i+1===quarter?' current':'');const label=document.createElement('div');label.className='score-overlay-period-label';label.textContent='Q'+(i+1)+':';row.append(label);for(let team=0;team<2;team++){if(team===1){const dash=document.createElement('span');dash.className='part-dash';dash.textContent='–';row.append(dash)}const val=document.createElement('div');val.className='part-value '+(team?'visitor':'local');const num=document.createElement('span');num.textContent=score(shotsOf(p,team));const pct=document.createElement('span');pct.className='part-percent';pct.textContent=percent(shotsOf(p,team));val.append(num,pct);row.append(val)}host.append(row)});
+}
+
+// Exportació autònoma a PNG, sense llibreries ni connexió a Internet.
+async function shareGameImage(){
+ const btn=$('share-chart');btn.disabled=true;const old=btn.textContent;btn.textContent=tr("Generant…");
+ try{
+  const W=1080,SCALE=2,margin=42,inner=W-2*margin,canvas=document.createElement('canvas');
+  const active=state.periods.map((p,i)=>({p,i})).filter(({p})=>p.events.some(e=>e.type==='shot')||elapsed(p)>0||p.events.some(e=>e.type==='start'||e.type==='pause'));
+  const quarterH=410,headerH=330,statsH=480,gap=25;
+  canvas.width=W*SCALE;canvas.height=(headerH+Math.max(1,active.length)*(quarterH+gap)+statsH+80)*SCALE;
+  const c=canvas.getContext('2d');if(!c)throw Error(tr("Canvas no disponible"));c.scale(SCALE,SCALE);
+  const blue='#1676d2',orange='#d36b19',white='#17243a',muted='#566579',line='#d6dee8';
+  const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+  const txt=(v,x,y,size,color=white,align='left',weight=700)=>{c.font=weight+' '+size+'px system-ui, sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(String(v),x,y)};
+  const round=(x,y,w,h,r,fill)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()};
+  const scorePct=(shots,x,y,color,large=90)=>{const points=String(score(shots));txt(points,x,y,large,color,'center',900);const width=c.measureText(points).width;txt(percent(shots),x+width/2+13,y+large*.20,25,muted,'left',700)};
+  rect(0,0,W,canvas.height/SCALE,'#ffffff');
+  txt(tr("RESULTAT DEL PARTIT"),W/2,54,30,muted,'center',800);
+  txt(displayName(state.names[0],0),W*.26,118,33,blue,'center');txt(displayName(state.names[1],1),W*.74,118,33,orange,'center');
+  scorePct(allShots(0),W*.26,228,blue,114);txt('–',W/2,225,66,white,'center');scorePct(allShots(1),W*.74,228,orange,114);
+  let y=headerH;
+  if(!active.length){round(margin,y,inner,quarterH,18,'#f3f6fa');txt(tr("Encara no hi ha quarts amb dades enregistrades"),W/2,y+quarterH/2,27,muted,'center');y+=quarterH+gap}
+  for(const {p,i} of active){
+   round(margin,y,inner,quarterH,18,'#f3f6fa');
+   txt(tr("QUART {n}",{n:i+1}),margin+25,y+39,31,white);
+   const a=shotsOf(p,0),b=shotsOf(p,1);
+   scorePct(a,W*.57,y+39,blue,43);txt('–',W*.75,y+39,32,white,'center');scorePct(b,W*.88,y+39,orange,43);
+   const L=margin+75,R=W-margin-25,T=y+94,B=y+quarterH-62;
+   const shots=shotsOf(p).sort((a,b)=>(a.gameMs||0)-(b.gameMs||0)||a.id-b.id);
+   const duration=Math.max(elapsed(p),...shots.map(s=>s.gameMs||0),1000);
+   const maxPoints=Math.max(score(a),score(b),5),top=Math.max(5,Math.ceil(maxPoints/5)*5);
+   const xx=t=>L+(R-L)*Math.max(0,Math.min(1,t/duration)),yy=v=>B-(B-T)*v/top;
+   for(let tick=0;tick<=4;tick++){const val=top*tick/4,py=yy(val);rect(L,py,R-L,1,'#dbe3ec');txt(Math.round(val),L-13,py,17,muted,'right',500)}
+   for(let tick=0;tick<=4;tick++){txt(fmt(duration*tick/4),xx(duration*tick/4),B+30,17,muted,'center',500)}
+   for(let team=0;team<2;team++){
+    const color=team?orange:blue,ss=shots.filter(s=>s.team===team);let prevX=L,prevY=B,points=0;
+    c.strokeStyle=color;c.lineWidth=4;c.lineJoin='round';c.beginPath();c.moveTo(L,B);
+    for(const s of ss){const sx=xx(s.gameMs||0);c.lineTo(sx,prevY);if(s.hit)points+=s.p;const sy=yy(points);c.lineTo(sx,sy);prevX=sx;prevY=sy}
+    c.lineTo(R,prevY);c.stroke();
+    points=0;
+    for(const s of ss){if(s.hit)points+=s.p;const sx=xx(s.gameMs||0),sy=yy(points);c.beginPath();c.arc(sx,sy,10,0,Math.PI*2);c.fillStyle=s.hit?color:'#ffffff';c.fill();c.strokeStyle=color;c.lineWidth=3;c.stroke();const dots=s.p===1?[[0,0]]:s.p===2?[[-3.5,0],[3.5,0]]:[[0,-4],[-4,3.5],[4,3.5]];for(const [dx,dy] of dots){c.beginPath();c.arc(sx+dx,sy+dy,2.1,0,Math.PI*2);c.fillStyle=s.hit?'#ffffff':color;c.fill()}}
+   }
+   y+=quarterH+gap;
+  }
+  txt(tr("ESTADÍSTIQUES DE TIRS"),margin,y+36,32,white);
+  const tableY=y+86,tableW=(inner-24)/2;
+  for(let team=0;team<2;team++){
+   const tx=margin+team*(tableW+24),color=team?orange:blue,shots=allShots(team);
+   round(tx,tableY,tableW,320,14,'#f3f6fa');
+   txt(displayName(state.names[team],team),tx+20,tableY+32,28,color);
+   txt(tr("Tipus"),tx+17,tableY+78,19,muted);txt(tr("Enc."),tx+185,tableY+78,19,muted,'right');txt(tr("Tirs"),tx+300,tableY+78,19,muted,'right');txt('%',tx+tableW-20,tableY+78,19,muted,'right');
+   for(let k=0;k<4;k++){const kind=k===3?0:k+1,arr=kind?shots.filter(s=>s.p===kind):shots,hit=arr.filter(s=>s.hit).length,ty=tableY+125+k*55;rect(tx+14,ty+25,tableW-28,1,line);txt(kind?plural("{n} punt","{n} punts",kind):tr("Total"),tx+17,ty,20,white);txt(hit,tx+185,ty,20,white,'right');txt(arr.length,tx+300,ty,20,white,'right');txt(percent(arr),tx+tableW-20,ty,20,white,'right')}
+  }
+  txt(tr("Control de bàsquet"),W/2,canvas.height/SCALE-33,20,muted,'center',500);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error(tr("No es pot crear la imatge"))),'image/png'));
+  const file=new File([blob],'resultat_basquet_2160px.png',{type:'image/png'});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:tr("Resultat del partit")});return}catch(err){if(err.name==='AbortError')return}
+  }
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='resultat_basquet_2160px.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast(tr("Imatge PNG generada per compartir"));
+ }catch(err){console.error(err);toast(tr("No s’ha pogut generar la imatge: {error}",{error:err.message}))}finally{btn.disabled=false;btn.textContent=old}
+}
+
+
+const VIEWER_TEMPLATE = "\u003c!DOCTYPE html>\u003chtml lang=\"ca\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>Informe de bàsquet\u003c/title>\u003cstyle>\n:root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#18283d;background:#f0f4f9}*{box-sizing:border-box}body{margin:0}.shell{max-width:920px;margin:auto;background:white;min-height:100vh;padding:16px 18px 35px}.heading{text-align:center;color:#596b81;font-size:13px;font-weight:800;letter-spacing:.1em}.names,.scores{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:10px}.names{font-size:clamp(16px,3vw,26px);font-weight:800;margin-top:12px}.scores{font-size:clamp(64px,16vw,135px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.blue{color:#1676d2}.orange{color:#df7930}.pct{font-size:.22em;color:#68788c;vertical-align:baseline;margin-left:6px}.partlist{max-width:570px;margin:14px auto 24px}.partrow{display:grid;grid-template-columns:65px 1fr 25px 1fr;align-items:baseline;text-align:center;border-bottom:1px solid #e2e8f0;padding:5px;font-size:22px;font-weight:800}.partrow .pct{font-size:12px}.partrow label{font-size:15px;color:#66788d}.tabs{display:flex;gap:5px;overflow:auto;padding:8px 0}.tabs button,.actions button{padding:9px 13px;border-radius:8px;border:1px solid #b9c8d9;background:#f4f7fb;color:#20334a;font-weight:800;cursor:pointer;white-space:nowrap}.tabs button.active{background:#20334a;color:white}.nav{display:flex;align-items:center;gap:6px}.nav button{background:transparent;border:0;color:#9aa7b8;font-size:46px;font-weight:200;cursor:pointer;padding:0 4px}.nav button:disabled{opacity:.18}.nav svg{width:100%;height:auto;display:block;min-width:0}.chartwrap{flex:1;min-width:0}.subtitle{text-align:center;font-size:20px;font-weight:850;margin:14px 0 0}.subscores{text-align:center;font-size:27px;font-weight:850}.subscores .pct{font-size:13px}.stats{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.stat{background:#f3f6fa;padding:10px;border-radius:10px}.stat h3{margin:2px 0 8px;font-size:17px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 3px;border-bottom:1px solid #dce4ed;text-align:right}td:first-child,th:first-child{text-align:left}.actions{display:flex;justify-content:center;margin:16px}.printpage{display:none}@media(max-width:500px){.shell{padding:10px}.stats{gap:6px}.stat{padding:6px}table{font-size:11px}.partrow{font-size:18px}}@media print{@page{size:A4 portrait;margin:10mm}body{background:white}.shell{display:none}.printpage{display:block;break-after:page;page-break-after:always;padding:5mm 0}.printpage:last-child{break-after:auto;page-break-after:auto}.printpage svg{width:100%;max-height:135mm}.printpage .stats{margin-top:10mm}.printpage .scores{font-size:78px}.printpage .partlist{margin-top:8mm}.printpage .heading{font-size:15px}}\n.viewer-info{border:0;background:none;color:#94a3b8;text-decoration:underline;cursor:pointer;display:block;margin:20px auto 0}dialog{max-width:min(90vw,480px);border:1px solid #cbd5e1;border-radius:12px;padding:20px;color:#18283d}dialog::backdrop{background:#0007}.viewer-language{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0}.viewer-language select{font:inherit;min-height:40px;padding:5px}@media print{.viewer-language{display:none!important}}\n.dom-content{font-variant-numeric:tabular-nums;--dom-blue:#1676d2;--dom-orange:#c45f20;--dom-rule:#dce4ed;--dom-muted:#536579;--dom-track:#e5eaf1}\n.dom-content h3{margin:18px 0 7px;font-size:17px}\n.dom-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 8px;font-size:14px}\n.dom-table th,.dom-table td{padding:9px 3px;border-bottom:1px solid var(--dom-rule);text-align:center;overflow-wrap:anywhere}\n.dom-table thead th:first-child,.dom-table thead th:last-child{width:24%;font-size:14px}\n.dom-table tbody th{font-size:13px;font-weight:550;line-height:1.25}\n.dom-table tbody td{font-size:20px;font-weight:800}\n.dom-local{color:var(--dom-blue)}.dom-visitor{color:var(--dom-orange)}\n.dom-local-fill{background:#438de0}.dom-visitor-fill{background:#df873b}\n.dom-share{height:13px;display:flex;border-radius:8px;overflow:hidden}\n.dom-share span{height:100%}.dom-alternation{text-align:center;margin:14px 0;font-size:14px}.dom-alternation strong{font-size:19px}.dom-alternation small{display:block;color:var(--dom-muted);margin-top:4px}\n.dom-hist{display:grid;gap:7px}.dom-hist-row{display:grid;grid-template-columns:65px minmax(0,1fr);align-items:center;gap:8px}.dom-hist-row>span{font-size:13px}\n.dom-hist-line{display:flex;align-items:center;gap:6px;margin:3px 0}.dom-track{height:9px;flex:1;background:var(--dom-track);border-radius:4px;overflow:hidden}.dom-track>span{display:block;height:100%}.dom-hist-line b{width:38px;text-align:right;font-size:13px}\n.dom-note{font-size:12px;color:var(--dom-muted);line-height:1.45;margin:12px 0}\n@media print{.dom-print-scope{break-inside:avoid;page-break-inside:avoid;margin:8mm 0}.dom-print-scope .dom-content h3{font-size:13px;margin:7px 0 3px}.dom-print-scope .dom-table th,.dom-print-scope .dom-table td{padding:3px;font-size:10px}.dom-print-scope .dom-table tbody td{font-size:12px}.dom-print-scope .dom-note,.dom-print-scope .dom-alternation{font-size:10px;margin:5px 0}.dom-print-scope .dom-alternation strong{font-size:12px}.dom-print-scope .dom-alternation small{display:inline}}\u003c/style>\u003c/head>\u003cbody>\u003cmain class=\"shell\">\u003cdiv class=\"heading\" id=\"match-date\">\u003c/div>\u003cdiv class=\"names\">\u003cspan id=\"name0\" class=\"blue\">\u003c/span>\u003cspan id=\"name1\" class=\"orange\">\u003c/span>\u003c/div>\u003cdiv class=\"scores\">\u003cspan id=\"total0\" class=\"blue\">\u003c/span>\u003cspan id=\"total1\" class=\"orange\">\u003c/span>\u003c/div>\u003cdiv id=\"partlist\" class=\"partlist\">\u003c/div>\u003cdiv class=\"tabs\" id=\"tabs\">\u003c/div>\u003cdiv class=\"subtitle\" id=\"subtitle\">\u003c/div>\u003cdiv class=\"subscores\" id=\"subscores\">\u003c/div>\u003cdiv class=\"nav\">\u003cbutton id=\"prev\" aria-label=\"Anterior\">‹\u003c/button>\u003cdiv class=\"chartwrap\" id=\"chart\">\u003c/div>\u003cbutton id=\"next\" aria-label=\"Següent\">›\u003c/button>\u003c/div>\u003cdiv id=\"stats\">\u003c/div>\u003csection id=\"viewer-dominance\">\u003ch2>Anàlisi · Domini i ratxes\u003c/h2>\u003cdiv id=\"viewer-dominance-body\">\u003c/div>\u003c/section>\u003cdiv class=\"viewer-language\">\u003clabel for=\"language-select\">Idioma\u003c/label> \u003cselect id=\"language-select\" aria-label=\"Idioma\">\u003coption value=\"auto\">Automàtic\u003c/option>\u003coption value=\"ca\">Català\u003c/option>\u003coption value=\"es\">Español\u003c/option>\u003coption value=\"en\">English\u003c/option>\u003c/select>\u003c/div>\u003cdiv class=\"actions\">\u003cbutton onclick=\"window.print()\">Desar o imprimir en PDF\u003c/button>\u003c/div>\u003cbutton class=\"viewer-info\" onclick=\"document.getElementById('viewer-info').showModal()\">info\u003c/button>\u003c/main>\u003cdialog id=\"viewer-info\">\u003ch2>Control de bàsquet\u003c/h2>\u003cp>Versió: 0.9.0\u003c/p>\u003cp>Data de la versió: 2 de gener 2027\u003c/p>\u003cp>Autor: Ermengol Bota Arqué\u003cbr>\u003ca href=\"mailto:ermengol@gmail.com\">ermengol@gmail.com\u003c/a>\u003c/p>\u003cp>Visor de només lectura del partit. Consulta el marcador, els gràfics i els percentatges d’encert globals o per quart. Utilitza les pestanyes, les fletxes o llisca el gràfic per navegar. El fitxer HTML compartit conté les dades del partit i es pot consultar sense Internet.\u003c/p>\u003cform method=\"dialog\">\u003cbutton>Tancar\u003c/button>\u003c/form>\u003c/dialog>\u003cdiv id=\"printpages\">\u003c/div>\u003cscript>\nconst DATA=__SNAPSHOT__,MESSAGES=__VIEWER_MESSAGES__;\n__I18N_RUNTIME__\nconst i18n=createTranslator(MESSAGES,DATA.pdfLanguage||'auto'),tr=i18n.tr,plural=i18n.plural;\nconst staticTranslate=bindStaticTranslations(document.documentElement,MESSAGES),selector=document.getElementById('language-select');const teamName=i=>DATA.names[i]||tr(i===1?'Visitant':'Local');let dateLabel='';const P=DATA.periods;const shotsOf=(p,team)=>p.events.filter(e=>e.type==='shot'&&(team===undefined||e.team===team));const active=P.map((p,i)=>({p,i})).filter(({p})=>p.events.some(e=>e.type==='shot')||p.clock.elapsedMs>0);const views=[null,...active.map(a=>a.i)];let index=0;\nconst color=['#1676d2','#df7930'];const all=t=>P.flatMap(p=>shotsOf(p,t));const points=a=>a.reduce((n,s)=>n+(s.hit?s.p:0),0);const pct=a=>a.length?Math.round(100*a.filter(s=>s.hit).length/a.length)+'%':'0%';const scoreHTML=(a,t)=>'\u003cspan style=\"color:'+color[t]+'\">'+points(a)+'\u003csmall class=\"pct\">'+pct(a)+'\u003c/small>\u003c/span>';const el=(id)=>document.getElementById(id);\nfunction statsHTML(q){return '\u003cdiv class=\"stats\">'+[0,1].map(t=>{const a=q===null?all(t):shotsOf(P[q],t);return '\u003cdiv class=\"stat\">\u003ch3 style=\"color:'+color[t]+'\">'+esc(teamName(t))+'\u003c/h3>\u003ctable>\u003cthead>\u003ctr>\u003cth>'+esc(tr('Tir'))+'\u003c/th>\u003cth>'+esc(tr('Enc.'))+'\u003c/th>\u003cth>'+esc(tr('Int.'))+'\u003c/th>\u003cth>%\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>'+[1,2,3,0].map(k=>{const ss=k?a.filter(s=>s.p===k):a;return '\u003ctr>\u003ctd>'+(k?plural('{n} punt','{n} punts',k):tr('Total'))+'\u003c/td>\u003ctd>'+ss.filter(s=>s.hit).length+'\u003c/td>\u003ctd>'+ss.length+'\u003c/td>\u003ctd>'+pct(ss)+'\u003c/td>\u003c/tr>'}).join('')+'\u003c/tbody>\u003c/table>\u003c/div>'}).join('')+'\u003c/div>'}\nfunction esc(x){return String(x||'').replace(/[&\u003c>\"']/g,c=>({'&':'&amp;','\u003c':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]))}\n__CHART_ENGINE__\n__DOMINANCE_ENGINE__\nfunction svgChart(q){const chart=buildChartSVG(P,q,{W:850,H:400,L:43,R:834,T:17,B:340},tr);return '\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"'+chart.viewBox+'\" role=\"img\" aria-label=\"'+esc(tr('Gràfic de punts'))+'\">'+chart.markup+'\u003c/svg>'}\n\nfunction show(i){index=Math.max(0,Math.min(views.length-1,i));const q=views[index];el('tabs').innerHTML=views.map((v,j)=>'\u003cbutton class=\"'+(j===index?'active':'')+'\" data-i=\"'+j+'\">'+(v===null?tr('Global'):'Q'+(v+1))+'\u003c/button>').join('');el('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i));el('subtitle').textContent=q===null?tr('Partit complet'):tr('Quart {n}',{n:q+1});el('subscores').innerHTML=scoreHTML(q===null?all(0):shotsOf(P[q],0),0)+' &nbsp;–&nbsp; '+scoreHTML(q===null?all(1):shotsOf(P[q],1),1);el('chart').innerHTML=svgChart(q);el('stats').innerHTML=statsHTML(q);el('viewer-dominance-body').innerHTML=dominanceHTML(P,q,DATA.names,tr,i18n.language());el('prev').disabled=index===0;el('next').disabled=index===views.length-1}\nfunction refreshViewer(){document.documentElement.lang=i18n.language();staticTranslate(tr);selector.value=i18n.choice();document.title=DATA.filename;dateLabel=i18n.date(DATA.date);el('match-date').textContent=dateLabel;DATA.names.forEach((n,i)=>{el('name'+i).textContent=teamName(i);el('total'+i).innerHTML=scoreHTML(all(i),i)});el('partlist').innerHTML=active.map(({p,i})=>'\u003cdiv class=\"partrow\">\u003clabel>Q'+(i+1)+':\u003c/label>'+scoreHTML(shotsOf(p,0),0)+'\u003cspan>–\u003c/span>'+scoreHTML(shotsOf(p,1),1)+'\u003c/div>').join('');show(index);renderPrintPages()}\nel('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);document.addEventListener('keydown',e=>{if(el('viewer-info').open)return;if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)});let touchX=null;el('chart').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});el('chart').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>60)show(index+(dx\u003c0?1:-1));touchX=null},{passive:true});\nfunction renderPrintPages(){const pages=[null,...active.map(a=>a.i)];el('printpages').innerHTML=pages.map(q=>'\u003csection class=\"printpage\">\u003cdiv class=\"heading\">'+(q===null?dateLabel:tr('QUART {n}',{n:q+1}))+'\u003c/div>\u003cdiv class=\"names\">\u003cspan class=\"blue\">'+esc(teamName(0))+'\u003c/span>\u003cspan class=\"orange\">'+esc(teamName(1))+'\u003c/span>\u003c/div>\u003cdiv class=\"scores\">\u003cspan class=\"blue\">'+scoreHTML(q===null?all(0):shotsOf(P[q],0),0)+'\u003c/span>\u003cspan class=\"orange\">'+scoreHTML(q===null?all(1):shotsOf(P[q],1),1)+'\u003c/span>\u003c/div>'+(q===null?'\u003cdiv class=\"partlist\">'+el('partlist').innerHTML+'\u003c/div>':'')+svgChart(q)+statsHTML(q)+'\u003c/section>').join('')+'\u003csection class=\"printpage\">\u003ch2>'+esc(tr('Resum de domini i ratxes'))+'\u003c/h2>'+pages.map(q=>'\u003cdiv class=\"dom-print-scope\">\u003ch3>'+esc(q===null?tr('Partit complet'):tr('Quart {n}',{n:q+1}))+'\u003c/h3>'+dominanceHTML(P,q,DATA.names,tr,i18n.language(),true)+'\u003c/div>').join('')+'\u003cp class=\"dom-note\">'+esc(tr('Les ratxes compten tirs de camp consecutius del mateix equip, encertats o fallats; els tirs lliures es compten a part. No s’uneixen ratxes de quarts diferents.'))+' '+esc(tr('Les transicions només comparen dos tirs de camp seguits dins del mateix quart, sense tirs lliures intermedis. No identifiquen possessions, rebots ni recuperacions.'))+'\u003c/p>\u003c/section>'}\nselector.onchange=()=>{i18n.set(selector.value);refreshViewer()};if(DATA.pdfLanguage)selector.closest('.viewer-language').hidden=true;window.addEventListener('languagechange',()=>{if(i18n.choice()==='auto'){i18n.set('auto');refreshViewer()}});refreshViewer();\nif(location.hash==='#pdf'){window.addEventListener('load',()=>setTimeout(()=>window.print(),400))}\n\u003c/script>\u003c/body>\u003c/html>";
+function localDate(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function matchDate(){const times=state.periods.flatMap(p=>p.events).map(e=>e.at).filter(t=>Number.isFinite(t)&&t>0);return state.matchDate||(times.length?localDate(new Date(Math.min(...times))):localDate())}
+function exportName(){const clean=n=>String(n).replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').trim();return matchDate()+'-'+clean(displayName(state.names[0],0))+'-'+score(allShots(0))+'-vs-'+clean(displayName(state.names[1],1))+'-'+score(allShots(1))}
+function snapshotGame(pdfLanguage=null){return {pdfLanguage,date:matchDate(),filename:exportName(),names:[...state.names],periods:state.periods.map(p=>({clock:{elapsedMs:elapsed(p)},events:p.events.map(e=>({...e}))}))}}
+function makeViewerHTML(pdfLanguage=null){const safe=value=>JSON.stringify(value).replace(/</g,'\\u003c');const subset=Object.fromEntries(VIEWER_I18N_KEYS.map(key=>[key,I18N_MESSAGES[key]]));return VIEWER_TEMPLATE.replace('__I18N_RUNTIME__',()=>createTranslator.toString()+'\n'+bindStaticTranslations.toString()).replace('__VIEWER_MESSAGES__',()=>safe(subset)).replace('__CHART_ENGINE__',()=>buildChartSVG.toString()).replace('__DOMINANCE_ENGINE__',()=>calculateDominance.toString()+'\n'+dominanceHTML.toString()).replace('__SNAPSHOT__',()=>safe(snapshotGame(pdfLanguage)))}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+function compactCard(){const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=630;const c=canvas.getContext('2d');c.fillStyle='#101b30';c.fillRect(0,0,1200,630);c.textAlign='center';c.fillStyle='#cbd5e1';c.font='bold 33px system-ui';c.fillText(tr("RESULTAT DEL PARTIT"),600,70);state.names.forEach((name,t)=>{c.fillStyle=t?'#ffae69':'#65baff';c.font='bold 40px system-ui';c.fillText(displayName(name,t),t?900:300,155);c.font='900 175px system-ui';c.fillText(score(allShots(t)),t?900:300,350);c.fillStyle='#cbd5e1';c.font='bold 29px system-ui';c.fillText(tr("{pct} encerts",{pct:percent(allShots(t))}),t?900:300,400)});c.fillStyle='white';c.font='bold 90px system-ui';c.fillText('–',600,325);const parts=state.periods.map((p,i)=>({p,i})).filter(({p})=>p.events.some(e=>e.type==='shot')||elapsed(p)>0);c.fillStyle='#e0e8f5';c.font='bold 29px system-ui';let rows=parts.map(({p,i})=>'Q'+(i+1)+' '+score(shotsOf(p,0))+'–'+score(shotsOf(p,1)));for(let i=0;i<rows.length;i+=4)c.fillText(rows.slice(i,i+4).join('    ·    '),600,490+i/4*45);return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}
+async function shareViewer(){$('share-dialog').close();
+ const btn=$('share-chart');btn.disabled=true;const old=btn.textContent;btn.textContent=tr("Preparant…");
+ try{
+  const html=new Blob([makeViewerHTML()],{type:'text/html;charset=utf-8'});
+  const file=new File([html],exportName()+'.html',{type:'text/html'});
+  // No obrir el menú de compartir si el navegador no admet adjuntar aquest tipus de fitxer.
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:tr("Visor del partit de bàsquet")});return}
+   catch(e){if(e.name==='AbortError')return;console.warn('Compartició no disponible:',e)}
+  }
+  downloadBlob(html,exportName()+'.html');
+  toast(tr("Visor HTML descarregat. Envia’l com a document per WhatsApp."));
+ }catch(e){console.error(e);toast(tr("Error en preparar el visor: {error}",{error:e.message}))}
+ finally{btn.disabled=false;btn.textContent=old}
+}
+function printGamePDF(){$('share-dialog').close();
+ const btn=$('pdf-chart');btn.disabled=true;
+ // Imprimim en un marc ocult: no s'obre cap pestanya ni es mostra el visor després.
+ const frame=document.createElement('iframe');
+ frame.setAttribute('title',tr("Informe del partit per imprimir"));
+ frame.setAttribute('aria-hidden','true');
+ frame.style.cssText='position:fixed;left:-10000px;top:0;width:800px;height:1100px;border:0;opacity:0;pointer-events:none';
+ let finished=false;
+ const cleanup=()=>{if(finished)return;finished=true;btn.disabled=false;setTimeout(()=>frame.remove(),1000)};
+ frame.onload=()=>{
+  try{
+   const w=frame.contentWindow;
+   w.addEventListener('afterprint',cleanup,{once:true});
+   setTimeout(()=>{try{w.focus();w.print()}catch(e){console.error(e);cleanup();toast(tr("No s’ha pogut obrir la impressió"))}} ,350);
+   // Alguns navegadors mòbils no emeten afterprint.
+   setTimeout(cleanup,90000);
+  }catch(e){console.error(e);cleanup();toast(tr("No s’ha pogut preparar el PDF"))}
+ };
+ document.body.append(frame);
+ frame.srcdoc=makeViewerHTML(i18n.language());
+ toast(tr("Tria «Desa com a PDF» al diàleg d’impressió"));
+}
+
+let wakeEnabled=false,wakeHandle=null,wakePending=false;
+try{wakeEnabled=localStorage.getItem('basquet_wake_lock')==='on'}catch(e){}
+function updateWake(){const b=$('wake-toggle');b.setAttribute('aria-checked',String(wakeEnabled));$('wake-status').textContent=!('wakeLock' in navigator)?tr("No disponible en aquest navegador o context."):wakeHandle&&!wakeHandle.released?tr("Pantalla mantinguda encesa."):wakeEnabled?tr("Pendent d’activació o no disponible."):''}
+const wantsWake=()=>!$('match-screen').hidden&&(wakeEnabled||!$('score-overlay').hidden);
+async function syncWake(){if(!wantsWake()){if(wakeHandle){const h=wakeHandle;wakeHandle=null;try{await h.release()}catch(e){}}updateWake();return}if(document.visibilityState!=='visible'||!navigator.wakeLock||wakePending||wakeHandle&&!wakeHandle.released){updateWake();return}wakePending=true;try{const h=await navigator.wakeLock.request('screen');if(!wantsWake()){await h.release()}else{wakeHandle=h;h.addEventListener('release',()=>{if(wakeHandle===h)wakeHandle=null;updateWake()})}}catch(e){}finally{wakePending=false;updateWake()}}
+$('wake-toggle').onclick=()=>{wakeEnabled=!wakeEnabled;try{localStorage.setItem('basquet_wake_lock',wakeEnabled?'on':'off')}catch(e){}syncWake()};
+$('settings-close').onclick=()=>$('settings-dialog').close();
+$('info-close').onclick=()=>$('info-dialog').close();
+$('settings-open').onclick=()=>{$('settings-dialog').showModal();syncWake()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncWake()});
+updateWake();syncWake();
+
+$('share-menu').onclick=()=>$('share-dialog').showModal();$('info-open').onclick=()=>$('info-dialog').showModal();
+for(const id of ['info-dialog','settings-dialog']){const d=$(id);let outside=false;const isOutside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};d.addEventListener('pointerdown',e=>{outside=e.target===d&&isOutside(e)});d.addEventListener('click',e=>{if(outside&&e.target===d&&isOutside(e))d.close();outside=false})}
+
+$('share-chart').addEventListener('click',shareViewer);
+$('pdf-chart').addEventListener('click',printGamePDF);
+
+// BEGIN DOMINANCE ENGINE
+function calculateDominance(periods,selected=null){
+ const teams=Array.from({length:2},()=>({attempts:0,freeThrows:0,runs:[],distribution:{},max:0,mean:null,threePlus:0,maxDuration:null,afterHitOwn:0,afterHitRival:0,afterMissOwn:0,afterMissRival:0}));
+ let transitions=0,changes=0;
+ for(const [q,period] of periods.entries()){
+  if(selected!==null&&q!==selected)continue;
+  const shots=period.events.filter(e=>e.type==='shot'&&(e.team===0||e.team===1)).slice().sort((a,b)=>a.id-b.id);
+  let run=[],previousField=null,previousShot=null;
+  function finish(){
+   if(!run.length)return;
+   const t=teams[run[0].team],n=run.length;
+   t.runs.push(n);t.distribution[n]=(t.distribution[n]||0)+1;t.max=Math.max(t.max,n);
+   if(n>=3)t.threePlus++;
+   if(n>1&&run.every((e,i)=>Number.isFinite(e.gameMs)&&e.gameMs>=0&&(!i||e.gameMs>=run[i-1].gameMs))){
+    const duration=run[n-1].gameMs-run[0].gameMs;
+    if(duration>0)t.maxDuration=Math.max(t.maxDuration??0,duration);
+   }
+   run=[];
+  }
+  for(const shot of shots){
+   if(shot.p===1){teams[shot.team].freeThrows++;previousShot=shot;continue}
+   if(shot.p!==2&&shot.p!==3){previousShot=null;continue}
+   teams[shot.team].attempts++;
+   if(previousField){transitions++;if(previousField.team!==shot.team)changes++}
+   if(run.length&&run[0].team!==shot.team)finish();
+   run.push(shot);
+   if(previousShot&&(previousShot.p===2||previousShot.p===3)){
+    const key=(previousShot.hit?'afterHit':'afterMiss')+(previousShot.team===shot.team?'Own':'Rival');
+    teams[previousShot.team][key]++;
+   }
+   previousField=shot;previousShot=shot;
+  }
+  finish();
+ }
+ const total=teams.reduce((n,t)=>n+t.attempts,0);
+ for(const t of teams){
+  t.mean=t.runs.length?t.attempts/t.runs.length:null;
+  t.share=total?t.attempts/total*100:null;
+  const n=t.afterHitOwn+t.afterHitRival;
+  t.continuation=n?t.afterHitOwn/n*100:null;
+ }
+ return {teams,total,transitions,changes,alternation:transitions?changes/transitions*100:null};
+}
+function dominanceHTML(periods,selected,names,tr,locale,compact=false){
+ const d=calculateDominance(periods,selected),[a,b]=d.teams;
+ const escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const num=(x,digits=0)=>x===null?'—':Number(x).toLocaleString(locale,{maximumFractionDigits:digits});
+ const percent=x=>x===null?'—':num(x,1)+'%';
+ const time=ms=>ms===null?'—':Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
+ const t=k=>escape(tr(k)),n=i=>escape(names[i]||tr(i?'Visitant':'Local'));
+ const heading=label=>'<h3>'+t(label)+'</h3>';
+ const row=(label,x,y,key='')=>'<tr'+(key?' data-dom-metric="'+key+'"':'')+'><td class="dom-local">'+escape(x)+'</td><th scope="row">'+t(label)+'</th><td class="dom-visitor">'+escape(y)+'</td></tr>';
+ const table=rows=>'<table class="dom-table"><thead><tr><th class="dom-local" scope="col">'+n(0)+'</th><th scope="col"></th><th class="dom-visitor" scope="col">'+n(1)+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ const diff=a.attempts-b.attempts, signed=x=>x>0?'+'+x:String(x);
+ let html='<div class="dom-content">';
+ if(!d.total)html+='<p class="dom-note">'+t('Cap tir de camp registrat.')+'</p>';
+ html+=heading('Domini dels tirs')+table(row('Tirs de camp',a.attempts,b.attempts,'attempts')+row('Domini dels tirs',percent(a.share),percent(b.share),'share')+row('Diferencial de tirs',signed(diff),signed(-diff),'difference')+row('Tirs lliures (separats)',a.freeThrows,b.freeThrows,'freeThrows'));
+ if(!compact&&d.total)html+='<div class="dom-share" aria-hidden="true"><span class="dom-local-fill" style="width:'+a.share+'%"></span><span class="dom-visitor-fill" style="width:'+b.share+'%"></span></div>';
+ html+='<p class="dom-alternation">'+t('Alternança entre equips')+': <strong data-dom-metric="alternation">'+percent(d.alternation)+'</strong> <small>('+d.changes+'/'+d.transitions+' '+t('Canvis d’equip entre tirs de camp')+')</small></p>';
+ html+=heading('Ratxes de tirs de camp')+table(row('Màxim de tirs seguits',a.max,b.max,'max')+row('Mitjana de tirs seguits',num(a.mean,2),num(b.mean,2),'mean')+row('Nombre de ratxes',a.runs.length,b.runs.length,'runs')+row('Ratxes de 3 o més tirs',a.threePlus,b.threePlus,'threePlus')+row('Màxima durada observada d’una ratxa',time(a.maxDuration),time(b.maxDuration),'duration'));
+ const lengths=[...new Set([...Object.keys(a.distribution),...Object.keys(b.distribution)].map(Number))].sort((x,y)=>x-y);
+ if(lengths.length){
+  html+=heading('Distribució de les ratxes');
+  const max=Math.max(1,...lengths.flatMap(k=>[a.distribution[k]||0,b.distribution[k]||0]));
+  if(compact){
+   html+='<p class="dom-note">'+lengths.map(k=>escape(tr(k===1?'{n} tir':'{n} tirs',{n:k}))+': <span class="dom-local">'+(a.distribution[k]||0)+'</span> / <span class="dom-visitor">'+(b.distribution[k]||0)+'</span>').join(' · ')+'</p>';
+  }else{
+   html+='<div class="dom-hist" role="group" aria-label="'+t('Distribució de les ratxes')+'">'+lengths.map(k=>'<div class="dom-hist-row" data-dom-length="'+k+'"><span>'+escape(tr(k===1?'{n} tir':'{n} tirs',{n:k}))+'</span><div>'+[a,b].map((v,i)=>{const count=v.distribution[k]||0;return '<div class="dom-hist-line"><span class="dom-track"><span class="dom-'+(i?'visitor':'local')+'-fill" style="width:'+100*count/max+'%"></span></span><b class="dom-'+(i?'visitor':'local')+'">'+count+'</b></div>'}).join('')+'</div></div>').join('')+'</div>';
+  }
+ }
+ html+=heading('Què passa després d’un tir?')+table(row('Després d’encert, torna a tirar el mateix equip',a.afterHitOwn,b.afterHitOwn,'afterHitOwn')+row('Després d’encert, tira el rival',a.afterHitRival,b.afterHitRival,'afterHitRival')+row('Continuïtat després d’encert',percent(a.continuation),percent(b.continuation),'continuation')+row('Després d’error, torna a tirar el mateix equip',a.afterMissOwn,b.afterMissOwn,'afterMissOwn')+row('Després d’error, tira el rival',a.afterMissRival,b.afterMissRival,'afterMissRival'));
+ if(!compact)html+='<p class="dom-note">'+t('Les ratxes compten tirs de camp consecutius del mateix equip, encertats o fallats; els tirs lliures es compten a part. No s’uneixen ratxes de quarts diferents.')+' '+t('Durada entre el primer i l’últim tir de la ratxa segons el cronòmetre registrat.')+'</p><p class="dom-note">'+t('Les transicions només comparen dos tirs de camp seguits dins del mateix quart, sense tirs lliures intermedis. No identifiquen possessions, rebots ni recuperacions.')+'</p>';
+ return html+'</div>';
+}
+// END DOMINANCE ENGINE
+
+let analysisQuarter=null;
+function renderAnalysis(){
+ const host=$('analysis-scopes');
+ host.replaceChildren();
+ for(const q of [null,...state.periods.map((_,i)=>i)]){
+  const b=document.createElement('button');b.type='button';b.dataset.analysisScope=q===null?'all':String(q);
+  b.textContent=q===null?tr('Tot'):'Q'+(q+1);b.setAttribute('aria-pressed',String(q===analysisQuarter));
+  b.setAttribute('aria-label',q===null?tr('Partit complet'):tr('Quart {n}',{n:q+1}));
+  b.onclick=()=>{analysisQuarter=q;renderAnalysis();const next=host.querySelector('[data-analysis-scope="'+b.dataset.analysisScope+'"]');next?.focus({preventScroll:true});next?.scrollIntoView({block:'nearest',inline:'nearest'})};host.append(b);
+ }
+ $('analysis-body').innerHTML=dominanceHTML(state.periods,analysisQuarter,state.names.map(displayName),tr,i18n.language());
+}
+$('score-analysis').onclick=()=>{analysisQuarter=null;navigateConsult('analysis')};
+$('analysis-score').onclick=()=>navigateConsult('score');
+$('analysis-close').onclick=()=>navigateConsult('main');
+// BEGIN CONSULT NAVIGATION
+let consultView='main',consultOrigin=null,consultBackPending=false;
+function renderConsult(view){
+ const previous=consultView;
+ consultView=view;
+ $('score-overlay').hidden=view!=='score';
+ $('chartbox').hidden=view!=='chart';
+ $('analysis-overlay').hidden=view!=='analysis';
+
+ // chartbox és dins de main; no bloquegem el seu contenidor.
+ for(const el of document.querySelectorAll('main > *'))if(el!==$('chartbox'))el.inert=view!=='main';
+ if(view==='score'){renderScoreOverlay();updateClock();$('score-overlay').scrollTop=0;$('score-overlay-close').focus({preventScroll:true})}
+ if(view==='chart'){if(previous==='main')chartQuarter=null;drawChart();$('chartbox').scrollTop=0;$('close-chart').focus({preventScroll:true})}
+ if(view==='analysis'){renderAnalysis();$('analysis-overlay').scrollTop=0;$('analysis-close').focus({preventScroll:true})}
+ if(view==='main'&&previous!=='main'){const target=consultOrigin;consultOrigin=null;if(target?.isConnected)target.focus({preventScroll:true});else $('score-expand').focus({preventScroll:true})}
+ syncWake();
+}
+function navigateConsult(view){
+ if(view===consultView||consultBackPending)return;
+ if(view==='main'){
+  renderConsult('main');
+  if(history.state?.encertsConsult){consultBackPending=true;history.back();setTimeout(()=>{consultBackPending=false},1000)}
+  return;
+ }
+ if(consultView==='main'){consultOrigin=document.activeElement;chartQuarter=null;history.pushState({...history.state,encertsConsult:view},'')}
+ else history.replaceState({...history.state,encertsConsult:view},'');
+ renderConsult(view);
+}
+window.addEventListener('popstate',e=>{
+ consultBackPending=false;
+ const view=e.state?.encertsConsult;
+ for(const d of document.querySelectorAll('dialog[open]'))d.close();
+ if(!e.state?.encertsMatch){if(loadedMatch)leaveMatch(true);return}
+ if(!loadedMatch){openMatch(e.state.encertsMatch,{fromHistory:true});return}
+ renderConsult(['score','chart','analysis'].includes(view)?view:'main');
+});
+// END CONSULT NAVIGATION
+function toggleScoreOverlay(open){navigateConsult(open?'score':'main')}
+$('score-expand').addEventListener('click',()=>toggleScoreOverlay(true));
+$('clock').closest('.clock').addEventListener('click',e=>{if(e.target.closest('button'))return;toggleScoreOverlay(true)});
+$('score-overlay-close').addEventListener('click',()=>toggleScoreOverlay(false));
+$('score-graph').addEventListener('click',()=>navigateConsult('chart'));
+$('chart-score').addEventListener('click',()=>navigateConsult('score'));
+$('score-share').addEventListener('click',()=>$('share-dialog').showModal());
+
+function navigateChart(delta){if($('chartbox').hidden)return;const views=[null,...activeChartQuarters()];const index=views.indexOf(chartQuarter);const next=Math.max(0,Math.min(views.length-1,index+delta));if(next===index)return;chartQuarter=views[next];drawChart()}
+$('chart-prev').addEventListener('click',()=>navigateChart(-1));
+$('chart-next').addEventListener('click',()=>navigateChart(1));
+let chartTouchX=null,chartTouchY=null;
+$('chart-navigation').addEventListener('touchstart',e=>{if(e.touches.length!==1)return;chartTouchX=e.touches[0].clientX;chartTouchY=e.touches[0].clientY},{passive:true});
+$('chart-navigation').addEventListener('touchend',e=>{if(chartTouchX===null||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-chartTouchX,dy=e.changedTouches[0].clientY-chartTouchY;chartTouchX=null;chartTouchY=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){navigateChart(dx<0?1:-1)}},{passive:true});
+$('chart-back').addEventListener('click',()=>{chartQuarter=null;drawChart()});$('graph-toggle').addEventListener('click',()=>toggleChart($('chartbox').hidden));$('close-chart').addEventListener('click',()=>toggleChart(false));$('chartbox').addEventListener('click',e=>{if(e.target===$('chartbox'))toggleChart(false)});document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.key==='Escape'&&consultView!=='main'){e.preventDefault();navigateConsult('main')}else if(consultView==='chart'&&e.key==='ArrowRight')navigateChart(1);else if(consultView==='chart'&&e.key==='ArrowLeft')navigateChart(-1)});$('clock-toggle').addEventListener('click',()=>period().clock.running?pause():start());$('undo').addEventListener('click',undo);setInterval(()=>{if(!loadedMatch)return;updateClock();if(!$('chartbox').hidden&&period().clock.running)drawChart()},1000);
+// BEGIN MATCH MANAGER
+let managed=false,ascending=false,allRecords=[],visibleRecords=[],selectedMatches=new Set(),homeBusy=false,fullHistory=false,historyCount=0,refreshGeneration=0;
+const home=$('matches-home'),game=$('match-screen');
+function setHomeBusy(b){homeBusy=b;$('new-match').disabled=b||!storageReady;$('matches-menu').disabled=b||!storageReady;$('load-all-matches').disabled=b||!storageReady;updateSelection()}
+function updateSelection(){
+ const n=selectedMatches.size;
+ $('selection-count').textContent=plural("{n} seleccionat","{n} seleccionats",n);
+ $('export-matches').disabled=homeBusy||!n;
+ $('delete-matches').disabled=homeBusy||!n;
+ $('select-all-matches').checked=visibleRecords.length>0&&visibleRecords.every(r=>selectedMatches.has(r.id));
+ $('select-all-matches').indeterminate=n>0&&!$('select-all-matches').checked;
+ $('select-all-matches').disabled=homeBusy||!visibleRecords.length;
+ $('import-matches').disabled=homeBusy;
+ $('sort-matches').disabled=homeBusy;
+ $('search-matches').disabled=homeBusy;
+}
+function renderMatches(){
+ $('matches-controls').hidden=!managed;
+ $('matches-menu').setAttribute('aria-expanded',String(managed));
+ $('sort-matches').textContent=ascending?tr("Més antics primer"):tr("Més recents primer");
+ const query=$('search-matches').value.trim().toLocaleLowerCase(i18n.language());
+ visibleRecords=allRecords.filter(r=>!r.deletedAt&&(!query||[...r.state.names,recordDate(r),dateLabel(r)].join(' ').toLocaleLowerCase(i18n.language()).includes(query))).sort((a,b)=>(ascending?1:-1)*((a.startedAt??a.createdAt)-(b.startedAt??b.createdAt))||a.id.localeCompare(b.id));
+ const visible=new Set(visibleRecords.map(r=>r.id));selectedMatches=new Set([...selectedMatches].filter(id=>visible.has(id)));
+ const list=$('matches-list');list.replaceChildren();
+ for(const r of visibleRecords){
+  const row=document.createElement('div');row.className='match-row';row.classList.toggle('selected',selectedMatches.has(r.id));
+  if(managed){
+   const check=document.createElement('input');check.type='checkbox';check.checked=selectedMatches.has(r.id);check.disabled=homeBusy;check.setAttribute('aria-label',tr("Seleccionar {name}",{name:r.state.names.map(displayName).join(" – ")}));check.onchange=()=>{if(check.checked)selectedMatches.add(r.id);else selectedMatches.delete(r.id);row.classList.toggle('selected',check.checked);updateSelection()};row.append(check);
+  }
+  const card=document.createElement('button');card.type='button';card.className='match-card';card.disabled=homeBusy;
+  const date=document.createElement('span');date.className='match-date';date.textContent=dateLabel(r);card.append(date);
+  const sides=document.createElement('span');sides.className='match-sides';
+  r.state.names.forEach((name,i)=>{
+   const shots=r.state.periods.flatMap(p=>shotsOf(p,i)),side=document.createElement('span');side.className='match-side';
+   for(const [cls,value] of [['match-name',displayName(name,i)],['match-points',score(shots)],['match-pct',(shots.length?Math.round(shots.filter(s=>s.hit).length*100/shots.length):0)+'%']]){const e=document.createElement('span');e.className=cls;e.textContent=value;side.append(e)}
+   sides.append(side);
+  });
+  card.append(sides);card.onclick=()=>openMatch(r.id);row.append(card);
+  if(managed){
+   const del=document.createElement('button');del.type='button';del.className='match-delete';del.disabled=homeBusy;del.innerHTML=TRASH_ICON;del.setAttribute('aria-label',tr("Eliminar {name}",{name:r.state.names.map(displayName).join(" – ")}));del.onclick=()=>deleteRecords([r.id]);row.append(del);
+  }
+  list.append(row);
+ }
+ const total=fullHistory?allRecords.filter(r=>!r.deletedAt).length:historyCount;
+ $('load-all-matches').hidden=fullHistory||total<=RECENT_LIMIT;
+ $('matches-count').textContent=total?tr(total===1?"{n} de {total} partit":"{n} de {total} partits",{n:visibleRecords.length,total}):tr("Encara no tens cap partit desat.");
+ updateSelection();
+}
+function dateLabel(r){return i18n.date(recordDate(r))}
+async function refreshMatches(){
+ const generation=++refreshGeneration;
+ const result=fullHistory?{rows:await getRecords()}:await recentRecords();
+ if(generation!==refreshGeneration||loadedMatch)return;
+ allRecords=result.rows;historyCount=result.total??allRecords.filter(r=>!r.deletedAt).length;renderMatches();
+}
+async function loadFullHistory(openManager=false){
+ if(homeBusy||!storageReady)return;
+ if(fullHistory){if(openManager){managed=true;renderMatches()}return}
+ setHomeBusy(true);
+ ++refreshGeneration;
+ try{
+  const rows=await getRecords();
+  fullHistory=true;allRecords=rows;historyCount=rows.filter(r=>!r.deletedAt).length;
+  if(openManager)managed=true;
+ }catch(e){console.error(e);toast(tr("No s’ha pogut carregar tot l’històric."))}
+ finally{setHomeBusy(false);renderMatches()}
+}
+function showHome(){
+ game.hidden=true;home.hidden=false;$('score-overlay').hidden=true;$('chartbox').hidden=true;$('analysis-overlay').hidden=true;
+ $('settings-dialog').classList.add('home-settings');loadedMatch=null;matchExists=false;currentJournalKey=null;
+ managed=false;ascending=false;fullHistory=false;historyCount=0;allRecords=[];selectedMatches.clear();$('search-matches').value='';renderMatches();syncWake();window.scrollTo(0,0);
+}
+async function pauseOtherMatches(except){
+ const rows=await getRunningRecords(),changes=[];
+ for(const r of rows)if(!r.deletedAt&&r.id!==except&&r.state.periods.some(p=>p.clock.running)){
+  const next=clone(r);stopClocks(next.state,Date.now());next.rev=uid();next.modifiedAt=Date.now();changes.push({id:r.id,record:next,allowed:[r.rev]});
+ }
+ await changeRecords(changes);return changes.length;
+}
+async function openMatch(id=null,{fromHistory=false}={}){
+ if(!storageReady||homeBusy)return;
+ setHomeBusy(true);
+ try{
+  const record=id?await getRecord(id):null,found=record&&!record.deletedAt?record:null;
+  if(id&&!found){toast(tr("Aquest partit ja no està disponible."));history.replaceState({encertsHome:true},'');return}
+  const stopped=await pauseOtherMatches(id);
+  const defaults=initial();let count=4;try{count=Math.max(1,Math.min(10000,Number(localStorage.getItem('encerts-default-quarters'))||4))}catch(e){}
+  defaults.periods=Array.from({length:Math.floor(count)},emptyPeriod);
+  loadedMatch=found?clone(found):{id:uid(),createdAt:Date.now(),startedAt:null,rev:null};
+  matchExists=Boolean(found);state=found?clone(found.state):defaults;quarter=found?clampQuarter(state,found.quarter):1;
+  currentJournalKey=JOURNAL_PREFIX+loadedMatch.id+':'+uid();writeFailed=false;
+  newestShotId=null;pressedShot=null;chartQuarter=null;feedbackAnimation?.cancel();$('shot-feedback').style.visibility='hidden';
+  consultBackPending=false;renderConsult('main');home.hidden=true;game.hidden=false;$('settings-dialog').classList.remove('home-settings');
+  if(!fromHistory)history.pushState({encertsMatch:loadedMatch.id},'');
+  render();syncWake();window.scrollTo(0,0);
+  if(stopped)toast(tr("Cronòmetre aturat en obrir un altre partit"));
+ }catch(e){console.error(e);toast(tr("No s’ha pogut obrir el partit."))}
+ finally{setHomeBusy(false)}
+}
+let leavingMatch=false;
+async function leaveMatch(fromHistory=false){
+ if(!loadedMatch||leavingMatch)return;
+ leavingMatch=true;
+ try{
+  const running=state.periods.some(p=>p.clock.running);
+  if(running)stopClocks(state,Date.now());
+  if(!await flushMatch()){
+   if(fromHistory)history.pushState({encertsMatch:loadedMatch.id},'');
+   return;
+  }
+  renderConsult('main');showHome();await refreshMatches();
+  if(!fromHistory)history.back();
+  if(running)toast(tr("Cronòmetre aturat en sortir del partit"));
+ }catch(e){toast(tr("No s’ha pogut tornar al llistat."))}
+ finally{leavingMatch=false}
+}
+async function withHomeAction(fn){
+ if(homeBusy||!storageReady)return;
+ ++refreshGeneration;setHomeBusy(true);renderMatches();
+ try{await fn()}
+ catch(e){console.error(e);toast(tr("No s’ha pogut completar l’operació: {error}",{error:e.message||tr("error de desament")}))}
+ finally{
+  try{await refreshMatches()}catch(e){console.error(e);toast(tr("No s’ha pogut actualitzar el llistat. Torna-ho a provar."))}
+  setHomeBusy(false);renderMatches();
+ }
+}
+async function deleteRecords(ids){
+ if(homeBusy||!storageReady)return;
+ const chosen=new Set(ids),rows=allRecords.filter(r=>!r.deletedAt&&chosen.has(r.id));
+ if(!rows.length)return;
+ const n=rows.length;
+ await withHomeAction(async()=>{
+  if(!confirm(plural("Vols eliminar definitivament aquest partit? No es podrà recuperar.","Vols eliminar definitivament aquests {n} partits? No es podran recuperar.",n)))return;
+  // Tota la selecció s’elimina en una única transacció. Si una revisió ha canviat, es cancel·la el conjunt.
+  await changeRecords(rows.map(r=>({id:r.id,allowed:[r.rev],record:null})));
+  rows.forEach(r=>selectedMatches.delete(r.id));
+  // Evita recuperar un desament pendent d'un partit que s'acaba d'eliminar.
+  try{
+   for(const key of storageKeys(JOURNAL_PREFIX)){
+    const entry=JSON.parse(localStorage.getItem(key));
+    if(entry?.record&&chosen.has(entry.record.id))localStorage.removeItem(key);
+   }
+  }catch(e){console.warn('No s’ha pogut netejar algun diari pendent',e)}
+  toast(plural("Partit eliminat","{n} partits eliminats",rows.length));
+ });
+}
+function exportSelected(){
+ if(homeBusy||!selectedMatches.size)return;
+ const rows=allRecords.filter(r=>!r.deletedAt&&selectedMatches.has(r.id));
+ if(!rows.length)return;
+ const data=exportRecords(rows);
+ downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'encerts-'+rows.length+'-partit'+(rows.length===1?'':'s')+'-'+localDate()+'.json');
+ toast(plural("Partit exportat","{n} partits exportats",rows.length));
+}
+async function importFile(file){
+ if(!file)return;
+ await withHomeAction(async()=>{
+  if(file.size>50000000)throw Error(tr("Fitxer massa gran (màxim 50 MB)"));
+  const incoming=parseImport(JSON.parse(await file.text())),existing=new Map((await getRecords()).map(r=>[r.id,r]));
+  let duplicates=0,conflicts=0;const additions=[],recovered=new Map();
+  for(const r of incoming){
+   const old=existing.get(r.id);
+   if(old?.deletedAt){recovered.set(r.id,old.rev);existing.set(r.id,r);additions.push(r);continue}
+   if(old){if(sameData(old,r)||JSON.stringify(old.state)===JSON.stringify(r.state)&&old.quarter===r.quarter){duplicates++;continue}conflicts++;continue}
+   existing.set(r.id,r);additions.push(r);
+  }
+  if(!additions.length){toast(tr("Cap partit nou. Repetits: {duplicates}. Conflictes conservats: {conflicts}.",{duplicates,conflicts}));return}
+  if(!confirm(plural("Importar {n} partit nou? Repetits: {duplicates}. Conflictes: {conflicts}. No se substituirà cap partit existent.","Importar {n} partits nous? Repetits: {duplicates}. Conflictes: {conflicts}. No se substituirà cap partit existent.",additions.length,{duplicates,conflicts})))return;
+  await changeRecords(additions.map(r=>({id:r.id,record:r,allowed:[recovered.get(r.id)??null]})));toast(plural("Partit importat","{n} partits importats",additions.length));
+ });
+}
+$('new-match').onclick=()=>openMatch();
+$('matches-back').onclick=()=>leaveMatch();
+$('matches-menu').onclick=()=>{if(!managed){loadFullHistory(true);return}managed=false;selectedMatches.clear();$('search-matches').value='';renderMatches()};
+$('load-all-matches').onclick=()=>loadFullHistory();
+$('select-all-matches').onchange=e=>{selectedMatches=new Set(e.target.checked?visibleRecords.map(r=>r.id):[]);renderMatches()};
+$('search-matches').oninput=()=>{selectedMatches.clear();renderMatches()};
+$('sort-matches').onclick=()=>{ascending=!ascending;renderMatches()};
+$('delete-matches').onclick=()=>deleteRecords([...selectedMatches]);
+$('export-matches').onclick=exportSelected;
+$('import-matches').onclick=()=>$('import-file').click();
+$('import-file').onchange=e=>{const file=e.target.files[0];e.target.value='';importFile(file)};
+$('home-settings').onclick=()=>$('settings-dialog').showModal();
+$('home-info').onclick=()=>$('info-dialog').showModal();
+async function bootMatches(){
+ history.replaceState({encertsHome:true},'');showHome();
+ try{await initializeStorage();await refreshMatches();$('matches-status').textContent=fileStorage?tr("Emmagatzematge local del fitxer. Exporta còpies periòdicament."):'';setHomeBusy(false)}
+ catch(e){console.error(e);$('matches-status').textContent=tr("No s’ha pogut obrir l’emmagatzematge. Torna a obrir l’aplicació; no s’han esborrat dades.");setHomeBusy(false)}
+}
+window.addEventListener('pageshow',e=>{if(e.persisted&&!loadedMatch&&storageReady)refreshMatches().catch(()=>{})});
+window.addEventListener('focus',()=>{if(!loadedMatch&&storageReady&&!homeBusy)refreshMatches().catch(()=>{})});
+// END MATCH MANAGER
+
+let refreshInstallLanguage=()=>{};const installButton=$('pwa-install'),installLabel=$('pwa-install-label'),installHelp=$('pwa-install-help');const infoInstallButton=$('info-install'),infoInstallLabel=$('info-install-label'),infoInstallHelp=$('info-install-help');const mirrorInstall=()=>{infoInstallButton.hidden=installButton.hidden;infoInstallButton.style.display=installButton.style.display;infoInstallButton.disabled=installButton.disabled;infoInstallLabel.textContent=installLabel.textContent;infoInstallHelp.hidden=installHelp.hidden;infoInstallHelp.textContent=installHelp.textContent};
+if(document.querySelector('link[rel="manifest"]')&&isSecureContext&&location.protocol!=='file:'){
+ let promptEvent=null,installedThisSession=false;
+ const standalone=matchMedia('(display-mode: standalone)');
+ const installed=()=>standalone.matches||navigator.standalone===true||installedThisSession;
+ const refreshInstall=()=>{installButton.hidden=false;installButton.style.display='flex';installButton.disabled=installed();installLabel.textContent=installed()?tr("✓ Aplicació instal·lada"):tr("Instal·la l’aplicació");if(installed()||promptEvent){installHelp.hidden=true;installHelp.textContent=''}mirrorInstall()};
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;refreshInstall()});
+ window.addEventListener('appinstalled',()=>{installedThisSession=true;promptEvent=null;refreshInstall()});
+ standalone.addEventListener?.('change',refreshInstall);
+ installButton.onclick=async()=>{if(installed())return;if(promptEvent){const e=promptEvent;promptEvent=null;try{await e.prompt();const choice=await e.userChoice;if(choice.outcome==='accepted'){installedThisSession=true;refreshInstall();return}}catch(err){}refreshInstall()}
+ installHelp.hidden=false;installHelp.textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?tr("A Safari, prem Compartir i després Afegeix a la pantalla d’inici."):tr("Si no apareix el diàleg, obre el menú del navegador i selecciona Instal·la l’aplicació o Afegeix a la pantalla d’inici. Si ja està instal·lada, obre-la des de la seva icona.");};
+ infoInstallButton.onclick=async()=>{await installButton.onclick();mirrorInstall()};
+ refreshInstallLanguage=refreshInstall;refreshInstall();
+}
+
+// BEGIN PWA UPDATE
+let registration=null,applying=false,checking=false,offlineReady=false,notice='',activationTimer=null,reloadPending=false;
+let lastPwaStatus='Comprovant disponibilitat sense Internet…';const status=msg=>{lastPwaStatus=msg;$('pwa-status').textContent=tr(msg)};
+const updateButton=$('pwa-check');
+const pageVersion=document.querySelector('meta[name="encerts-version"]')?.content;
+// No tornem a escriure una còpia antiga si una altra finestra ja ha desat dades més noves.
+async function persistBeforeUpdate(){return !loadedMatch||await flushMatch()}
+function updatePwaUI(){
+ const waiting=registration?.waiting,installing=registration?.installing;
+ updateButton.disabled=!registration||applying||checking||(!waiting&&!reloadPending&&!!installing);
+ updateButton.textContent=applying?tr("Actualitzant…"):checking?tr("Comprovant…"):waiting||reloadPending?tr("Actualitza l’aplicació"):installing?tr("Descarregant…"):tr("Comprova les actualitzacions");
+ if(applying)status('Aplicant la nova versió…');
+ else if(notice)status(notice);
+ else if(waiting||reloadPending)status('Nova versió disponible.');
+ else if(installing)status('Descarregant la nova versió…');
+ else if(offlineReady)status('Disponible sense Internet.');
+}
+async function reloadUpdated(){
+ if(!await persistBeforeUpdate()){applying=false;reloadPending=true;notice='No s’han pogut verificar les dades desades. L’aplicació no es recarregarà.';updatePwaUI();return}
+ location.reload();
+}
+async function applyUpdate(){
+ if(applying||!registration||(!registration.waiting&&!reloadPending))return;
+ notice='';applying=true;updatePwaUI();
+ if(!await persistBeforeUpdate()){applying=false;notice='No s’han pogut verificar les dades desades. Torna-ho a provar.';updatePwaUI();return}
+ if(!registration.waiting){reloadUpdated();return}
+ clearTimeout(activationTimer);
+ activationTimer=setTimeout(()=>{if(applying){applying=false;notice='No s’ha pogut activar la versió. Torna-ho a provar.';updatePwaUI()}},15000);
+ registration.waiting.postMessage({type:'ACTIVATE_UPDATE'});
+}
+async function checkUpdates(){
+ if(!registration||checking||applying)return;
+ notice='';checking=true;updatePwaUI();
+ try{await registration.update();if(!registration.waiting&&!registration.installing&&!reloadPending)notice='No s’ha detectat cap versió nova.'}
+ catch(e){notice='No s’ha pogut comprovar. Revisa la connexió.'}
+ finally{checking=false;updatePwaUI()}
+}
+updateButton.onclick=()=>registration?.waiting||reloadPending?applyUpdate():checkUpdates();
+if('serviceWorker' in navigator&&location.protocol!=='file:'&&isSecureContext&&document.querySelector('link[rel="manifest"]')){
+ updateButton.disabled=true;
+ const askVersion=()=>navigator.serviceWorker.controller?.postMessage({type:'GET_VERSION'});
+ navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.source!==navigator.serviceWorker.controller||e.data?.type!=='APP_VERSION')return;
+  if(e.data.version!==pageVersion){reloadPending=true;notice='';updatePwaUI()}
+ });
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  clearTimeout(activationTimer);
+  if(applying){applying=false;reloadPending=true;reloadUpdated();return}
+  // Una altra finestra pot activar una versió: aquesta no es recarrega sola.
+  askVersion();updatePwaUI();
+ });
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+  registration=reg;
+  const watch=w=>w?.addEventListener('statechange',()=>{if(w.state==='installed')notice='';if(w.state==='redundant'&&!registration.waiting)notice='No s’ha pogut preparar la nova versió.';updatePwaUI()});
+  watch(reg.installing);reg.addEventListener('updatefound',()=>{notice='';watch(reg.installing);updatePwaUI()});
+  updatePwaUI();navigator.serviceWorker.ready.then(()=>{offlineReady=true;askVersion();updatePwaUI()});
+  reg.update().catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){askVersion();reg.update().catch(()=>{});updatePwaUI()}});
+ }).catch(()=>status('No s’ha pogut activar el mode PWA.'));
+}else{updateButton.hidden=true;status('Versió HTML independent. No necessita instal·lació.')}
+// END PWA UPDATE
+function refreshLanguage(){
+ const previous=document.documentElement.lang;
+ const persistent=['matches-status','vibration-result','pwa-install-help','info-install-help'];
+ const saved=persistent.map(id=>{const el=$(id),value=el.textContent;return [el,Object.keys(I18N_MESSAGES).find(k=>k===value||I18N_MESSAGES[k]?.[previous]===value)||value]});
+ translateStatic();renderMatches();refreshQuarter();updateVibration();updateWake();refreshInstallLanguage();status(lastPwaStatus);updatePwaUI();
+ for(const [el,key] of saved)el.textContent=tr(key);
+ $('storage-warning').textContent=tr(lastStorageWarning);
+ if(loadedMatch){render();if(!$('score-overlay').hidden)renderScoreOverlay();if(!$('analysis-overlay').hidden)renderAnalysis()}
+ $('toast').classList.remove('visible');feedbackAnimation?.cancel();$('shot-feedback').style.visibility='hidden';
+}
+$('language-select').onchange=()=>{i18n.set($('language-select').value);try{localStorage.setItem(LANGUAGE_KEY,i18n.choice())}catch(e){console.warn('language preference not saved')}refreshLanguage()};
+window.addEventListener('languagechange',()=>{if(i18n.choice()==='auto'){i18n.set('auto');refreshLanguage()}});
+bootMatches();
+
+})();
+</script></body></html>

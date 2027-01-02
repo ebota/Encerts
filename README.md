@@ -1,4 +1,4 @@
-# Control de bàsquet — 0.8.5
+# Control de bàsquet — 0.9.0
 PWA: https://ebota.github.io/Encerts/
 
 ## Partits
@@ -11,7 +11,7 @@ Obre ⋯ per veure els checkboxes, icona d’eliminació individual, importació
 IndexedDB per partit amb revisió, transaccions i diari local síncron per als desaments pendents. L'HTML independent pot usar localStorage si IndexedDB no està disponible amb file://. Importar JSON afegeix partits nous i ignora duplicats o conflictes sense sobreescriure. Compatible amb encerts-backup-1; no restaura preferències d'una còpia antiga. El cronòmetre importat queda en pausa. La migració conserva una còpia del registre antic; no s'esborren les claus originals. No hi ha sincronització entre dispositius. Exporta periòdicament tots els partits seleccionant-los; no esborris les dades del navegador sense còpia.
 
 ## Instal·lació i publicació
-Obre l'URL i instal·la des d'Ajustos o Info. L'aplicació funciona sense Internet quan la memòria cau està preparada. El fitxer control_basquet_0.8.5.html és independent. Actualitza index.html, HTML independent i sw.js conjuntament; executa node tests/check.mjs i node tests/browser.mjs (requereix Playwright i Chromium). GitHub Actions comprova i publica main. No reutilitzis una versió de cache.
+Obre l'URL i instal·la des d'Ajustos o Info. L'aplicació funciona sense Internet quan la memòria cau està preparada. El fitxer control_basquet_0.9.0.html és independent. Actualitza index.html, HTML independent i sw.js conjuntament; executa node tests/check.mjs i node tests/browser.mjs (requereix Playwright i Chromium). GitHub Actions comprova i publica main. No reutilitzis una versió de cache.
 
 ## Fases integrades
 0.7.0: motor i migració; 0.7.1: intercanvi JSON; 0.7.2: CRUD i paperera; 0.7.3: consolidació. Es publiquen conjuntament com a 0.7.3.
@@ -24,3 +24,6 @@ IndexedDB v2 recupera només els deu partits més recents amb un índex de data 
 
 ## Idiomes 0.8.3
 Català, castellà i anglès. Automàtic segons navigator.languages, amb català de reserva. Ajustos → Idioma permet canviar en calent; la preferència es desa localment. Els noms escrits i els JSON no es tradueixen. El visor HTML detecta l'idioma del receptor i inclou selector; el PDF usa l'idioma de l'aplicació. Edició de textos: i18n/messages.json (claus catalanes, traduccions es/en), node scripts/sync-i18n.mjs per integrar el diccionari a l'HTML. No hi ha dependències ni peticions addicionals. El manifest conserva el nom i identificador originals.
+
+## Domini i ratxes 0.9.0
+Marcador ampliat → Anàlisi. Consulta el partit complet o qualsevol quart (també els buits). Comptem tirs de camp (2P/3P), encertats o fallats, domini i diferencial, alternança, longitud màxima i mitjana, freqüència exacta de ratxes, ratxes de 3 o més, durada observada entre el primer i l'últim tir i transicions després d'encert/error. Els tirs lliures es compten separadament: s'ignoren en les ratxes de camp, però exclouen la comparació després d'encert/error si són intermedis. No s'uneixen ratxes de quarts diferents. Els percentatges globals es recalculen a partir dels recomptes. Sense llindar temporal ni estimació de possessions, rebots o recuperacions. Disponible també al visor HTML i com a apèndix resumit al PDF. Sense canvis al format de dades.

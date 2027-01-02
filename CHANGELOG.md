@@ -1,3 +1,6 @@
+## 0.9.0 — 2 de gener 2027
+- Anàlisi de domini i ratxes de tirs de camp global i per quart; distribució, alternança, durada observada i continuïtat després d’encert/error. Tirs lliures separats, sense llindar temporal ni inferència de recuperacions. Visor HTML, PDF i traduccions CA/ES/EN.
+
 ## 0.8.5 — 1 de gener 2027
 - Afegeix la creu de tancament a Info, amb el mateix disseny que Ajustos.
 
